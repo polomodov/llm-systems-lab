@@ -13,6 +13,8 @@ After the “Lighten the core” PR, the lab has:
 
 These figures are a snapshot from the date above. Current counts are in [status.md](status.md). Later work prepared a [Harbor track](harbor.md) offline, and the [draft campaign plan](../experiments/common/campaigns/2026-11-first-comparison/README.md) now has 6 pilots and 36 comparison runs across Anthropic and OpenAI, which is larger than direction 1 below.
 
+The [research program](research-program.md) orders these directions into published milestones across this lab and its two companion labs.
+
 The lab's main question — what a harness needs to execute the same specification — remains unanswered. The directions below are ordered by how quickly they can move toward an answer.
 
 ## Direction 1. First campaign: the same model, different harnesses
