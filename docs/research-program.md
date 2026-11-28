@@ -69,10 +69,10 @@ Each milestone publishes three things: a report in the lab with every run ID, th
 | M0 | Agenda registered | all | This page; one `raw/protocol.md` per experiment committed before its first request | $0 | 2026-12-05 |
 | M1 | Serving noise | S1 | LAB53 report; new deck "Serving noise and agent decisions" | $0 | 2026-12-19 |
 | M2 | Local station economics | S2, S3 | Report; replaces the illustrative local slide of "Own inference or API" with measured CPAT | $0 | 2027-01-09 |
-| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3) | 2027-04-30 |
+| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3, OpenAI credits) | 2027-04-30 |
 | M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | $0 extra | 2027-05-31 |
-| M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4) | 2027-04-30 |
-| M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $50 (W5) | 2027-01-31 |
+| M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4, OpenAI credits) | 2027-04-30 |
+| M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $50 (W6, OpenRouter) | 2027-01-31 |
 | M7 | Payment track | LAB64–LAB66 | Feeds WP5; LAB64 and LAB66 start at M0 because they need calendar time, not money | $0 API | 2027-04-30 |
 
 Dates are the author's estimates for one operator working part-time; machine hours come from the lab manuals. A milestone that misses its date publishes what exists and the reason.
@@ -134,11 +134,11 @@ The author will fund paid runs through OpenRouter. This changes the conditions o
 - Cost is reconciled from OpenRouter's per-generation records against the harness's own `cost_usd`. Whether each pinned harness exposes the generation ID is **unverified**.
 - Harness support at the pinned versions is **unverified** for all harnesses. Pi, OpenCode and mini-SWE-agent (through LiteLLM) are the likeliest to accept an OpenAI-compatible endpoint; Claude Code and Codex are built around their vendors' APIs. Verify each with the offline loopback fixtures, then one pilot, before counting it in a cohort.
 
-**Proposed cohort.** Three open harnesses first: Pi, OpenCode and mini-SWE-agent; the workshop study below fixes tasks, models and repeats. Claude Code and Codex join only after their OpenRouter route passes a pilot, or through direct keys as a separate cohort. The exact OpenRouter model slug and the upstream provider are chosen and recorded in the protocol before the first pilot.
+**Cohort.** The workshop study below runs its main cohort (Codex, mini-SWE-agent, Pi) on the OpenAI API with the author's credits. OpenRouter carries only the optional open-weight arm and the provider probes, so the harness-support caveats above apply to those harnesses on that route. Claude Code and Codex join only after their OpenRouter route passes a pilot, or through direct keys as a separate cohort. The exact OpenRouter model slug and the upstream provider are chosen and recorded in the protocol before the first pilot.
 
 ### Budget
 
-The budget lives in [Workshop budget](#workshop-budget). The earlier tranches on T002 and T004 shrink to the W0 qualification.
+The budget lives in [Workshop budget](#workshop-budget). The earlier tranches on T002 and T004 shrink to the W0 qualification. The OpenRouter notes below apply to the open-weight arm and the provider probes.
 
 ## Workshop-grade study
 
@@ -149,8 +149,8 @@ The author's target is papers at the level of a NeurIPS, ICLR or ICML workshop, 
 | Factor | Choice | Why |
 | --- | --- | --- |
 | Tasks | A 40-task subset of Terminal-Bench 2.0, stratified by its difficulty labels and fixed by a seeded draw recorded before the first run | Public, containerized, run through Harbor, which this lab already pins; 89 tasks in total; frontier agents score below 65%, so no ceiling ([paper](https://arxiv.org/abs/2601.11868)) |
-| Harnesses | Three that pass qualification on both models; candidates: Pi, OpenCode, mini-SWE-agent, then Claude Code and Codex on direct routes | Same model, different harness |
-| Models | Two: one mid-price frontier model and one cheaper open-weight model, each pinned to one upstream | Tests whether harness effects survive a model change |
+| Harnesses | Codex, mini-SWE-agent and Pi on the OpenAI API directly: the OpenAI cohort already prepared and fixture-qualified in [`harbor-native-2026-11`](../experiments/common/harbor-native-2026-11/README.md) | Same model, different harness; the route is paid by the author's OpenAI credits |
+| Models | Two OpenAI models: `gpt-6.1-sol` (already selected for the cohort) and one cheaper model of the same provider, chosen in the protocol. Optional third arm: one open-weight model through OpenRouter, pinned to one upstream | Tests whether harness effects survive a model change without changing the provider; the open-weight arm adds a provider change |
 | Repeats | 5 per task × harness × model | `pass^k` and within-task variance; more tasks beat more repeats for power |
 | Main runs | 3 × 2 × 40 × 5 = 1,200 | |
 | Ablation | Best harness, mid model, one variant, 40 × 3 = 120 | A1 on a public benchmark |
@@ -176,21 +176,27 @@ Whether Harbor 0.25.0 runs the Terminal-Bench 2.0 registry unchanged with each p
 
 ### Workshop budget
 
-Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our harnesses; the targets below assume $1.50 per run for the mid model and $0.30 for the open-weight model. The pilot replaces both numbers before the main tranches are funded.
+Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our harnesses; the targets below assume $1.50 per run for `gpt-6.1-sol`, $0.30 for the cheaper OpenAI model and $0.30 for the open-weight model. The pilot replaces these numbers before the main tranches are funded. Sol requests above 272K input tokens are billed at higher rates (campaign plan), so long trajectories can raise the first number.
 
-| Tranche | Covers | Runs | Target |
-| --- | --- | --- | --- |
-| W0 | Route qualification: 3 harnesses × 2 models × 5 tasks | 30 | $30 |
-| W1 | Variance pilot: 3 harnesses × mid model × 40 tasks × 1 | 120 | $180 |
-| W2 | Main, mid model: the remaining 4 repeats | 480 | $720 |
-| W3 | Main, open-weight model: 3 × 40 × 5 | 600 | $180 |
-| W4 | Ablation | 120 | $180 |
-| W5 | Provider probes (LAB58, LAB59) at workshop scale | replays | $50 |
-| | **Total** | 1,350 agent runs plus replays | **≈ $1,340** |
+**Funding.** The author has **$2,000 of OpenAI API credits** for experiments, and tops up OpenRouter as needed. Expiry and any model restrictions on the credits are to be recorded here before W0.
 
-A 20% reserve for overshoot brings the ceiling to about **$1,600**. A lean version without W3 and W4 costs about $980, but loses the model factor. Rules from the earlier budget still hold: one tranche at a time, the next one funded only after the previous one is reconciled, and each tranche needs the author's explicit go-ahead.
+| Tranche | Covers | Route | Runs | Target |
+| --- | --- | --- | --- | --- |
+| W0 | Qualification: 3 harnesses × 2 OpenAI models × 5 tasks | OpenAI credits | 30 | $30 |
+| W1 | Variance pilot: 3 harnesses × Sol × 40 tasks × 1 | OpenAI credits | 120 | $180 |
+| W2 | Main, Sol: the remaining 4 repeats | OpenAI credits | 480 | $720 |
+| W3 | Main, cheaper OpenAI model: 3 × 40 × 5 | OpenAI credits | 600 | $180 |
+| W4 | Ablation: best harness, Sol, one variant, 40 × 3 | OpenAI credits | 120 | $180 |
+| W5 | Open-weight arm: 3 × 40 × 5 (optional) | OpenRouter | 600 | $180 |
+| W6 | Provider probes (LAB58, LAB59) | OpenRouter | replays | $50 |
+| | **OpenAI credits** | | 1,350 | **≈ $1,290** |
+| | **OpenRouter** | | 600 plus replays | **≈ $230** |
 
-**Experiment token allowance.** The author has a separate token allowance for experiments; the provider, size and expiry are to be recorded here. Runs funded from it form their own route condition, exactly like OpenRouter runs, and the tranche table states which tranche each route pays for.
+With a 20% reserve, the OpenAI share is about **$1,550** of the $2,000, and OpenRouter about **$280**. The remaining ≈ $450 of credits is held for the pilot's decision rule: if σ_d exceeds 0.30, it pays to grow the Sol subset from 40 toward 52 tasks before anything else. If the rule does not fire, it can fund LAB60 (the cascade between the two OpenAI models) or a second ablation.
+
+**Rules.** One tranche at a time; the next one starts only after the previous one is reconciled, and every tranche needs the author's explicit go-ahead. Runs paid by OpenAI credits and runs through OpenRouter are separate route conditions and are never pooled. The HN-O01 gates in [harbor.md](harbor.md) apply to the OpenAI route: a dedicated project and key per series, a billing export and a spending permit for the exact run.
+
+**First OpenRouter top-up:** about $60 for W6 and early provider probes. W5 is funded only if W1 shows the OpenAI arms are informative.
 
 ## arXiv and venues
 
