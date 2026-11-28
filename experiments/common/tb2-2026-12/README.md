@@ -9,7 +9,7 @@ This directory prepares the paid WP3 study from [research-program.md](../../../d
 | File | What it is |
 | --- | --- |
 | [`tb2-metadata.json`](tb2-metadata.json) | Snapshot of the 89 tasks as pinned Harbor's `registry.json` lists them: repository commit, path, difficulty, category, timeouts, resources, image tag and, where resolved, image digest and platforms. Public `task.toml` metadata only; no tests or solutions were read |
-| [`snapshot.py`](snapshot.py) | Rebuilds that snapshot from a Harbor checkout and a Terminal-Bench 2 checkout (network step) |
+| [`snapshot.py`](snapshot.py) | Rebuilds that snapshot from a Harbor checkout and a Terminal-Bench 2 checkout placed in the ignored `.cache/tb2-snapshot/` (network step). Like the launcher and accounting scripts, it refuses paths outside the repository |
 | [`subset.py`](subset.py), [`subset.json`](subset.json) | Seeded stratified draw: the 40 study tasks and the 5 W0 qualification tasks. `--check` proves the committed file is the draw |
 | [`tranches.json`](tranches.json) | W0–W4: arms, repeats, target and cap in USD, harness pins (read from each `experiments/<harness>/harness.json`), model slots and reserve per running trial |
 | [`launcher.py`](launcher.py) | Batch launcher: plan, image prefetch and the authorized run with a concurrency limit, a spend cap and a kill switch |

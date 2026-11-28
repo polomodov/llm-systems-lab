@@ -20,6 +20,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from launcher import inside_repository, load, plan
+
 HERE = Path(__file__).resolve().parent
 OUT_ROOT = HERE.parents[2] / ".cache" / "tb2-2026-12"
 TOLERANCE = 0.10
@@ -27,7 +29,7 @@ TOLERANCE = 0.10
 
 def ledgers_for(tranche: str, explicit: list[Path] | None) -> list[Path]:
     if explicit:
-        return explicit
+        return [inside_repository(path) for path in explicit]
     return sorted((OUT_ROOT / tranche).glob("*/ledger.jsonl"))
 
 
@@ -42,27 +44,44 @@ def finished_events(paths: list[Path]) -> list[dict]:
     return list(latest.values())
 
 
+TIMEOUTS = ("AgentTimeoutError", "VerifierTimeoutError")
+TOKENS = (("n_input_tokens", "input_tokens"), ("n_cache_tokens", "cache_tokens"), ("n_output_tokens", "output_tokens"))
+COUNTERS = ("trials", "passed", "infra_errors", "timeouts", "unknown_cost", "reported_cost_usd")
+
+
+def empty_arm() -> dict:
+    return {"trials": 0, "passed": 0, "infra_errors": 0, "timeouts": 0, "reported_cost_usd": 0.0, "unknown_cost": 0, "input_tokens": 0, "cache_tokens": 0, "output_tokens": 0}
+
+
+def outcome(event: dict) -> str | None:
+    """The error counter a trial adds to, or None for a trial that finished."""
+    if event.get("status") == "finished":
+        return None
+    return "timeouts" if event.get("exception") in TIMEOUTS else "infra_errors"
+
+
+def add(arm: dict, event: dict) -> None:
+    arm["trials"] += 1
+    arm["passed"] += int((event.get("reward") or 0) >= 1)
+    counter = outcome(event)
+    if counter:
+        arm[counter] += 1
+    if event.get("cost_usd") is None:
+        arm["unknown_cost"] += 1
+    else:
+        arm["reported_cost_usd"] += event["cost_usd"]
+    for source, target in TOKENS:
+        arm[target] += event.get(source) or 0
+
+
 def summarize(events: list[dict]) -> dict:
-    arms: dict[str, dict] = defaultdict(lambda: {"trials": 0, "passed": 0, "infra_errors": 0, "timeouts": 0, "reported_cost_usd": 0.0, "unknown_cost": 0, "input_tokens": 0, "cache_tokens": 0, "output_tokens": 0})
-    for e in events:
-        arm = arms[f"{e['harness']}/{e['model']}"]
-        arm["trials"] += 1
-        arm["passed"] += 1 if (e.get("reward") or 0) >= 1 else 0
-        if e.get("status") != "finished":
-            if e.get("exception") in ("AgentTimeoutError", "VerifierTimeoutError"):
-                arm["timeouts"] += 1
-            else:
-                arm["infra_errors"] += 1
-        if e.get("cost_usd") is None:
-            arm["unknown_cost"] += 1
-        else:
-            arm["reported_cost_usd"] += e["cost_usd"]
-        for source, target in (("n_input_tokens", "input_tokens"), ("n_cache_tokens", "cache_tokens"), ("n_output_tokens", "output_tokens")):
-            arm[target] += e.get(source) or 0
-    total = {k: sum(a[k] for a in arms.values()) for k in ("trials", "passed", "infra_errors", "timeouts", "unknown_cost", "reported_cost_usd")}
-    total["reported_cost_usd"] = round(total["reported_cost_usd"], 4)
+    arms: dict[str, dict] = defaultdict(empty_arm)
+    for event in events:
+        add(arms[f"{event['harness']}/{event['model']}"], event)
     for arm in arms.values():
         arm["reported_cost_usd"] = round(arm["reported_cost_usd"], 4)
+    total = {k: sum(a[k] for a in arms.values()) for k in COUNTERS}
+    total["reported_cost_usd"] = round(total["reported_cost_usd"], 4)
     return {"arms": dict(sorted(arms.items())), "total": total}
 
 
@@ -118,13 +137,11 @@ def main() -> None:
     if args.command == "summary":
         print(json.dumps(summarize(events), indent=1))
         return
-    auth = json.loads(args.authorization.read_text())
+    auth = load(args.authorization)
     if auth["tranche"] != args.tranche:
         raise SystemExit("Authorization belongs to another tranche")
-    from launcher import plan  # local import: summary works without the plan inputs
-
     expected = len(plan(args.tranche, Path(auth["machines_file"]) if auth.get("machines_file") else None)["trials"])
-    result = reconcile(events, expected, json.loads(args.costs.read_text()), auth["openai_project_id"])
+    result = reconcile(events, expected, load(args.costs), auth["openai_project_id"])
     print(json.dumps(result, indent=1))
     raise SystemExit(0 if result["status"] == "reconciled" else 1)
 

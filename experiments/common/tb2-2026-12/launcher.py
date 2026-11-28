@@ -48,6 +48,8 @@ ENV_PASSTHROUGH = ("PATH", "HOME", "LANG", "TMPDIR", "DOCKER_HOST", "DOCKER_CONT
 KEY_ENV = "OPENAI_API_KEY"
 NON_INFRA_EXCEPTIONS = {"AgentTimeoutError", "VerifierTimeoutError"}
 MAX_INFRA_STREAK = 3
+AMD64 = "linux/amd64"
+MAX_REPEATS = 10
 
 
 @dataclass(frozen=True)
@@ -61,8 +63,16 @@ class Trial:
     machine: str = ""
 
 
+def inside_repository(path: Path) -> Path:
+    """Resolve a path given on the command line and refuse anything outside this repository."""
+    resolved = Path(os.path.realpath(path))
+    if not resolved.is_relative_to(ROOT):
+        raise SystemExit(f"{path} is outside the repository")
+    return resolved
+
+
 def load(path: Path) -> dict:
-    return json.loads(path.read_text())
+    return json.loads(inside_repository(path).read_text())
 
 
 def seeded(seed: str, name: str) -> str:
@@ -78,15 +88,19 @@ def task_meta() -> dict[str, dict]:
 
 
 def expand(tranche_id: str, tranches: dict, subset: dict) -> list[Trial]:
+    if tranche_id not in tranches["tranches"]:
+        raise SystemExit(f"Unknown tranche {tranche_id}")
     tranche = tranches["tranches"][tranche_id]
     unknown = [h for h in tranche["harnesses"] if h not in tranches["harnesses"]]
     if unknown:
         raise SystemExit(f"{tranche_id}: harness not fixed yet: {unknown}")
     tasks = sorted(subset[tranche["tasks"]]["tasks"], key=lambda t: seeded(subset["seed"] + "/order", t))
     arms = [(h, m) for m in tranche["models"] for h in tranche["harnesses"]]
-    first = tranche.get("first_repeat", 1)
+    first, repeats = tranche.get("first_repeat", 1), tranche["repeats"]
+    if not (isinstance(first, int) and isinstance(repeats, int) and 1 <= first and 1 <= repeats and first + repeats - 1 <= MAX_REPEATS):
+        raise SystemExit(f"{tranche_id}: repeats must stay within 1..{MAX_REPEATS}")
     trials = []
-    for repeat in range(first, first + tranche["repeats"]):
+    for repeat in range(first, first + repeats):
         for index, task in enumerate(tasks):
             shift = (index + repeat) % len(arms)
             for harness, model in arms[shift:] + arms[:shift]:
@@ -102,12 +116,13 @@ def assign_machines(trials: list[Trial], machines: list[dict], meta: dict) -> di
     used = {m["name"]: 0.0 for m in machines}
     result = {}
     for task in sorted(load_by_task, key=lambda t: (-load_by_task[t], t)):
-        platforms = meta[task].get("image_platforms") or ["linux/amd64"]
-        eligible = [m for m in machines if m["platform"] in platforms or (m.get("emulate_amd64") and "linux/amd64" in platforms)]
+        platforms = meta[task].get("image_platforms") or [AMD64]
+        eligible = [m for m in machines if m["platform"] in platforms or (m.get("emulate_amd64") and AMD64 in platforms)]
         if not eligible:
             raise SystemExit(f"No machine can run {task} ({platforms})")
-        best = min(eligible, key=lambda m: ((used[m["name"]] + load_by_task[task]) / m["slots"], m["name"]))
-        used[best["name"]] += load_by_task[task]
+        weight = load_by_task[task]
+        best = min(eligible, key=lambda m, w=weight: ((used[m["name"]] + w) / m["slots"], m["name"]))
+        used[best["name"]] += weight
         result[task] = best["name"]
     return result
 
@@ -115,7 +130,7 @@ def assign_machines(trials: list[Trial], machines: list[dict], meta: dict) -> di
 def plan(tranche_id: str, machines_file: Path | None) -> dict:
     tranches, subset, meta = load(TRANCHES), load(SUBSET), task_meta()
     trials = expand(tranche_id, tranches, subset)
-    machines = load(machines_file)["machines"] if machines_file else [{"name": "local", "slots": 6, "platform": "linux/amd64"}]
+    machines = load(machines_file)["machines"] if machines_file else [{"name": "local", "slots": 6, "platform": AMD64}]
     where = assign_machines(trials, machines, meta)
     trials = [Trial(**{**asdict(t), "machine": where[t.task]}) for t in trials]
     tranche = tranches["tranches"][tranche_id]
@@ -260,60 +275,71 @@ async def harbor_runner(trial: Trial, config: dict, trial_dir: Path, harbor: str
         return await process.wait()
 
 
-async def execute(current: dict, machine: str, out: Path, slots: int, runner=harbor_runner, harbor: str = "harbor") -> dict:
-    tranches, meta = load(TRANCHES), task_meta()
-    reserve = {k: float(v["reserve_per_inflight_usd"]) for k, v in tranches["models"].items()}
-    ledger = Ledger(out / "ledger.jsonl")
-    done = ledger.finished()
-    spent = 0.0
-    for event in done.values():
-        spent += reserve[event["model"]] if event.get("cost_usd") is None else event["cost_usd"]
-    budget = Budget(current["machine_cap_usd"][machine], reserve, spent)
-    queue = [Trial(**t) for t in current["trials"] if t["machine"] == machine and t["id"] not in done]
-    ledger.append({"event": "start", "machine": machine, "plan_sha256": current["plan_sha256"], "pending": len(queue), "resumed": len(done), "cap_usd": budget.cap})
-    jobs_dir = out / "jobs"
-    state = {"infra_streak": 0, "stop": None}
-    semaphore = asyncio.Semaphore(slots)
+class Batch:
+    """One machine's share of a tranche: admission, the infrastructure-error streak and the ledger."""
 
-    async def one(trial: Trial) -> None:
+    def __init__(self, current: dict, machine: str, out: Path, runner, harbor: str):
+        self.current, self.machine, self.out, self.runner, self.harbor = current, machine, out, runner, harbor
+        self.tranches, self.meta = load(TRANCHES), task_meta()
+        reserve = {k: float(v["reserve_per_inflight_usd"]) for k, v in self.tranches["models"].items()}
+        self.ledger = Ledger(out / "ledger.jsonl")
+        done = self.ledger.finished()
+        spent = sum(reserve[e["model"]] if e.get("cost_usd") is None else e["cost_usd"] for e in done.values())
+        self.budget = Budget(current["machine_cap_usd"][machine], reserve, spent)
+        self.queue = [Trial(**t) for t in current["trials"] if t["machine"] == machine and t["id"] not in done]
+        self.resumed = len(done)
+        self.jobs_dir = out / "jobs"
+        self.infra_streak = 0
+        self.stop: str | None = None
+
+    async def one(self, trial: Trial) -> None:
         try:
-            config = job_config(trial, tranches, meta, current["dataset"], jobs_dir)
-            code = await runner(trial, config, out / "trials" / trial.id, harbor)
-            result = read_result(jobs_dir, trial)
+            config = job_config(trial, self.tranches, self.meta, self.current["dataset"], self.jobs_dir)
+            code = await self.runner(trial, config, self.out / "trials" / trial.id, self.harbor)
+            result = read_result(self.jobs_dir, trial)
             result["harbor_exit"] = code
         except Exception as error:  # a crashed runner is an infrastructure error, not a lost trial
             result = {"status": "error", "exception": type(error).__name__, "cost_usd": None}
-        budget.settle(trial, result.get("cost_usd"))
+        self.budget.settle(trial, result.get("cost_usd"))
         infra = result["status"] != "finished" and result.get("exception") not in NON_INFRA_EXCEPTIONS
-        state["infra_streak"] = state["infra_streak"] + 1 if infra else 0
-        if state["infra_streak"] >= MAX_INFRA_STREAK and not state["stop"]:
-            state["stop"] = f"{MAX_INFRA_STREAK} infrastructure errors in a row"
-        ledger.append({"event": "finished", "trial": trial.id, **asdict(trial), **result, "spent_usd": round(budget.spent, 4)})
+        self.infra_streak = self.infra_streak + 1 if infra else 0
+        if self.infra_streak >= MAX_INFRA_STREAK and not self.stop:
+            self.stop = f"{MAX_INFRA_STREAK} infrastructure errors in a row"
+        self.ledger.append({"event": "finished", "trial": trial.id, **asdict(trial), **result, "spent_usd": round(self.budget.spent, 4)})
 
-    tasks = []
-    for trial in queue:
-        await semaphore.acquire()
-        if (out / "STOP").exists() and not state["stop"]:
-            state["stop"] = "STOP file"
-        if not state["stop"] and not budget.admit(trial):
-            state["stop"] = "spend cap would be exceeded"
-        if state["stop"]:
-            semaphore.release()
-            break
-        ledger.append({"event": "admitted", "trial": trial.id, "reserved_usd": budget.inflight[trial.id], "spent_usd": round(budget.spent, 4)})
+    def may_admit(self, trial: Trial) -> bool:
+        if not self.stop and (self.out / "STOP").exists():
+            self.stop = "STOP file"
+        if not self.stop and not self.budget.admit(trial):
+            self.stop = "spend cap would be exceeded"
+        return not self.stop
 
-        async def wrapped(t=trial):
+    async def run(self, slots: int) -> dict:
+        self.ledger.append({"event": "start", "machine": self.machine, "plan_sha256": self.current["plan_sha256"], "pending": len(self.queue), "resumed": self.resumed, "cap_usd": self.budget.cap})
+        semaphore = asyncio.Semaphore(slots)
+
+        async def guarded(trial: Trial) -> None:
             try:
-                await one(t)
+                await self.one(trial)
             finally:
                 semaphore.release()
 
-        tasks.append(asyncio.create_task(wrapped()))
-    await asyncio.gather(*tasks)
-    left = len(queue) - len(tasks)
-    summary = {"event": "stop", "machine": machine, "reason": state["stop"] or "queue empty", "not_started": left, "spent_usd": round(budget.spent, 4)}
-    ledger.append(summary)
-    return summary
+        started = []
+        for trial in self.queue:
+            await semaphore.acquire()
+            if not self.may_admit(trial):
+                semaphore.release()
+                break
+            self.ledger.append({"event": "admitted", "trial": trial.id, "reserved_usd": self.budget.inflight[trial.id], "spent_usd": round(self.budget.spent, 4)})
+            started.append(asyncio.create_task(guarded(trial)))
+        await asyncio.gather(*started)
+        summary = {"event": "stop", "machine": self.machine, "reason": self.stop or "queue empty", "not_started": len(self.queue) - len(started), "spent_usd": round(self.budget.spent, 4)}
+        self.ledger.append(summary)
+        return summary
+
+
+async def execute(current: dict, machine: str, out: Path, slots: int, runner=harbor_runner, harbor: str = "harbor") -> dict:
+    return await Batch(current, machine, out, runner, harbor).run(slots)
 
 
 def prefetch(current: dict, machine: str, meta: dict) -> list[str]:
@@ -321,14 +347,36 @@ def prefetch(current: dict, machine: str, meta: dict) -> list[str]:
     problems = []
     for task in sorted({t["task"] for t in current["trials"] if t["machine"] == machine}):
         image, digest = meta[task]["docker_image"], meta[task].get("image_digest")
-        subprocess.run(["docker", "pull", "--platform", "linux/amd64", image], check=True)
+        subprocess.run(["docker", "pull", "--platform", AMD64, image], check=True)
         repo_digests = subprocess.run(["docker", "image", "inspect", "--format", "{{json .RepoDigests}}", image], check=True, capture_output=True, text=True).stdout
         if digest and digest not in repo_digests:
             problems.append(f"{task}: {image} no longer matches {digest}")
     return problems
 
 
-def main(argv: list[str] | None = None) -> None:
+def print_plan(current: dict, only: str | None) -> None:
+    trials, meta = current["trials"], task_meta()
+    print(f"{current['tranche']}: {len(trials)} trials, cap ${current['cap_usd']}, plan_sha256 {current['plan_sha256']}")
+    print("harness versions:", current["harness_versions"], "models:", current["models"])
+    for machine, cap in current["machine_cap_usd"].items():
+        if only and machine != only:
+            continue
+        mine = [t for t in trials if t["machine"] == machine]
+        hours = sum(meta[t["task"]]["agent_timeout_sec"] for t in mine) / 3600
+        print(f"  {machine}: {len(mine)} trials on {len({t['task'] for t in mine})} tasks, cap ${cap}, agent-timeout sum {hours:.1f} h")
+
+
+def run_command(args, current: dict) -> None:
+    check_authorization(args.authorization, current, dt.datetime.now(dt.UTC))
+    if not os.environ.get(KEY_ENV):
+        raise SystemExit(f"{KEY_ENV} for the tranche's project is not set")
+    slots = {m["name"]: m["slots"] for m in current["machines"]}[args.machine]
+    out = inside_repository(args.out) if args.out else OUT_ROOT / args.tranche / args.machine
+    summary = asyncio.run(execute(current, args.machine, out, slots, harbor=args.harbor))
+    print(json.dumps(summary))
+
+
+def parse(argv: list[str] | None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("plan", "prefetch", "run"):
@@ -342,38 +390,25 @@ def main(argv: list[str] | None = None) -> None:
             p.add_argument("--authorization", type=Path, required=True)
             p.add_argument("--harbor", default=shutil.which("harbor") or "harbor")
             p.add_argument("--out", type=Path)
-    args = parser.parse_args(argv)
-    current = plan(args.tranche, args.machines)
+    return parser.parse_args(argv)
 
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse(argv)
+    current = plan(args.tranche, args.machines)
     if args.command == "plan":
         if args.json:
             print(json.dumps(current, indent=1))
-            return
-        trials = current["trials"]
-        print(f"{args.tranche}: {len(trials)} trials, cap ${current['cap_usd']}, plan_sha256 {current['plan_sha256']}")
-        print("harness versions:", current["harness_versions"], "models:", current["models"])
-        for machine in current["machine_cap_usd"]:
-            mine = [t for t in trials if t["machine"] == machine]
-            if args.machine and machine != args.machine:
-                continue
-            seconds = sum(task_meta()[t["task"]]["agent_timeout_sec"] for t in mine)
-            print(f"  {machine}: {len(mine)} trials on {len({t['task'] for t in mine})} tasks, cap ${current['machine_cap_usd'][machine]}, agent-timeout sum {seconds / 3600:.1f} h")
+        else:
+            print_plan(current, args.machine)
         return
-
     if not args.machine:
         raise SystemExit("--machine is required")
     if args.command == "prefetch":
         problems = prefetch(current, args.machine, task_meta())
         print("\n".join(problems) or "All images present and matching the snapshot.")
         raise SystemExit(1 if problems else 0)
-
-    check_authorization(args.authorization, current, dt.datetime.now(dt.UTC))
-    if not os.environ.get(KEY_ENV):
-        raise SystemExit(f"{KEY_ENV} for the tranche's project is not set")
-    slots = {m["name"]: m["slots"] for m in current["machines"]}[args.machine]
-    out = args.out or OUT_ROOT / args.tranche / args.machine
-    summary = asyncio.run(execute(current, args.machine, out, slots, harbor=args.harbor))
-    print(json.dumps(summary))
+    run_command(args, current)
 
 
 if __name__ == "__main__":

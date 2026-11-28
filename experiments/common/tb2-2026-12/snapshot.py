@@ -3,25 +3,40 @@
 Network step, run once by the operator; the committed JSON is what every other script reads.
 It reads public task metadata only (task.toml), never a task's tests or solution.
 
-    python snapshot.py --harbor <harbor checkout at the locked commit> \
-        --tb2 <terminal-bench-2 checkout at the registry commit> --images <images.json>
+    python snapshot.py --harbor .cache/tb2-snapshot/harbor \
+        --tb2 .cache/tb2-snapshot/terminal-bench-2 --images .cache/tb2-snapshot/images.json
+
+Both checkouts (the locked Harbor commit and the registry's terminal-bench-2 commit) and the
+image map must live inside this repository, normally in the ignored .cache/ directory.
 
 `--images` is optional: a {task: {image, digest, platforms}} map resolved from Docker Hub.
 """
 
 import argparse
 import json
+import os
 import subprocess
 import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
 LOCK = HERE.parent / "harbor-interop" / "lock.json"
 DATASET = ("terminal-bench", "2.0")
 
 
+def inside_repository(path: Path) -> Path:
+    resolved = Path(os.path.realpath(path))
+    if not resolved.is_relative_to(ROOT):
+        raise SystemExit(f"{path} is outside the repository")
+    return resolved
+
+
 def git_head(path: Path) -> str:
-    return subprocess.run(["git", "-C", str(path), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+    checkout = inside_repository(path)
+    if not (checkout / ".git").exists():
+        raise SystemExit(f"{path} is not a git checkout")
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout, check=True, capture_output=True, text=True).stdout.strip()
 
 
 def build(harbor: Path, tb2: Path, images: dict) -> dict:
@@ -74,8 +89,9 @@ def main() -> None:
     parser.add_argument("--images", type=Path)
     parser.add_argument("--out", type=Path, default=HERE / "tb2-metadata.json")
     args = parser.parse_args()
-    images = json.loads(args.images.read_text()) if args.images else {}
-    args.out.write_text(json.dumps(build(args.harbor, args.tb2, images), indent=1) + "\n")
+    images = json.loads(inside_repository(args.images).read_text()) if args.images else {}
+    harbor, tb2, out = inside_repository(args.harbor), inside_repository(args.tb2), inside_repository(args.out)
+    out.write_text(json.dumps(build(harbor, tb2, images), indent=1) + "\n")
     print(f"Wrote {args.out}")
 
 

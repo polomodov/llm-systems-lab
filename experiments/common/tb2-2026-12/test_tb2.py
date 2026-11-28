@@ -16,6 +16,8 @@ import accounting  # noqa: E402
 import launcher  # noqa: E402
 import subset  # noqa: E402
 
+CACHE = launcher.ROOT / ".cache" / "tb2-tests"
+CACHE.mkdir(parents=True, exist_ok=True)
 NOW = dt.datetime(2026, 12, 1, tzinfo=dt.UTC)
 MACHINES = [{"name": "ryzen", "slots": 4, "platform": "linux/amd64"}, {"name": "m5", "slots": 2, "platform": "linux/arm64", "emulate_amd64": True}]
 
@@ -50,7 +52,7 @@ class SubsetTest(unittest.TestCase):
 
 class PlanTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp(dir=CACHE))
         self.machines = write_machines(self.tmp)
 
     def test_counts_match_the_budget_table(self):
@@ -85,6 +87,18 @@ class PlanTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             launcher.assign_machines([trial], [{"name": "m5", "slots": 2, "platform": "linux/arm64"}], meta)
 
+    def test_paths_outside_the_repository_are_refused(self):
+        outside = Path(tempfile.mkdtemp()) / "machines.json"
+        outside.write_text(json.dumps({"machines": MACHINES}))
+        with self.assertRaisesRegex(SystemExit, "outside the repository"):
+            launcher.plan("W1", outside)
+
+    def test_repeats_are_bounded(self):
+        tranches = launcher.load(launcher.TRANCHES)
+        tranches["tranches"]["W1"]["repeats"] = 10**9
+        with self.assertRaises(SystemExit):
+            launcher.expand("W1", tranches, launcher.load(launcher.SUBSET))
+
     def test_plan_hash_changes_with_machines(self):
         a = launcher.plan("W1", self.machines)["plan_sha256"]
         b = launcher.plan("W1", None)["plan_sha256"]
@@ -103,7 +117,7 @@ class PlanTest(unittest.TestCase):
 
 class AuthorizationTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp(dir=CACHE))
         self.current = launcher.plan("W1", write_machines(self.tmp))
         self.auth = {
             "tranche": "W1", "plan_sha256": self.current["plan_sha256"], "approved_by": "Alex",
@@ -157,7 +171,7 @@ def fake_runner(outcomes):
 
 class ExecuteTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp())
+        self.tmp = Path(tempfile.mkdtemp(dir=CACHE))
         self.current = launcher.plan("W1", write_machines(self.tmp))
 
     def run_machine(self, runner, cap=None, machine="m5"):
