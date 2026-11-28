@@ -1,8 +1,10 @@
 """Per-tranche spend accounting for the Terminal-Bench 2.0 study. No network access.
 
-    python accounting.py summary --tranche W0 [--ledger <path> ...]
-    python accounting.py reconcile --tranche W0 --authorization authorizations/W0.json \
-        --costs <OpenAI costs export.json> [--ledger <path> ...]
+    python accounting.py summary --tranche W0
+    python accounting.py reconcile --tranche W0 --authorization W0.json --costs costs-W0.json
+
+Ledgers are read from .cache/tb2-2026-12/<tranche>/*/ledger.jsonl, the authorization from
+authorizations/ and the costs export from billing/ in this directory.
 
 `summary` totals the launcher ledgers (one per machine) by arm: trials, passes, infrastructure
 errors, harness-reported cost, unknown cost and tokens.
@@ -20,16 +22,14 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from launcher import inside_repository, load, plan
+from launcher import AUTHORIZATIONS, BILLING, HERE as TOOLING, load, pick, plan
 
 HERE = Path(__file__).resolve().parent
 OUT_ROOT = HERE.parents[2] / ".cache" / "tb2-2026-12"
 TOLERANCE = 0.10
 
 
-def ledgers_for(tranche: str, explicit: list[Path] | None) -> list[Path]:
-    if explicit:
-        return [inside_repository(path) for path in explicit]
+def ledgers_for(tranche: str) -> list[Path]:
     return sorted((OUT_ROOT / tranche).glob("*/ledger.jsonl"))
 
 
@@ -127,21 +127,20 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("summary", "reconcile"):
         p = sub.add_parser(name)
-        p.add_argument("--tranche", required=True)
-        p.add_argument("--ledger", type=Path, action="append")
+        p.add_argument("--tranche", required=True, choices=sorted(load(TOOLING / "tranches.json")["tranches"]))
         if name == "reconcile":
-            p.add_argument("--authorization", type=Path, required=True)
-            p.add_argument("--costs", type=Path, required=True)
+            p.add_argument("--authorization", required=True, help="file name in authorizations/")
+            p.add_argument("--costs", required=True, help="file name in billing/")
     args = parser.parse_args()
-    events = finished_events(ledgers_for(args.tranche, args.ledger))
+    events = finished_events(ledgers_for(args.tranche))
     if args.command == "summary":
         print(json.dumps(summarize(events), indent=1))
         return
-    auth = load(args.authorization)
+    auth = load(pick(AUTHORIZATIONS, args.authorization))
     if auth["tranche"] != args.tranche:
         raise SystemExit("Authorization belongs to another tranche")
-    expected = len(plan(args.tranche, Path(auth["machines_file"]) if auth.get("machines_file") else None)["trials"])
-    result = reconcile(events, expected, load(args.costs), auth["openai_project_id"])
+    expected = len(plan(args.tranche, pick(TOOLING, auth["machines_file"]) if auth.get("machines_file") else None)["trials"])
+    result = reconcile(events, expected, load(pick(BILLING, args.costs)), auth["openai_project_id"])
     print(json.dumps(result, indent=1))
     raise SystemExit(0 if result["status"] == "reconciled" else 1)
 

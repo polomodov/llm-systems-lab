@@ -1,7 +1,7 @@
 {
  "tranche": "W0",
  "plan_sha256": "<from: python launcher.py plan --tranche W0 --machines machines.json>",
- "machines_file": "experiments/common/tb2-2026-12/machines.json",
+ "machines_file": "machines.json",
  "approved_by": "Alex",
  "approval_reference": "<link to the message in which Alex approved this tranche>",
  "openai_project_id": "proj_<dedicated project for this tranche>",

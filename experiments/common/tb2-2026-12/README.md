@@ -9,7 +9,7 @@ This directory prepares the paid WP3 study from [research-program.md](../../../d
 | File | What it is |
 | --- | --- |
 | [`tb2-metadata.json`](tb2-metadata.json) | Snapshot of the 89 tasks as pinned Harbor's `registry.json` lists them: repository commit, path, difficulty, category, timeouts, resources, image tag and, where resolved, image digest and platforms. Public `task.toml` metadata only; no tests or solutions were read |
-| [`snapshot.py`](snapshot.py) | Rebuilds that snapshot from a Harbor checkout and a Terminal-Bench 2 checkout placed in the ignored `.cache/tb2-snapshot/` (network step). Like the launcher and accounting scripts, it refuses paths outside the repository |
+| [`snapshot.py`](snapshot.py) | Rebuilds that snapshot from a Harbor checkout and a Terminal-Bench 2 checkout placed in the ignored `.cache/tb2-snapshot/` (network step) |
 | [`subset.py`](subset.py), [`subset.json`](subset.json) | Seeded stratified draw: the 40 study tasks and the 5 W0 qualification tasks. `--check` proves the committed file is the draw |
 | [`tranches.json`](tranches.json) | W0–W4: arms, repeats, target and cap in USD, harness pins (read from each `experiments/<harness>/harness.json`), model slots and reserve per running trial |
 | [`launcher.py`](launcher.py) | Batch launcher: plan, image prefetch and the authorized run with a concurrency limit, a spend cap and a kill switch |
@@ -29,10 +29,10 @@ What the draw contains, from `subset.json`: 13 software-engineering tasks, the r
 1. **Images.** `python launcher.py prefetch --tranche W1 --machines machines.json --machine ryzen` pulls each task image once and checks it against the snapshot digest. Anonymous Docker Hub pulls are rate-limited (a 429 stopped the first oracle check in the cloud), so pull ahead, log in with `docker login` on each machine, and let Harbor reuse the local image.
 2. **Plan.** `python launcher.py plan --tranche W0 --machines machines.json` prints trials per machine, each machine's share of the cap and the plan hash. `--json` prints every trial.
 3. **Project and key.** One OpenAI project per tranche, with a project budget at the tranche cap and one API key used by nothing else. The key goes into `OPENAI_API_KEY` in the shell that starts the launcher; it is never written to a file in this repository.
-4. **Authorization.** Copy `authorization.example.json` to `authorizations/<tranche>.json` and fill in the plan hash from step 2, the project ID, the key ID (not the key), the cap, an expiry and the reference to Alex's approval message. The launcher refuses to start if any of these do not match, if the plan changed after approval, or if a model slot is still unchosen.
-5. **Run** on each machine: `python launcher.py run --tranche W0 --machines machines.json --machine ryzen --authorization authorizations/W0.json`. Output goes to the ignored `.cache/tb2-2026-12/<tranche>/<machine>/`: `ledger.jsonl`, one Harbor job per trial, and Harbor's own logs. Rerunning the same command resumes; finished trials are not run again.
+4. **Authorization.** Copy `authorization.example.json` to `authorizations/<tranche>.json` and fill in the plan hash from step 2, the project ID, the key ID (not the key), the cap, an expiry and the reference to Alex's approval message. The launcher refuses to start if any of these do not match, if the plan changed after approval, or if a model slot is still unchosen. File options take names, not paths: `--machines` reads from this directory, `--authorization` from `authorizations/`, `--costs` from `billing/`.
+5. **Run** on each machine: `python launcher.py run --tranche W0 --machines machines.json --machine ryzen --authorization W0.json`. Output goes to the ignored `.cache/tb2-2026-12/<tranche>/<machine>/`: `ledger.jsonl`, one Harbor job per trial, and Harbor's own logs. Rerunning the same command resumes; finished trials are not run again.
 6. **Stop.** `touch .cache/tb2-2026-12/<tranche>/<machine>/STOP` stops admission; running trials finish and are recorded.
-7. **Reconcile** after the last trial and once billing has settled (see below): `python accounting.py reconcile --tranche W0 --authorization authorizations/W0.json --costs costs-W0.json`. The next tranche starts only after this reports `reconciled` and Alex says go.
+7. **Reconcile** after the last trial and once billing has settled (see below): `python accounting.py reconcile --tranche W0 --authorization W0.json --costs costs-W0.json`, with the export saved as `billing/costs-W0.json`. The next tranche starts only after this reports `reconciled` and Alex says go.
 
 ## Spend control
 
@@ -44,7 +44,7 @@ What the draw contains, from `subset.json`: 13 software-engineering tasks, the r
 
 ```bash
 curl -s "https://api.openai.com/v1/organization/costs?start_time=<unix>&group_by=project_id&limit=180" \
-  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" > costs-W0.json
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" > experiments/common/tb2-2026-12/billing/costs-W0.json
 ```
 
 The response shape assumed by `accounting.py` (buckets with `results[].amount.value` and `project_id`) follows OpenAI's Costs API reference and is **unverified** against a live export; W0 checks it.

@@ -6,7 +6,9 @@ across trials: which trial goes next, how many run at once on this machine, and 
     python launcher.py plan --tranche W0 --machines machines.json [--machine ryzen]
     python launcher.py prefetch --tranche W0 --machines machines.json --machine ryzen
     python launcher.py run --tranche W0 --machines machines.json --machine ryzen \
-        --authorization authorizations/W0.json
+        --authorization W0.json
+
+File options take names: --machines from this directory, --authorization from authorizations/.
 
 `plan` and `prefetch` make no model request. `run` refuses to start without an authorization
 file whose plan hash, tranche, cap and expiry match; see README.md. Stop a running tranche by
@@ -63,16 +65,21 @@ class Trial:
     machine: str = ""
 
 
-def inside_repository(path: Path) -> Path:
-    """Resolve a path given on the command line and refuse anything outside this repository."""
-    resolved = Path(os.path.realpath(path))
-    if not resolved.is_relative_to(ROOT):
-        raise SystemExit(f"{path} is outside the repository")
-    return resolved
+AUTHORIZATIONS = HERE / "authorizations"
+BILLING = HERE / "billing"
+
+
+def pick(directory: Path, name: str) -> Path:
+    """Return the file called `name` from a listing of `directory`; command lines pass names, never paths."""
+    wanted = os.path.basename(name)
+    found = {p.name: p for p in directory.glob("*.json")} if directory.is_dir() else {}
+    if wanted not in found:
+        raise SystemExit(f"No {wanted} in {directory.relative_to(ROOT)}")
+    return found[wanted]
 
 
 def load(path: Path) -> dict:
-    return json.loads(inside_repository(path).read_text())
+    return json.loads(path.read_text())
 
 
 def seeded(seed: str, name: str) -> str:
@@ -367,11 +374,11 @@ def print_plan(current: dict, only: str | None) -> None:
 
 
 def run_command(args, current: dict) -> None:
-    check_authorization(args.authorization, current, dt.datetime.now(dt.UTC))
+    check_authorization(pick(AUTHORIZATIONS, args.authorization), current, dt.datetime.now(dt.UTC))
     if not os.environ.get(KEY_ENV):
         raise SystemExit(f"{KEY_ENV} for the tranche's project is not set")
     slots = {m["name"]: m["slots"] for m in current["machines"]}[args.machine]
-    out = inside_repository(args.out) if args.out else OUT_ROOT / args.tranche / args.machine
+    out = OUT_ROOT / args.tranche / args.machine
     summary = asyncio.run(execute(current, args.machine, out, slots, harbor=args.harbor))
     print(json.dumps(summary))
 
@@ -381,21 +388,20 @@ def parse(argv: list[str] | None):
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("plan", "prefetch", "run"):
         p = sub.add_parser(name)
-        p.add_argument("--tranche", required=True)
-        p.add_argument("--machines", type=Path)
+        p.add_argument("--tranche", required=True, choices=sorted(load(TRANCHES)["tranches"]))
+        p.add_argument("--machines", help="file name in this directory, e.g. machines.json")
         p.add_argument("--machine")
         if name == "plan":
             p.add_argument("--json", action="store_true", help="print the full plan with trials")
         if name == "run":
-            p.add_argument("--authorization", type=Path, required=True)
+            p.add_argument("--authorization", required=True, help="file name in authorizations/, e.g. W0.json")
             p.add_argument("--harbor", default=shutil.which("harbor") or "harbor")
-            p.add_argument("--out", type=Path)
     return parser.parse_args(argv)
 
 
 def main(argv: list[str] | None = None) -> None:
     args = parse(argv)
-    current = plan(args.tranche, args.machines)
+    current = plan(args.tranche, pick(HERE, args.machines) if args.machines else None)
     if args.command == "plan":
         if args.json:
             print(json.dumps(current, indent=1))

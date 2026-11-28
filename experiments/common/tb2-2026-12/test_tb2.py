@@ -87,11 +87,10 @@ class PlanTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             launcher.assign_machines([trial], [{"name": "m5", "slots": 2, "platform": "linux/arm64"}], meta)
 
-    def test_paths_outside_the_repository_are_refused(self):
-        outside = Path(tempfile.mkdtemp()) / "machines.json"
-        outside.write_text(json.dumps({"machines": MACHINES}))
-        with self.assertRaisesRegex(SystemExit, "outside the repository"):
-            launcher.plan("W1", outside)
+    def test_file_options_take_names_not_paths(self):
+        self.assertEqual(launcher.pick(launcher.HERE, "../../tb2-2026-12/tranches.json"), launcher.TRANCHES)
+        with self.assertRaises(SystemExit):
+            launcher.pick(launcher.HERE, "/etc/passwd")
 
     def test_repeats_are_bounded(self):
         tranches = launcher.load(launcher.TRANCHES)
