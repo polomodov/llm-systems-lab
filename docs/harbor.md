@@ -13,6 +13,7 @@ No model request has been made on this track. All evidence so far is offline: fi
 | [`harbor-native-2026-11`](../experiments/common/harbor-native-2026-11/README.md) | The same task with `claude-sonnet-5-5` and `gpt-6.1-sol` | **Current pilot.** Six prepared records, USD 12 target, spending not authorized |
 | [`model-refresh-2026-11`](../experiments/common/model-refresh-2026-11/README.md) | Migration report and offline qualification for those models | Reference |
 | [`pilot-execution`](../experiments/common/pilot-execution/README.md) | Runs exactly one authorized Trial, and hands finished work to an independent evaluator | Current tooling |
+| [`tb2-2026-12`](../experiments/common/tb2-2026-12/README.md) | Terminal-Bench 2.0 study for WP3: 40-task seeded subset, batch launcher with a concurrency limit and spend cap, per-tranche accounting, W0 qualification protocol | Prepared, no model request made, not authorized |
 | [`campaigns/2026-11-first-comparison`](../experiments/common/campaigns/2026-11-first-comparison/README.md) | Draft plan for the comparison campaigns: 6 pilots and 36 comparison runs, 18 each for Anthropic and OpenAI | Preparation only, not frozen |
 
 The two `harbor-native-*` directories share 18 identical files. This is deliberate: sealed records must keep their exact inputs. Do not merge them.
