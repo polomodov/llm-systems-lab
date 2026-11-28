@@ -1,6 +1,6 @@
 # Research program: cost per accepted task across the LLM stack
 
-Date: 2026-11-28, extended the same day with planned labs and whitepapers. Document class: author's plan with pre-registered hypotheses. Nothing here is a result. Every hypothesis has a refutation criterion written before its run; a refuted hypothesis is published as such.
+Date: 2026-11-28, extended the same day with planned labs, whitepapers, a workshop-grade study and an arXiv plan. Document class: author's plan with pre-registered hypotheses. Nothing here is a result. Every hypothesis has a refutation criterion written before its run; a refuted hypothesis is published as such.
 
 This page turns three labs into one research track for an independent researcher: pre-registered hypotheses, planned labs, milestones and the whitepapers they add up to. [roadmap.md](roadmap.md) stays the source for this lab's directions; this page orders them by what they publish and links them to the two companion labs:
 
@@ -25,10 +25,10 @@ Each hypothesis is tested once under the stated conditions. "Unknown" is a valid
 | S1 | Serving | A server factor (batch neighbors or backend) changes the agent's next action at least half as often as replacing one run ID in the prompt | Action-change rate of S2b and S3 is below half of the P1 anchor | [LAB53](labs/LAB53-serving-noise.md) stage A, H3 | $0, local |
 | S2 | Serving | On T002 with Pi and Qwen3.5-9B, Apple M5 Max gives a lower local CPAT than Ryzen AI Max+ 395 at the same acceptance rate | Ryzen CPAT is equal or lower, or acceptance rates differ by a Fisher p < 0.05 so CPAT is not comparable | Pi triples on both machines, energy metered at the wall | $0, local |
 | S3 | Serving | Enabling the prompt cache cuts T002 wall-clock by at least 30% without lowering acceptance | Wall-clock drops by less than 20%, or acceptance drops by a Fisher p < 0.05 | Paired 10+10 series; needs a bridge change and a ledger row first | $0, local |
-| H1 | Harness | Within one cohort (one model), at least one harness reaches `pass^3` on a task where another does not | All harnesses of the cohort give the same `pass^3` on both tasks | LAB09 cohort, 3 harnesses × 2 tasks × 3 repeats | paid |
+| H1 | Harness | Within one cohort (one model), at least one harness reaches `pass^3` on a task where another does not | All harnesses of the cohort give the same `pass^3` on both tasks | [Workshop-grade study](#workshop-grade-study): 3 harnesses × 2 models × 40 tasks × 5 repeats | paid |
 | H2 | Harness | CPAT differs between harnesses more than the acceptance rate does | max/min CPAT ratio is smaller than max/min acceptance ratio | Same cohort | paid |
 | H3 | Harness | Most failures are finishing failures (no commit, no report), not wrong edits | Wrong code is the majority class in the failure review | Same cohort plus local runs | paid |
-| R1 | Gateway | A cheap→strong cascade with the task's hidden check as verifier lowers CPAT only where the closed-form breakeven of the routing lab predicts it | Measured CPAT ordering contradicts the formula's prediction from the measured verifier recall and false-positive rate | Model matrix (roadmap direction 3) replayed through the routing lab calculator | paid |
+| R1 | Gateway | A cheap→strong cascade with the task's hidden check as verifier lowers CPAT only where the closed-form breakeven of the routing lab predicts it | Measured CPAT ordering contradicts the formula's prediction from the measured verifier recall and false-positive rate | The two models of the workshop study replayed through the routing lab calculator | $0 extra |
 | P1 | Payment | The token profile of a real agent task is within 2× of the vendor profile used in the subscription deck (2.8M input, 90% cache hits, 60K output per task) | Median input tokens, cache-hit share or output tokens per accepted task differ by more than 2× | Token counts from H1–H3 traces | $0 extra |
 | A1 | Harness | At least one of the four ablations in roadmap direction 2 changes neither `pass@3` nor CPAT, and its component can be removed | All four ablations change `pass@3` or CPAT in two paired series | LAB10 | paid |
 
@@ -69,10 +69,10 @@ Each milestone publishes three things: a report in the lab with every run ID, th
 | M0 | Agenda registered | all | This page; one `raw/protocol.md` per experiment committed before its first request | $0 | 2026-12-05 |
 | M1 | Serving noise | S1 | LAB53 report; new deck "Serving noise and agent decisions" | $0 | 2026-12-19 |
 | M2 | Local station economics | S2, S3 | Report; replaces the illustrative local slide of "Own inference or API" with measured CPAT | $0 | 2027-01-09 |
-| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $48 | 2027-01-23 |
-| M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | ≈ $35 | 2027-02-13 |
-| M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $15 | 2027-02-27 |
-| M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $11 | 2027-02-13 |
+| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3) | 2027-04-30 |
+| M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | $0 extra | 2027-05-31 |
+| M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4) | 2027-04-30 |
+| M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $50 (W5) | 2027-01-31 |
 | M7 | Payment track | LAB64–LAB66 | Feeds WP5; LAB64 and LAB66 start at M0 because they need calendar time, not money | $0 API | 2027-04-30 |
 
 Dates are the author's estimates for one operator working part-time; machine hours come from the lab manuals. A milestone that misses its date publishes what exists and the reason.
@@ -81,13 +81,13 @@ Dates are the author's estimates for one operator working part-time; machine hou
 
 1. **M0, then M1 and M2 in parallel.** Both run only on local machines. They produce the first own numbers while the paid track is qualified, and they exercise the evaluation workflow before money is at stake. Close the open `awaiting_review` record before M1.
 2. **M3** needs M0 and a decision on the API route (below). It opens the paid track with pilots; the comparison series starts only after all pilots of the cohort pass their gates.
-3. **M4** needs M3's cohort as the shared cell of the model matrix and routing-lab stage 2 (a cascade in code, not only in analysis).
+3. **M4** needs M3's two models and routing-lab stage 2 (a cascade in code, not only in analysis).
 4. **M5** needs M3 and reuses its best cell.
 
 ### Stop criteria
 
 - M1: if H1 of LAB53 (baseline determinism) fails on S0, the bridge is not deterministic and S3 and the paid track wait until it is explained.
-- M3: if every harness reaches `pass^3` on both tasks, the tasks are too easy: add T007 or T009 (roadmap direction 4) before M5. If none reaches `pass@3`, investigate model and contract before harnesses.
+- M3: the pilot decision rules in [Analysis and power](#analysis-and-power) apply: grow the task subset if σ_d exceeds 0.30, redraw it if every harness passes under 10% or over 90%.
 - Any milestone: a run with `model_mismatch` or unknown cost is excluded from groups and reported, not retried silently.
 
 ## Whitepapers
@@ -98,7 +98,7 @@ Labs are the unit of work; whitepapers are the unit of publication. Each paper a
 | --- | --- | --- | --- | --- | --- |
 | WP1 | How much of agent variance comes from the server? | Serving factors change agent actions about as often as a one-token prompt change, so repeat counts must account for the server | LAB53, LAB55, LAB58 | 200+ replayed responses per condition, 20 local attempts, a cross-provider replay | 2027-02 |
 | WP2 | A 128 GB workstation as an agent server: cost per accepted task | Local CPAT beats the cheapest comparable API only for small models and long-running use; engine and cache choices move it more than hardware does | LAB54, LAB55, LAB56, LAB57, LAB25 | Pi triples on two machines, engine replay, energy logs | 2027-03 |
-| WP3 | Same model, different harness | With the model fixed, harnesses differ more in cost and finishing than in coding | LAB09, LAB10, LAB61, LAB62, LAB20, LAB63 | One full cohort (18 runs + pilots), ablation pairs, two-judge agreement | 2027-04 |
+| WP3 | Same model, different harness | With the model fixed, harnesses differ more in cost and finishing than in coding | LAB09, LAB10, LAB61, LAB62, LAB20, LAB63 | The workshop study: 1,200 main runs, 120 ablation runs, two-judge agreement on a sample | 2027-05 |
 | WP4 | Gateway economics on real agent traffic | Timeouts, caches and cascades decide the bill; the closed-form model predicts which cascades pay | LAB58, LAB59, LAB60, LAB61, routing-lab stages 2–4 | Model matrix, cancellation probes, cache shares | 2027-05 |
 | WP5 | Subscription, seat or API, measured | On measured token profiles the break-even differs from vendor-profile estimates by more than the plan prices do | LAB64, LAB65, LAB66, P1 | Diary, quota deltas, 12 weeks of prices | 2027-06 |
 | WP6 | Cost per accepted task across the LLM stack | Synthesis: which layer moves CPAT most for agent work | All of the above | WP1–WP5 datasets | 2027-Q3 |
@@ -134,24 +134,92 @@ The author will fund paid runs through OpenRouter. This changes the conditions o
 - Cost is reconciled from OpenRouter's per-generation records against the harness's own `cost_usd`. Whether each pinned harness exposes the generation ID is **unverified**.
 - Harness support at the pinned versions is **unverified** for all harnesses. Pi, OpenCode and mini-SWE-agent (through LiteLLM) are the likeliest to accept an OpenAI-compatible endpoint; Claude Code and Codex are built around their vendors' APIs. Verify each with the offline loopback fixtures, then one pilot, before counting it in a cohort.
 
-**Proposed M3 cohort.** One model reached through OpenRouter, three open harnesses: Pi, OpenCode and mini-SWE-agent; tasks T002 and T004; three repeats. Claude Code and Codex join only after their OpenRouter route passes a pilot, or through direct keys as a separate cohort. The exact OpenRouter model slug and the upstream provider are chosen and recorded in the protocol before the first pilot.
+**Proposed cohort.** Three open harnesses first: Pi, OpenCode and mini-SWE-agent; the workshop study below fixes tasks, models and repeats. Claude Code and Codex join only after their OpenRouter route passes a pilot, or through direct keys as a separate cohort. The exact OpenRouter model slug and the upstream provider are chosen and recorded in the protocol before the first pilot.
 
 ### Budget
 
-Targets come from the existing plans at USD 2 per run: [campaign](../experiments/common/campaigns/2026-11-first-comparison/README.md) pilots and runs, [roadmap](roadmap.md) directions 2 and 3. They are arithmetic targets under observed cost policy, not caps.
+The budget lives in [Workshop budget](#workshop-budget). The earlier tranches on T002 and T004 shrink to the W0 qualification.
 
-| Tranche | Covers | Runs | Target | With 30% overshoot reserve |
-| --- | --- | --- | --- | --- |
-| 1 | OpenRouter route qualification: one pilot per harness per task | 6 | $12 | $16 |
-| 2 | M3 cohort: 3 harnesses × 2 tasks × 3 repeats | 18 | $36 | $47 |
-| 3 | M4 model matrix: one harness × 2 more models × 2 tasks × 3 repeats | 12 | ≈ $35 | $45 |
-| 4 | M5 ablation: `without-spec` and one more variant on the best cell, paired | 6–8 | ≈ $15 | $20 |
-| 5 | M6 provider probes: LAB58 replay and LAB59 cancellations | replays | ≈ $11 | $14 |
-| | **Total** | 42–44 agent runs plus replays | **≈ $109** | **≈ $142** |
+## Workshop-grade study
 
-The model matrix target assumes one cheaper and one more expensive model than the cohort model; the expensive one dominates the tranche and must be re-priced when chosen. OpenRouter's fee on credit purchases is not included; check it on OpenRouter's pricing page at top-up time.
+The author's target is papers at the level of a NeurIPS, ICLR or ICML workshop, posted to arXiv. Two lab tasks and three repeats cannot carry that, so the harness comparison (WP3) and the provider-variance part of WP1 move to a public benchmark, more models and more repeats. T002 and T004 remain the lab's qualification and local tasks.
 
-**Top-up rule.** Fund one tranche at a time. The next tranche is funded only after the previous one is reconciled: settled spend per run, no unknown costs, and the stop criteria checked. Recommended first top-up: **$20** for tranche 1, then **$50** for tranche 2. The one exception: tranche 5 can be funded together with tranche 1, $34 in total, because it needs no harness and qualifies the OpenRouter route on its own. LAB65 spends subscription quota, not API credit. Every paid run still needs the author's explicit go-ahead for its tranche; funding is not authorization.
+### Design of the WP3 study
+
+| Factor | Choice | Why |
+| --- | --- | --- |
+| Tasks | A 40-task subset of Terminal-Bench 2.0, stratified by its difficulty labels and fixed by a seeded draw recorded before the first run | Public, containerized, run through Harbor, which this lab already pins; 89 tasks in total; frontier agents score below 65%, so no ceiling ([paper](https://arxiv.org/abs/2601.11868)) |
+| Harnesses | Three that pass qualification on both models; candidates: Pi, OpenCode, mini-SWE-agent, then Claude Code and Codex on direct routes | Same model, different harness |
+| Models | Two: one mid-price frontier model and one cheaper open-weight model, each pinned to one upstream | Tests whether harness effects survive a model change |
+| Repeats | 5 per task × harness × model | `pass^k` and within-task variance; more tasks beat more repeats for power |
+| Main runs | 3 × 2 × 40 × 5 = 1,200 | |
+| Ablation | Best harness, mid model, one variant, 40 × 3 = 120 | A1 on a public benchmark |
+
+Whether Harbor 0.25.0 runs the Terminal-Bench 2.0 registry unchanged with each pinned harness adapter is **unverified**; the qualification tranche checks it on five tasks before anything else is paid for.
+
+### Analysis and power
+
+- **Primary outcome:** per-task pass rate. Harness effects are estimated with a mixed-effects logistic model (task as a random intercept, harness and model as fixed effects) and checked with a task-level paired bootstrap. Three pairwise harness comparisons per model use Holm correction.
+- **CPAT:** ratio of harnesses with a 95% interval from a bootstrap that resamples tasks, reported only next to the pass-rate difference.
+- **Minimum detectable difference** in pass rate, paired over tasks, 80% power. σ_d is the standard deviation of the per-task difference between two harnesses. It is unknown until the pilot, so two values are shown:
+
+| σ_d | Tasks | α = 0.05 | α = 0.05 / 3 (Holm, worst case) |
+| --- | --- | --- | --- |
+| 0.25 | 40 | 11 pp | 13 pp |
+| 0.25 | 60 | 9 pp | 10 pp |
+| 0.35 | 40 | 16 pp | 18 pp |
+| 0.35 | 89 | 10 pp | 12 pp |
+
+**Decision after the pilot.** If the pilot's σ_d exceeds 0.30, grow the subset toward all 89 tasks rather than adding repeats. If every harness passes under 10% or over 90% of the subset, redraw the subset within the difficulty band that discriminates. Both rules are fixed here, before the pilot.
+
+**Threats recorded in advance:** benchmark contamination for models trained after its release, Harbor adapter differences that are not the harness itself, upstream provider drift (measured by LAB58), and judge-free verification limited to the benchmark's own tests.
+
+### Workshop budget
+
+Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our harnesses; the targets below assume $1.50 per run for the mid model and $0.30 for the open-weight model. The pilot replaces both numbers before the main tranches are funded.
+
+| Tranche | Covers | Runs | Target |
+| --- | --- | --- | --- |
+| W0 | Route qualification: 3 harnesses × 2 models × 5 tasks | 30 | $30 |
+| W1 | Variance pilot: 3 harnesses × mid model × 40 tasks × 1 | 120 | $180 |
+| W2 | Main, mid model: the remaining 4 repeats | 480 | $720 |
+| W3 | Main, open-weight model: 3 × 40 × 5 | 600 | $180 |
+| W4 | Ablation | 120 | $180 |
+| W5 | Provider probes (LAB58, LAB59) at workshop scale | replays | $50 |
+| | **Total** | 1,350 agent runs plus replays | **≈ $1,340** |
+
+A 20% reserve for overshoot brings the ceiling to about **$1,600**. A lean version without W3 and W4 costs about $980, but loses the model factor. Rules from the earlier budget still hold: one tranche at a time, the next one funded only after the previous one is reconciled, and each tranche needs the author's explicit go-ahead.
+
+**Experiment token allowance.** The author has a separate token allowance for experiments; the provider, size and expiry are to be recorded here. Runs funded from it form their own route condition, exactly like OpenRouter runs, and the tranche table states which tranche each route pays for.
+
+## arXiv and venues
+
+| Paper | arXiv primary | Cross-list | First venue to target |
+| --- | --- | --- | --- |
+| WP1 Serving noise | cs.LG | cs.DC | ICLR 2027 workshops (evaluation, reproducibility) |
+| WP3 Same model, different harness | cs.SE | cs.AI, cs.LG | ICML 2027 workshops on agents, or LLM4Code-style SE workshops |
+| WP2 Workstation CPAT | cs.DC | cs.PF | Systems-for-ML workshops (MLSys, NeurIPS) |
+| WP4 Gateway economics | cs.DC | cs.SE | NeurIPS 2027 workshops |
+| WP5 Subscription, measured | cs.CY | cs.SE | Technical report on arXiv first |
+| WP6 Synthesis | cs.SE | cs.LG | After at least two papers are accepted somewhere |
+
+Workshop names and deadlines change every year and are **not verified** here. Typical windows: ICLR workshops around February, ICML workshops around May, NeurIPS workshops around August to September. Fix each target from its call for papers at M0.
+
+**Endorsement.** Since arXiv's [2026-01-21 policy](https://blog.arxiv.org/2026/01/21/attention-authors-updated-endorsement-policy/), a first-time submitter needs either an institutional email together with earlier authorship in the same endorsement domain, or a personal endorsement from an established arXiv author in that domain; arXiv staff cannot endorse. Action at M0: ask a colleague who already publishes in cs, ideally a co-author or reader of WP1, for an endorsement in the domain of the first submission. Check the endorsement page for which categories it covers at submission time.
+
+**Survey-style papers.** arXiv's computer science section has restricted review and position papers that have not passed peer review; whether that applies to WP6 is to be checked against arXiv's moderation rules at the time. WP1–WP5 are empirical papers with new data.
+
+**Format and order.** Each paper is LaTeX in `papers/WPn/` with the target venue's style file, a bibliography, and figures generated by scripts from the run records, so `make` rebuilds every number. The default order is: arXiv v1 when the workshop submission goes in, the workshop review, then arXiv v2 with the camera-ready changes. Before posting, check each call for papers: most ML workshops are non-archival and allow preprints, but anonymity rules for double-blind review differ.
+
+### Calendar for the first two papers
+
+| Date | WP1 (local, near $0) | WP3 (paid) |
+| --- | --- | --- |
+| 2026-12 | LAB53 stages A and B | Qualification W0; endorsement request |
+| 2027-01 | LAB55, LAB58; draft | Pilot W1; power decision |
+| 2027-02 | arXiv v1 and an ICLR 2027 workshop submission | Main W2 and W3 |
+| 2027-03–04 | Revision | Ablation W4; analysis; draft |
+| 2027-05 | | arXiv v1 and an ICML 2027 workshop submission |
 
 ## Out of scope
 
