@@ -86,12 +86,21 @@ Schedule: task list committed by 2026-12-31; tasks run 2027-01-04 to 2027-02-28;
 
 ## Design C: quota calibration (extends LAB65 into LAB68)
 
-Five public tasks of this lab (T002, T004 and three tasks from the WP3 subset) run sequentially, at most 5 a day, through Codex on the ChatGPT plan (the prepared SN-C01 condition) and OpenCode on OpenCode Go. The same tasks run on the API in WP3, so the conversion between quota and dollars is direct. 5 tasks × 3 repeats × 2 products = 30 runs. Claude Code is excluded (see the yellow zone); its conversion comes from the diary.
+Five public tasks of this lab (T002, T004 and three tasks from the WP3 subset) run sequentially, at most 5 a day, through Codex on the ChatGPT plan (the prepared SN-C01 condition) and OpenCode on OpenCode Go. 5 tasks × 3 repeats × 2 products = 30 runs.
+
+**API-equivalent cost** of a run = its observed token classes (uncached input, cached input, output, reasoning where reported) priced at the vendor's published API price for the observed model on the run date. This needs no matched API run. Where a WP3 arm happens to match the task, harness and model (for example Codex with the same model on a WP3 task), its billed cost is a cross-check of the pricing, not the conversion itself; T002, T004 and OpenCode have no matching WP3 arm. Claude Code is excluded (see the yellow zone); its conversion comes from the diary.
 
 | ID | Hypothesis | Refuted if |
 | --- | --- | --- |
 | C1 | (LAB65 on two plans) The API-equivalent dollars per 1 percentage point of weekly quota are stable within ±50% across tasks | The spread is wider than ±50% |
-| C2 | At the author's usage level a subscription delivers an accepted task at least 5× cheaper than the API (plan price × quota share consumed) | The factor is below 5× |
+| C2 | A subscription delivers an accepted task at least 5× cheaper than the API-equivalent cost, under both accountings below | The factor is below 5× under either accounting |
+
+C2 uses two accountings, both fixed here so the verdict cannot move with the convention:
+
+1. **Capacity allocation.** Allocated cost of a run = monthly plan price × (weekly-quota points consumed ÷ (100 × weekly windows per billing month)). Weekly windows per month are counted from the plan's reset times for that billing month (≈ 4.35 on average). A run that uses 10 points of one weekly window is allocated 10 ÷ 435 of the monthly fee, not 10%.
+2. **Realized utilization.** For the billing month that contains the runs: plan price ÷ all accepted tasks recorded in the diary (design A) for that product in that month, calibration runs included.
+
+The first says what an accepted task costs if the plan is used to capacity; the second says what it cost the author. Both are reported; C2 holds only if both clear 5×.
 
 Schedule: January 2027, after the WP3 runs. Each run needs the SN-C01 authorization and readiness checks; quota deltas below 5 percentage points are reported, not converted.
 
