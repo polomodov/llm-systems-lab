@@ -1,0 +1,147 @@
+{
+ "schema_version": 1,
+ "seed": "llm-systems-lab/WP3/terminal-bench-2.0/subset/v1",
+ "method": "Offline and deterministic. The draw is fixed by a seed string written here before any run:",
+ "dataset": {
+  "name": "terminal-bench",
+  "version": "2.0",
+  "git_url": "https://github.com/laude-institute/terminal-bench-2.git",
+  "git_commit_id": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c"
+ },
+ "metadata_sha256": "555db5c46b2bd3c186c2e61de957afdb0a6fe015649008e1dfe0f77b9311cbbe",
+ "population": {
+  "n": 89,
+  "by_difficulty": {
+   "easy": 4,
+   "hard": 30,
+   "medium": 55
+  },
+  "by_category": {
+   "data-processing": 4,
+   "data-querying": 1,
+   "data-science": 8,
+   "debugging": 5,
+   "file-operations": 5,
+   "games": 1,
+   "machine-learning": 3,
+   "mathematics": 4,
+   "model-training": 4,
+   "optimization": 1,
+   "personal-assistant": 1,
+   "scientific-computing": 8,
+   "security": 8,
+   "software-engineering": 26,
+   "system-administration": 9,
+   "video-processing": 1
+  },
+  "agent_timeout_sec": {
+   "sum": 148650.0,
+   "max": 12000.0,
+   "over_1800": 16
+  }
+ },
+ "subset": {
+  "quota": {
+   "easy": 2,
+   "medium": 25,
+   "hard": 13
+  },
+  "n": 40,
+  "by_difficulty": {
+   "easy": 2,
+   "hard": 13,
+   "medium": 25
+  },
+  "by_category": {
+   "data-querying": 1,
+   "data-science": 4,
+   "debugging": 4,
+   "file-operations": 1,
+   "machine-learning": 1,
+   "mathematics": 1,
+   "scientific-computing": 5,
+   "security": 4,
+   "software-engineering": 13,
+   "system-administration": 6
+  },
+  "agent_timeout_sec": {
+   "sum": 79350.0,
+   "max": 12000.0,
+   "over_1800": 11
+  },
+  "tasks": [
+   "bn-fit-modify",
+   "build-pmars",
+   "build-pov-ray",
+   "cancel-async-tasks",
+   "circuit-fibsqrt",
+   "cobol-modernization",
+   "compile-compcert",
+   "configure-git-webserver",
+   "custom-memory-heap-crash",
+   "db-wal-recovery",
+   "distribution-search",
+   "dna-insert",
+   "filter-js-from-html",
+   "fix-code-vulnerability",
+   "fix-ocaml-gc",
+   "git-multibranch",
+   "headless-terminal",
+   "install-windows-3.11",
+   "largest-eigenval",
+   "mailman",
+   "make-mips-interpreter",
+   "mcmc-sampling-stan",
+   "merge-diff-arc-agi-task",
+   "modernize-scientific-stack",
+   "mteb-leaderboard",
+   "mteb-retrieve",
+   "overfull-hbox",
+   "polyglot-rust-c",
+   "protein-assembly",
+   "pypi-server",
+   "qemu-alpine-ssh",
+   "raman-fitting",
+   "regex-chess",
+   "rstan-to-pystan",
+   "sanitize-git-repo",
+   "schemelike-metacircular-eval",
+   "sparql-university",
+   "sqlite-db-truncate",
+   "vulnerable-secret",
+   "winning-avg-corewars"
+  ]
+ },
+ "w0": {
+  "quota": {
+   "easy": 1,
+   "medium": 2,
+   "hard": 2
+  },
+  "max_agent_timeout_sec": 1800,
+  "n": 5,
+  "by_difficulty": {
+   "easy": 1,
+   "hard": 2,
+   "medium": 2
+  },
+  "by_category": {
+   "mathematics": 1,
+   "model-training": 1,
+   "scientific-computing": 1,
+   "software-engineering": 2
+  },
+  "agent_timeout_sec": {
+   "sum": 4500.0,
+   "max": 900.0,
+   "over_1800": 0
+  },
+  "tasks": [
+   "count-dataset-tokens",
+   "fix-git",
+   "model-extraction-relu-logits",
+   "torch-pipeline-parallelism",
+   "tune-mjcf"
+  ]
+ }
+}

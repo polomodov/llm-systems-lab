@@ -1,0 +1,6 @@
+{
+ "machines": [
+  {"name": "ryzen", "slots": 6, "platform": "linux/amd64"}
+ ],
+ "optional_after_w0": {"name": "m5", "slots": 2, "platform": "linux/arm64", "emulate_amd64": true}
+}

@@ -1,0 +1,36 @@
+{
+ "schema_version": 1,
+ "study": "WP3 same model, different harness on Terminal-Bench 2.0",
+ "status": "prepared_not_authorized",
+ "source": "docs/research-program.md, section Workshop budget",
+ "route": "OpenAI API direct, paid from the author's credits; never pooled with OpenRouter runs",
+ "harnesses": {
+  "codex": {"harbor_agent": "codex", "pin": "experiments/codex/harness.json", "kwargs": {"reasoning_effort": "medium"}},
+  "mini-swe-agent": {"harbor_agent": "mini-swe-agent", "pin": "experiments/mini-swe-agent/harness.json", "kwargs": {"reasoning_effort": "medium"}},
+  "pi": {"harbor_agent": "pi", "pin": "experiments/pi/harness.json", "kwargs": {"reasoning_effort": "medium"}}
+ },
+ "models": {
+  "sol": {
+   "id": "gpt-6.1-sol",
+   "harbor_model": "openai/gpt-6.1-sol",
+   "price_usd_per_mtok": {"input": 2, "cached_input": null, "output": 10},
+   "price_note": "List price checked 2026-11-07 in campaigns/2026-11-first-comparison. Requests above 272K input tokens cost 2x input and 1.5x output. Cached-input price unverified.",
+   "reserve_per_inflight_usd": 4
+  },
+  "cheap": {
+   "id": null,
+   "harbor_model": null,
+   "price_usd_per_mtok": null,
+   "price_note": "To be chosen in the protocol before W0; must be an OpenAI model covered by the credits.",
+   "reserve_per_inflight_usd": 1
+  }
+ },
+ "retry": "Harbor max_retries 0. A trial with an infrastructure error is recorded, not retried silently; a rerun is a new trial ID with a reason in the ledger.",
+ "tranches": {
+  "W0": {"purpose": "Qualification of the lifecycle on five non-study tasks", "tasks": "w0", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["sol", "cheap"], "repeats": 1, "target_usd": 30, "cap_usd": 36, "counts_toward_study": false},
+  "W1": {"purpose": "Variance pilot; sets sigma_d for the power decision", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["sol"], "repeats": 1, "first_repeat": 1, "target_usd": 180, "cap_usd": 216, "counts_toward_study": true, "after": "W0"},
+  "W2": {"purpose": "Main series on Sol, repeats 2 to 5", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["sol"], "repeats": 4, "first_repeat": 2, "target_usd": 720, "cap_usd": 864, "counts_toward_study": true, "after": "W1"},
+  "W3": {"purpose": "Main series on the cheaper model", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["cheap"], "repeats": 5, "target_usd": 180, "cap_usd": 216, "counts_toward_study": true, "after": "W2"},
+  "W4": {"purpose": "Ablation: best harness on Sol with one variant", "tasks": "subset", "harnesses": ["best-after-W2"], "models": ["sol"], "repeats": 3, "target_usd": 180, "cap_usd": 216, "counts_toward_study": true, "after": "W2", "variant": "chosen after W2 from roadmap direction 2"}
+ }
+}
