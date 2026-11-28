@@ -36,7 +36,7 @@ S1 restates LAB53 H3 and adopts its decision rules unchanged. H1–H3 restate th
 
 ## Planned labs
 
-LAB01–LAB53 already exist in the [course](labs/README.md). The program reuses LAB09, LAB10, LAB20, LAB25 and LAB53 and plans thirteen new labs, LAB54–LAB66, so that every layer has at least two independent measurements. Each new lab gets its own manual under `docs/labs/` before its first run, with the hypothesis below copied into its `raw/protocol.md`. A lab that needs a harness change also needs its ledger row first.
+LAB01–LAB53 already exist in the [course](labs/README.md). The program reuses LAB09, LAB10, LAB20, LAB25 and LAB53 and plans fifteen new labs, LAB54–LAB68, so that every layer has at least two independent measurements. Each new lab gets its own manual under `docs/labs/` before its first run, with the hypothesis below copied into its `raw/protocol.md`. A lab that needs a harness change also needs its ledger row first.
 
 | Lab | Layer | Question | Hypothesis · refuted if | Data and cost | Feeds |
 | --- | --- | --- | --- | --- | --- |
@@ -54,8 +54,10 @@ LAB01–LAB53 already exist in the [course](labs/README.md). The program reuses 
 | LAB62 | Harness | Can finishing failures be fixed by the harness, not the model? | A "commit and report before the turn cap" reminder raises local T002 passes from the baseline by a Fisher p < 0.05 · refuted otherwise | Pi local, 10+10 ABBA; needs a ledger row · $0 | WP3 |
 | LAB20 | Harness | Do two independent judges agree on the campaign outputs? | Existing manual; Cohen's κ threshold set in the protocol | Anonymized M3 outputs · $0 | WP3 validity |
 | LAB63 | Harness | Do boundaries hold in real paid runs? | No canary file outside the workspace and no off-allowlist URL is touched · refuted by one access | Canaries from roadmap direction 6 in every M3 workspace · $0 extra | WP3 validity |
-| LAB64 | Payment | What does the author's own agent work look like in tokens? | P1 on personal work: within 2× of the vendor profile · refuted beyond 2× | Four-week diary of own sessions: tokens, cache, self-labeled accepted tasks · $0 | WP5 |
+| LAB64 | Payment | What does the author's own agent work look like in tokens? | P1 on personal work: within 2× of the vendor profile · refuted beyond 2×; plus D2–D4 of [the personal tools study](personal-tools-study.md#design-a-five-tool-diary-extends-lab64) | Eight-week diary of own sessions in five products (Claude Code, Codex, Cursor, Antigravity, OpenCode): tokens, cache, accepted tasks from git · $0 | WP5, WP7 |
 | LAB65 | Payment | How much quota does one accepted task consume on a subscription? | API-equivalent cost per quota percentage point is stable within ±50% over 5 runs · refuted if wider | Prepared condition [SN-C01](../experiments/codex/subscription-pilot/README.md); needs a ChatGPT plan, its own authorization and a terms-of-use check · no API spend | WP5 |
+| LAB67 | Payment / harness | Do subscription products differ in human time and tokens per accepted task on the author's own backlog? | B1–B4 of [the personal tools study](personal-tools-study.md#design-b-randomized-n-of-1-trial-on-the-authors-backlog-lab67): e.g. human minutes per accepted task differ by at least 1.5× · refuted if the 95% CI lies inside [0.67, 1.5] | Randomized N-of-1: 40 own tasks, Claude Code vs Codex on their plans · $0 API, ≈ 40 author hours | WP7 |
+| LAB68 | Payment | Is the quota-to-dollar rate stable across plans and tasks? | C1–C2 of [the personal tools study](personal-tools-study.md#design-c-quota-calibration-extends-lab65-into-lab68) · refuted if spread exceeds ±50% | LAB65 extended to OpenCode Go; 30 sequential runs on WP3 tasks · no API spend | WP5 |
 | LAB66 | Payment | Do price changes reorder the results? | The CPAT ranking of the M3 cohort survives 12 weeks of price drift · refuted if re-pricing reorders it | Weekly snapshot of OpenRouter model prices and vendor plan pages · $0 | WP5, WP6 |
 
 `model-serving-inference-lab` stays outside this table: it measures a classical-ML service, not LLM inference.
@@ -73,7 +75,8 @@ Each milestone publishes three things: a report in the lab with every run ID, th
 | M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | $0 extra | 2027-05-31 |
 | M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
 | M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $50 (W6, OpenRouter) | 2027-01-31 |
-| M7 | Payment track | LAB64–LAB66 | Feeds WP5; LAB64 and LAB66 start at M0 because they need calendar time, not money | $0 API | 2027-04-30 |
+| M7 | Payment track | LAB64–LAB66, LAB68 | Feeds WP5; LAB64 and LAB66 start at M0 because they need calendar time, not money | $0 API | 2027-04-30 |
+| M8 | Personal N-of-1 trial | LAB67 | Feeds WP7; task list committed by 2026-12-31, tasks 2027-01-04 → 02-28 | $0 API, ≈ 40 author hours | 2027-03-31 |
 
 Dates are the author's estimates for one operator working part-time; machine hours come from the lab manuals. A milestone that misses its date publishes what exists and the reason.
 
@@ -101,7 +104,8 @@ Labs are the unit of work; whitepapers are the unit of publication. Each paper a
 | WP3 | Same model, different harness | With the model fixed, harnesses differ more in cost and finishing than in coding | LAB09, LAB10, LAB61, LAB62, LAB20, LAB63 | The workshop study: 1,200 main runs, 120 ablation runs, two-judge agreement on a sample | 2027-05 |
 | WP4 | Gateway economics on real agent traffic | Timeouts, caches and cascades decide the bill; the closed-form model predicts which cascades pay | LAB58, LAB59, LAB60, LAB61, routing-lab stages 2–4 | Model matrix, cancellation probes, cache shares | 2027-05 |
 | WP5 | Subscription, seat or API, measured | On measured token profiles the break-even differs from vendor-profile estimates by more than the plan prices do | LAB64, LAB65, LAB66, P1 | Diary, quota deltas, 12 weeks of prices | 2027-06 |
-| WP6 | Cost per accepted task across the LLM stack | Synthesis: which layer moves CPAT most for agent work | All of the above | WP1–WP5 datasets | 2027-Q3 |
+| WP7 | One engineer, five products | On the author's own backlog, products sold at the same tier differ more in human time and tokens per accepted task than in acceptance, and perceived speed-up does not track measured time | LAB64, LAB67 | 40–60 randomized own tasks, eight-week diary | 2027-05 |
+| WP6 | Cost per accepted task across the LLM stack | Synthesis: which layer moves CPAT most for agent work | All of the above | WP1–WP5 and WP7 datasets | 2027-Q3 |
 
 Targets are the author's estimates and follow the lab milestones; a paper ships with whatever its hypotheses decided, including "refuted" and "unknown".
 
@@ -207,13 +211,14 @@ With a 20% reserve, the OpenAI share is about **$1,550** of the $2,000, and Open
 | WP2 Workstation CPAT | cs.DC | cs.PF | Systems-for-ML workshops (MLSys, NeurIPS) |
 | WP4 Gateway economics | cs.DC | cs.SE | NeurIPS 2027 workshops |
 | WP5 Subscription, measured | cs.CY | cs.SE | Technical report on arXiv first |
+| WP7 One engineer, five products | cs.SE | cs.HC | ICML 2027 workshops on human-AI interaction or AI for software engineering |
 | WP6 Synthesis | cs.SE | cs.LG | After at least two papers are accepted somewhere |
 
 Workshop names and deadlines change every year and are **not verified** here. Typical windows: ICLR workshops around February, ICML workshops around May, NeurIPS workshops around August to September. Fix each target from its call for papers at M0.
 
 **Endorsement.** Since arXiv's [2026-01-21 policy](https://blog.arxiv.org/2026/01/21/attention-authors-updated-endorsement-policy/), a first-time submitter needs either an institutional email together with earlier authorship in the same endorsement domain, or a personal endorsement from an established arXiv author in that domain; arXiv staff cannot endorse. Action at M0: ask a colleague who already publishes in cs, ideally a co-author or reader of WP1, for an endorsement in the domain of the first submission. Check the endorsement page for which categories it covers at submission time.
 
-**Survey-style papers.** arXiv's computer science section has restricted review and position papers that have not passed peer review; whether that applies to WP6 is to be checked against arXiv's moderation rules at the time. WP1–WP5 are empirical papers with new data.
+**Survey-style papers.** arXiv's computer science section has restricted review and position papers that have not passed peer review; whether that applies to WP6 is to be checked against arXiv's moderation rules at the time. WP1–WP5 and WP7 are empirical papers with new data.
 
 **Format and order.** Each paper is LaTeX in `papers/WPn/` with the target venue's style file, a bibliography, and figures generated by scripts from the run records, so `make` rebuilds every number. The default order is: arXiv v1 when the workshop submission goes in, the workshop review, then arXiv v2 with the camera-ready changes. Before posting, check each call for papers: most ML workshops are non-archival and allow preprints, but anonymity rules for double-blind review differ.
 
