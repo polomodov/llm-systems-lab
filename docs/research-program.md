@@ -69,9 +69,9 @@ Each milestone publishes three things: a report in the lab with every run ID, th
 | M0 | Agenda registered | all | This page; one `raw/protocol.md` per experiment committed before its first request | $0 | 2026-12-05 |
 | M1 | Serving noise | S1 | LAB53 report; new deck "Serving noise and agent decisions" | $0 | 2026-12-19 |
 | M2 | Local station economics | S2, S3 | Report; replaces the illustrative local slide of "Own inference or API" with measured CPAT | $0 | 2027-01-09 |
-| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3, OpenAI credits) | 2027-04-30 |
+| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
 | M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | $0 extra | 2027-05-31 |
-| M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4, OpenAI credits) | 2027-04-30 |
+| M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
 | M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $50 (W6, OpenRouter) | 2027-01-31 |
 | M7 | Payment track | LAB64–LAB66 | Feeds WP5; LAB64 and LAB66 start at M0 because they need calendar time, not money | $0 API | 2027-04-30 |
 
@@ -178,7 +178,7 @@ Whether Harbor 0.25.0 runs the Terminal-Bench 2.0 registry unchanged with each p
 
 Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our harnesses; the targets below assume $1.50 per run for `gpt-6.1-sol`, $0.30 for the cheaper OpenAI model and $0.30 for the open-weight model. The pilot replaces these numbers before the main tranches are funded. Sol requests above 272K input tokens are billed at higher rates (campaign plan), so long trajectories can raise the first number.
 
-**Funding.** The author has **$2,000 of OpenAI API credits** for experiments, and tops up OpenRouter as needed. Expiry and any model restrictions on the credits are to be recorded here before W0.
+**Funding.** The author has **$2,000 of OpenAI API credits** for experiments, valid until the end of December 2026, and tops up OpenRouter as needed. Any model restrictions on the credits are to be recorded here before W0. Because of the expiry, W0–W4 run in December; see [December schedule](#december-schedule-for-the-openai-runs).
 
 | Tranche | Covers | Route | Runs | Target |
 | --- | --- | --- | --- | --- |
@@ -219,13 +219,34 @@ Workshop names and deadlines change every year and are **not verified** here. Ty
 
 ### Calendar for the first two papers
 
+The OpenAI credits expire at the end of December 2026, so every OpenAI-funded run (W0–W4) happens in December and analysis and writing follow. WP1 stays local and does not compete for the API.
+
 | Date | WP1 (local, near $0) | WP3 (paid) |
 | --- | --- | --- |
-| 2026-12 | LAB53 stages A and B | Qualification W0; endorsement request |
-| 2027-01 | LAB55, LAB58; draft | Pilot W1; power decision |
-| 2027-02 | arXiv v1 and an ICLR 2027 workshop submission | Main W2 and W3 |
-| 2027-03–04 | Revision | Ablation W4; analysis; draft |
-| 2027-05 | | arXiv v1 and an ICML 2027 workshop submission |
+| 2026-11-30 – 12-06 | Protocol for LAB53 | Engineering week and W0, see below; endorsement request |
+| 2026-12-07 – 12-13 | LAB53 stage A | W1 pilot; power decision by 12-13 |
+| 2026-12-14 – 12-20 | LAB53 stage B | W2 main series, Sol |
+| 2026-12-21 – 12-27 | LAB55 | W3 cheaper model; W4 ablation |
+| 2026-12-28 – 12-31 | | Buffer; reconcile all OpenAI tranches |
+| 2027-01 | LAB58 (OpenRouter); draft | W5 open-weight arm and W6 probes on OpenRouter; analysis |
+| 2027-02 | arXiv v1 and an ICLR 2027 workshop submission | Draft; ICLR 2027 workshop if a deadline still fits, otherwise revision |
+| 2027-03–05 | Revision | arXiv v1 and an ICML 2027 workshop submission at the latest |
+
+### December schedule for the OpenAI runs
+
+**Is it feasible?** 1,350 runs at an assumed 15 minutes each is about 340 agent-hours. At 6 concurrent containers that is about 56 hours of wall time, spread over three weeks. The Ryzen and M5 machines can host the containers; the open questions are elsewhere:
+
+1. **Engineering before the first paid run (week 1).** Terminal-Bench 2.0 must run under pinned Harbor 0.25.0 with each adapter offline, and the lab needs a batch launcher with a concurrency limit. The current pilot tooling runs one authorized trial at a time and reconciles billing before admitting the next. For 1,350 runs this becomes per-tranche accounting: one OpenAI project and key per tranche, a project budget, and a usage export reconciled at the end of each tranche. That is a protocol revision in a new directory under `experiments/common/`; the hash-protected pilot-execution files stay untouched.
+2. **API rate limits.** One run is assumed to send about 500K input tokens over 15 minutes, about 35K tokens per minute; six concurrent runs need about 200K TPM on Sol, before retries. The organization's actual limits for each model are **unverified**; the author reads them from the OpenAI limits page before W0. If they are lower, concurrency drops and the schedule stretches.
+3. **Pilot turnaround.** The power decision after W1 must be made in one day so W2 can start on 12-14.
+
+**Priority if December runs short.** Funds and days go in this order: W0 → W1 → W2 → W3 → W4. W2 alone (three harnesses on Sol, 40 tasks × 5 repeats) is already a complete paper on the main question; W3 adds the model factor and W4 the ablation.
+
+**Fallback rules, fixed now.**
+
+- An arm is never split across routes. If an arm cannot finish by 12-31, it finishes with fewer repeats: 40 tasks × 3 repeats is the minimum, and its power table is reported as such.
+- An arm that cannot reach 3 repeats in December is rerun in full on OpenRouter in January as its own route condition, not merged with the December runs.
+- Credits left after W0–W4 (up to ≈ $450 beyond the reserve) are spent only by the pilot's rule (grow the subset) or on LAB60, and only if they can finish before 12-31.
 
 ## Out of scope
 
