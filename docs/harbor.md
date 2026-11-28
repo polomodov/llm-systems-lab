@@ -33,7 +33,7 @@ There is no automatic retry, second native slot or campaign promotion. T002 and 
 Changing these invalidates recorded evidence. Do not edit them to make a fix convenient.
 
 - [`preservation.json`](../experiments/common/pilot-execution/preservation.json) covers `harbor-interop`, both `harbor-native-*` directories, `model-refresh-2026-11` and `results/runs`.
-- `hn-o01-review-evidence.json`, the newest checkpoint `check_offline.py` selects, covers the `pilot-execution` sources, **`package.json`** and **`docs/harness-ledger.md`**. Changing either of the last two makes `check_offline.py` report `Evidence changed` until the evidence is recorded again, which needs Docker and the local logs under `pilot-execution/.cache/`. Earlier checkpoints in that directory no longer match the sources; this is expected.
+- `hn-o01-review-evidence.json`, the newest checkpoint `check_offline.py` selects, covers the `pilot-execution` sources, **`package.json`** and **`docs/harness-ledger.md`**. Changing either of the last two makes `check_offline.py` report `Evidence changed` until the evidence is recorded again, which needs Docker and the local logs under `pilot-execution/.cache/`. The current checkpoint binds the subscription ledger row, a fresh offline Trial and both evaluator probes. The preceding review checkpoint is archived byte for byte in `hn-o01-pr6-evidence.json`.
 - An execution authorization binds `single_trial.py`, `common.py` and `accounting.py`.
 
 ## Tests
