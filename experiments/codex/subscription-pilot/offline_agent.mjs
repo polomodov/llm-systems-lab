@@ -49,8 +49,11 @@ server.on('request', (req, res) => {
 });
 await new Promise(resolve => server.listen(8768, '127.0.0.1', resolve));
 const clean = text => text.split(token).join('[REDACTED-FIXTURE-TOKEN]').split(refresh).join('[REDACTED-FIXTURE-TOKEN]');
+// The pinned image installs Codex here. Its Node shebang also needs a trusted PATH.
+const codex = '/usr/local/bin/codex';
+const childEnv = { ...process.env, PATH: '/usr/local/bin:/usr/bin:/bin' };
 async function command(args, timeout = 25000, extraEnv = {}) {
-  const child = spawn('codex', args, { env: { ...process.env, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(codex, args, { env: { ...childEnv, ...extraEnv }, stdio: ['ignore', 'pipe', 'pipe'] });
   let stdout = '', stderr = '';
   child.stdout.on('data', data => { stdout += data; }); child.stderr.on('data', data => { stderr += data; });
   const timer = setTimeout(() => child.kill('SIGKILL'), timeout);
@@ -58,7 +61,7 @@ async function command(args, timeout = 25000, extraEnv = {}) {
   clearTimeout(timer); return { code, stdout: clean(stdout), stderr: clean(stderr) };
 }
 async function quota() {
-  const child = spawn('codex', ['app-server', '--listen', 'stdio://'], { env: process.env, stdio: ['pipe', 'pipe', 'pipe'] });
+  const child = spawn(codex, ['app-server', '--listen', 'stdio://'], { env: childEnv, stdio: ['pipe', 'pipe', 'pipe'] });
   const pending = new Map(); let next = 0; let stderr = '';
   child.stderr.on('data', data => { stderr += data; });
   const lines = readline.createInterface({ input: child.stdout });

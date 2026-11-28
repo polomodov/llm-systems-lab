@@ -56,6 +56,22 @@ class SubscriptionPolicyTests(unittest.TestCase):
         doc['result']['rateLimits']['limitId'] = None
         self.assertFalse(self.ready(doc)['quota_ready'])
 
+    def test_each_bucket_needs_an_observable_plan_in_both_snapshots(self):
+        for fields in [{}, {'planType': None}, {'planType': ' '}, {'planType': 'unknown'}, {'planType': 1}]:
+            with self.subTest(fields=fields):
+                observed = quota()
+                buckets = observed['result']['rateLimitsByLimitId']
+                buckets['extra'] = dict(buckets['codex'], limitId='extra')
+                incomplete = deepcopy(observed)
+                extra = incomplete['result']['rateLimitsByLimitId']['extra']
+                del extra['planType']
+                extra.update(fields)
+                self.assertFalse(self.ready(incomplete)['quota_ready'])
+                for first, last in [(incomplete, observed), (observed, incomplete), (incomplete, incomplete)]:
+                    report = pilot.reconcile(first, last)
+                    self.assertEqual(report['deltas'], {})
+                    self.assertIn('Subscription plan unavailable for quota bucket extra', report['issues'])
+
     def test_shared_rounded_delta_is_not_exact_run_consumption_or_zero_cost(self):
         before = quota(); after = deepcopy(before); after['observed_at'] = '2026-11-07T10:00:30Z'
         after['result']['rateLimitsByLimitId']['codex']['primary']['usedPercent'] = 12

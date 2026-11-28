@@ -93,6 +93,9 @@ def snapshot(document):
     measured = {}
     for key, bucket in buckets.items():
         require(isinstance(key, str) and key and bucket.get('limitId') == key, 'Unbound quota bucket')
+        plan_type = bucket.get('planType')
+        require(isinstance(plan_type, str) and plan_type.strip().lower() not in ('', 'unknown'),
+                'Subscription plan unavailable for quota bucket ' + key)
         windows = {}
         for name in ['primary', 'secondary']:
             window = bucket.get(name)
@@ -102,7 +105,7 @@ def snapshot(document):
             require(isinstance(window['resetsAt'], int) and not isinstance(window['resetsAt'], bool) and window['resetsAt'] > timestamp(document['observed_at']), 'Expired/invalid quota reset')
             windows[name] = window
         measured[key] = {'windows': windows, 'credits': bucket.get('credits'),
-                         'limit_reached': bucket.get('rateLimitReachedType'), 'plan_type': bucket.get('planType')}
+                         'limit_reached': bucket.get('rateLimitReachedType'), 'plan_type': plan_type}
     return measured
 
 
