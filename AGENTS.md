@@ -27,6 +27,13 @@ This repository is a lab for reproducible experiments with LLM systems: models, 
 - A harness version is pinned once, in `experiments/<harness>/harness.json`. Dockerfile and documentation repeat it; the runner compares it with the version the image reports.
 - Turn and USD limits belong to `tasks/<id>/task.md`. The runner reads them from the sealed copy of the contract and never carries its own defaults.
 
+## Worktrees and parallel agents
+
+- In an isolated worktree, run one plain command per shell call: Claude Code refuses compound commands it cannot verify stay inside the worktree. Run checks as a single `mise run <task>` (`mise run verify`, `mise run check`) rather than chained `mise exec -- npm …; echo $?` sequences; mise trusts each worktree separately, so in a new worktree run `mise trust` as its own call first. Issue git commands separately, without `git -C` and without chaining. Put a multi-line script in a scratch file under the ignored `.cache/` and run that file instead of a heredoc; do not use `trap`.
+- Read a file before editing it (Claude Code's Edit tool rejects unread files), and edit only inside your own worktree, never a sibling's.
+- Before fanning out, pilot on 1–2 units (a task, run or file set), state the agent cap, and give each agent one real unit with explicit paths. Search and review agents return findings as text, not files.
+- Run mechanical stages at lower reasoning effort and keep the highest for the final judgment. On a usage-limit or quota error, stop launching agents and resume from the finished units.
+
 ## Style
 
 - Write documentation, code comments, agent specifications, task contracts and user-facing messages in English. Preserve original research evidence and sealed historical inputs in their source language; translating them would change the experiment. Compatibility parsers and multilingual test data may retain source-language literals. Keep specifications and contracts in plain Markdown without harness-specific syntax.
