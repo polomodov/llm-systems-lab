@@ -18,6 +18,7 @@ Output: .cache/tb2-2026-12/freechecks/<machine>/<check>/ and a report.json there
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -25,6 +26,7 @@ from pathlib import Path
 from launcher import ENV_PASSTHROUGH, OUT_ROOT, ROOT, SUBSET, TRANCHES, harness_version, load, task_meta
 
 EXPECTED_REWARD = {"oracle": 1.0, "nop": 0.0}
+MACHINE_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
 
 
 def task_entry(meta: dict, dataset: dict) -> dict:
@@ -40,7 +42,7 @@ def configs(jobs_dir: Path) -> dict[str, dict]:
     out = {}
     for agent in EXPECTED_REWARD:
         out[agent] = {**base, "job_name": agent, "n_concurrent_trials": len(tasks), "agents": [{"name": agent}], "tasks": [task_entry(meta[t], dataset) for t in tasks]}
-    first = sorted(tasks)[0]
+    first = min(tasks)
     model = tranches["models"]["sol"]["harbor_model"]
     for name, harness in tranches["harnesses"].items():
         out[f"install-{name}"] = {
@@ -76,9 +78,13 @@ def judge(check: str, results: list[dict], expected_trials: int, pins: dict[str,
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--machine", required=True)
-    parser.add_argument("--harbor", default=shutil.which("harbor") or "harbor")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if not MACHINE_NAME.match(args.machine):
+        raise SystemExit("--machine must be a short lowercase name such as ryzen")
+    harbor = shutil.which("harbor")
+    if not harbor and not args.dry_run:
+        raise SystemExit("harbor is not on PATH; install it as docs/harbor.md describes")
     out = OUT_ROOT / "freechecks" / args.machine
     jobs_dir = out / "jobs"
     env = {k: os.environ[k] for k in ENV_PASSTHROUGH if k in os.environ}
@@ -93,7 +99,7 @@ def main(argv: list[str] | None = None) -> None:
         if (jobs_dir / check).exists():
             raise SystemExit(f"{jobs_dir / check} exists; move it away to rerun this check")
         with (out / check / "harbor.log").open("w") as log:
-            code = subprocess.run([args.harbor, "run", "-c", str(path), "--yes"], stdout=log, stderr=subprocess.STDOUT, env=env, check=False).returncode
+            code = subprocess.run([harbor, "run", "-c", str(path), "--yes"], stdout=log, stderr=subprocess.STDOUT, env=env, check=False).returncode
         problems = judge(check, trial_results(jobs_dir, check), len(config["tasks"]), pins)
         report[check] = {"harbor_exit": code, "passed": not problems, "problems": problems}
     if args.dry_run:
