@@ -37,18 +37,22 @@ class Fixture:
         self.out = self.out_root / "W1" / "ryzen"
         self.out.mkdir(parents=True)
         self.runs.mkdir()
-        self.events = [{"event": "start", "at": "2026-12-16T09:59:00+00:00", "plan_sha256": PLAN, "git_commit": "b" * 40, "git_dirty": False}]
+        self.events = [{"event": "start", "at": "2026-12-16T09:59:00+00:00", "plan_sha256": PLAN, "git_commit": "b" * 40, "git_dirty": False, "inputs_sha256": records.input_hashes()}]
 
-    def add(self, task, result, trajectory=None):
+    def add(self, task, result, trajectory=None, config=None):
         trial = f"W1-codex-sol-{task}-r1"
-        directory = self.out / "jobs" / trial / f"{task}__abc"
-        directory.mkdir(parents=True)
-        (directory / "result.json").write_text(json.dumps(result))
-        if trajectory is not None:
-            (directory / "agent").mkdir()
-            (directory / "agent" / "trajectory.json").write_text(json.dumps(trajectory))
+        if result is not None:
+            directory = self.out / "jobs" / trial / f"{task}__abc"
+            directory.mkdir(parents=True)
+            (directory / "result.json").write_text(json.dumps(result))
+            if trajectory is not None:
+                (directory / "agent").mkdir()
+                (directory / "agent" / "trajectory.json").write_text(json.dumps(trajectory))
+        meta = {t["name"]: t for t in records.load(records.METADATA)["tasks"]}
+        trial_obj = records.Trial(trial, "W1", "codex", "sol", task, 1, "ryzen")
+        config = config or records.job_config(trial_obj, records.load(records.TRANCHES), meta, records.load(records.METADATA)["dataset"], self.out / "jobs")
         (self.out / "trials" / trial).mkdir(parents=True)
-        (self.out / "trials" / trial / "config.json").write_text(json.dumps({"job_name": trial}))
+        (self.out / "trials" / trial / "config.json").write_text(json.dumps(config))
         self.events.append({"event": "admitted", "at": "2026-12-16T09:59:30+00:00", "trial": trial})
         self.events.append({"event": "finished", "at": "2026-12-16T10:06:00+00:00", "trial": trial, "id": trial, "tranche": "W1", "harness": "codex", "model": "sol", "task": task, "repeat": 1, "machine": "ryzen", "harbor_exit": 0})
 
@@ -101,6 +105,28 @@ class ConvertTest(unittest.TestCase):
         if shutil.which("node"):
             self.assertEqual(node_errors(timeout), [])
             self.assertEqual(node_errors(infra), [])
+
+    def test_trial_without_harbor_result_becomes_an_aborted_record(self):
+        self.f.add("fix-git", None)
+        self.f.events[-1].update({"status": "no_result", "exception": "NoResult"})
+        self.assertEqual(self.f.convert()["aborted"], 1)
+        record = self.f.record("fix-git")
+        self.assertEqual((record["status"], record["evaluation"]["evidence_path"], record["harness"]["version"]), ("aborted", "evaluation/ledger-event.json", "0.167.0"))
+        self.assertEqual(record["loop"]["wall_clock_s"], 390.0)
+        if shutil.which("node"):
+            self.assertEqual(node_errors(record), [])
+
+    def test_changed_inputs_or_job_config_stop_conversion(self):
+        self.f.add("fix-git", trial_result(), config={"job_name": "something else"})
+        with self.assertRaisesRegex(SystemExit, "job config"):
+            self.f.convert()
+        self.f.events[0]["inputs_sha256"] = {"tranches": "0" * 64}
+        with self.assertRaisesRegex(SystemExit, "changed since execution"):
+            self.f.convert()
+        self.f.events[0]["inputs_sha256"] = records.input_hashes()
+        (self.f.out / "ledger.jsonl").write_text("".join(json.dumps(e) + "\n" for e in self.f.events))
+        with self.assertRaisesRegex(SystemExit, "different plan"):
+            records.convert("W1", "ryzen", AUTH, RECONCILED, out_root=self.f.out_root, runs=self.f.runs, current_plan_sha256="e" * 64)
 
     def test_verifier_timeout_reward_is_not_valid(self):
         self.f.add("fix-git", trial_result("VerifierTimeoutError", 1.0))

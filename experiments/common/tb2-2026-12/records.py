@@ -28,11 +28,10 @@ import sys
 from pathlib import Path
 
 import accounting
-from launcher import AGENT_ENDED_EXCEPTIONS, AUTHORIZATIONS, BILLING, HERE, METADATA, OUT_ROOT, ROOT, SUBSET, TRANCHES, load, pick, plan
+from launcher import AGENT_ENDED_EXCEPTIONS, AUTHORIZATIONS, BILLING, HERE, METADATA, OUT_ROOT, ROOT, TRANCHES, Trial, input_hashes, job_config, load, pick, plan
 
 RUNS = ROOT / "results" / "runs"
 CATALOG = load(HERE / "catalog" / "registration.json")
-HARBOR_LOCK = ROOT / "experiments" / "common" / "harbor-interop" / "lock.json"
 RUNNER_VERSION = "tb2-2026-12-records-v1"
 RUN_JSON = "run.json"
 MANIFEST = "inputs/manifest.json"
@@ -82,11 +81,33 @@ def verdict_of(result: dict) -> tuple[str, str, str]:
     return "aborted", "aborted", stop if exception else "no_reward"
 
 
-def trial_dir(event: dict, out: Path) -> Path:
+def trial_dir(event: dict, out: Path) -> Path | None:
+    """Harbor's trial directory, or None when Harbor wrote no result (the launcher records that as no_result)."""
     found = sorted((out / "jobs" / event["trial"]).glob("*/result.json"))
-    if len(found) != 1:
+    if len(found) > 1:
         raise SystemExit(f"{event['trial']}: expected one trial result.json, found {len(found)}")
-    return found[0].parent
+    return found[0].parent if found else None
+
+
+def ledger_result(event: dict, context: dict) -> tuple[dict, bytes]:
+    """A result-shaped view of a trial Harbor never finished, from the ledger alone; the event is the evidence."""
+    admitted = context["admitted"].get(event["trial"]) or event["at"]
+    view = {"started_at": admitted, "finished_at": event["at"], "agent_info": {}, "agent_result": None,
+            "exception_info": {"exception_type": event.get("exception") or "NoResult"}}
+    return view, dump(event)
+
+
+def check_job_config(event: dict, context: dict) -> dict | None:
+    """The saved Harbor job config, verified against what the current inputs would generate for this trial."""
+    path = context["out"] / "trials" / event["trial"] / "config.json"
+    if not path.is_file():
+        return None
+    saved = json.loads(path.read_text())
+    trial = Trial(**{k: event[k] for k in ("id", "tranche", "harness", "model", "task", "repeat", "machine")})
+    expected = job_config(trial, context["tranches"], context["meta"], context["dataset"], Path(saved.get("jobs_dir", "")))
+    if saved != expected:
+        raise SystemExit(f"{event['trial']}: the executed job config differs from what the current inputs generate; convert from the lab commit that ran it")
+    return saved
 
 
 def turns_from(trajectory: Path) -> int | None:
@@ -169,13 +190,17 @@ def notes_for(event: dict, version: str | None, pinned: str | None, exception: s
     return " ".join(notes)
 
 
-def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) -> tuple[str, dict[str, bytes]]:
+def build(event: dict, context: dict, directory: Path | None, copy_trajectory: bool) -> tuple[str, dict[str, bytes]]:
     """Return the run ID and the files of its record, relative to the run directory."""
-    result_path = directory / "result.json"
-    result_bytes = result_path.read_bytes()
+    if directory is None:
+        result, result_bytes = ledger_result(event, context)
+        evidence_name = "evaluation/ledger-event.json"
+    else:
+        result_bytes = (directory / "result.json").read_bytes()
+        result = json.loads(result_bytes)
+        evidence_name = "evaluation/result.json"
     if SECRET.search(result_bytes.decode(errors="replace")):
-        raise SystemExit(f"{event['trial']}: result.json contains something shaped like an API key; not converting")
-    result = json.loads(result_bytes)
+        raise SystemExit(f"{event['trial']}: {evidence_name} contains something shaped like an API key; not converting")
     started, finished = iso(result.get("started_at")), iso(result.get("finished_at"))
     if not started or not finished:
         raise SystemExit(f"{event['trial']}: result.json has no start or finish time")
@@ -187,10 +212,9 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
     status, verdict, stop = verdict_of(result)
     reward = reward_of(result)
     exception = (result.get("exception_info") or {}).get("exception_type")
-    trajectory = directory / "agent" / "trajectory.json"
+    trajectory = (directory or context["out"] / "missing") / "agent" / "trajectory.json"
     turns = turns_from(trajectory) if trajectory.is_file() else None
-    files: dict[str, bytes] = {"evaluation/result.json": result_bytes, **trace_files(trajectory, event, context, copy_trajectory)}
-    config_path = context["out"] / "trials" / event["trial"] / "config.json"
+    files: dict[str, bytes] = {evidence_name: result_bytes, **trace_files(trajectory, event, context, copy_trajectory)}
     manifest = {
         "schema_version": 1,
         "study": tranches["study"],
@@ -203,7 +227,7 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
         "variant": context["tranches"]["tranches"][event["tranche"]].get("variant", "baseline"),
         "dataset": context["dataset"],
         "task": meta,
-        "harbor_job_config": json.loads(config_path.read_text()) if config_path.is_file() else None,
+        "harbor_job_config": check_job_config(event, context),
         "harbor_task_checksum": result.get("task_checksum"),
         "lab_git_commit": context["start"].get("git_commit"),
         "authorization": {k: context["auth"].get(k) for k in ("tranche", "openai_project_id", "api_key_id", "approved_by", "approval_reference", "cap_usd")},
@@ -213,6 +237,10 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
     loop, unavailable = loop_of(result, turns, stop)
     observed, evidence = identity(result, model["id"], context["usage_note"])
     version = agent_info.get("version")
+    if directory is None:
+        version, unobserved = pin.get("version"), " Harbor wrote no result; the harness version is the pin, not an observed value."
+    else:
+        unobserved = ""
     record = {
         "schema_version": 1,
         "run_id": rid,
@@ -249,16 +277,16 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
             "proxy_image_id": None,
         },
         "evaluation": {
-            "method": "Terminal-Bench 2.0 task tests run by the Harbor 0.25.0 verifier",
-            "evaluator": "harbor-verifier",
-            "evidence_path": "evaluation/result.json",
+            "method": "Terminal-Bench 2.0 task tests run by the Harbor 0.25.0 verifier" if directory else "No Harbor result; the launcher ledger's finished event is the only evidence",
+            "evaluator": "harbor-verifier" if directory else "tb2-launcher-ledger",
+            "evidence_path": evidence_name,
             "evidence_sha256": sha256_bytes(result_bytes),
             "evaluated_at": iso((result.get("verifier") or {}).get("finished_at")) or finished,
         },
         "verdict": {"result": verdict, "check_output": f"reward={reward}; exception={exception}", "human_notes": ""},
         "harness_changes": [],
         "trace_path": "trace/",
-        "notes": notes_for(event, version, pin.get("version"), exception),
+        "notes": notes_for(event, version, pin.get("version"), exception) + unobserved,
     }
     files[RUN_JSON] = dump(record)
     return rid, files
@@ -306,18 +334,22 @@ def context_for(tranche: str, machine: str, auth: dict, reconciliation: dict, us
             finished[event["trial"]] = event
         elif event.get("event") == "admitted":
             admitted[event["trial"]] = event["at"]
+    hashes = input_hashes()
+    executed = [e.get("inputs_sha256") for e in starts]
+    if any(h != hashes for h in executed):
+        raise SystemExit(f"{ledger}: tranches, subset, snapshot or Harbor lock changed since execution (or the ledger predates input hashes); convert from the lab commit that ran it")
     metadata = load(METADATA)
     context = {
         "tranche": tranche, "machine": machine, "out": out, "start": start, "admitted": admitted,
         "tranches": load(TRANCHES), "meta": {t["name"]: t for t in metadata["tasks"]}, "dataset": metadata["dataset"],
-        "hashes": {"tranches": sha256_file(TRANCHES), "subset": sha256_file(SUBSET), "metadata": sha256_file(METADATA), "harbor_lock": sha256_file(HARBOR_LOCK)},
+        "hashes": hashes,
         "auth": auth, "reconciliation": reconciliation, "usage_note": usage_note,
         "now": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     return context, list(finished.values())
 
 
-def convert(tranche: str, machine: str, auth: dict, reconciliation: dict, usage_note: str | None = None, *, copy_trajectory: bool = False, dry_run: bool = False, out_root: Path = OUT_ROOT, runs: Path = RUNS) -> dict:
+def convert(tranche: str, machine: str, auth: dict, reconciliation: dict, usage_note: str | None = None, *, copy_trajectory: bool = False, dry_run: bool = False, out_root: Path = OUT_ROOT, runs: Path = RUNS, current_plan_sha256: str | None = None) -> dict:
     tranches = load(TRANCHES)
     if not tranches["tranches"][tranche].get("counts_toward_study"):
         raise SystemExit(f"{tranche} qualifies the lifecycle and does not count toward the study; it stays out of run records")
@@ -326,6 +358,8 @@ def convert(tranche: str, machine: str, auth: dict, reconciliation: dict, usage_
     context, events = context_for(tranche, machine, auth, reconciliation, usage_note, out_root)
     if auth.get("plan_sha256") != context["start"].get("plan_sha256"):
         raise SystemExit("The ledger was run under a different plan than the authorization approved")
+    if current_plan_sha256 is not None and current_plan_sha256 != auth["plan_sha256"]:
+        raise SystemExit("The current inputs give a different plan than the one executed; convert from the lab commit that ran it")
     counts = {"written": 0, "unchanged": 0, "completed": 0, "aborted": 0}
     for event in sorted(events, key=lambda e: e["trial"]):
         rid, files = build(event, context, trial_dir(event, context["out"]), copy_trajectory)
@@ -351,14 +385,15 @@ def main(argv: list[str] | None = None) -> None:
     if auth.get("tranche") != args.tranche:
         raise SystemExit("Authorization belongs to another tranche")
     events = accounting.finished_events(accounting.ledgers_for(args.tranche))
-    expected = len(plan(args.tranche, pick(HERE, auth["machines_file"]) if auth.get("machines_file") else None)["trials"])
+    current = plan(args.tranche, pick(HERE, auth["machines_file"]) if auth.get("machines_file") else None)
+    expected = len(current["trials"])
     reconciliation = accounting.reconcile(events, expected, load(pick(BILLING, args.costs)), auth["openai_project_id"])
     reconciliation["costs_export_sha256"] = sha256_file(pick(BILLING, args.costs))
     usage_note = None
     if args.usage:
         usage = pick(BILLING, args.usage)
         usage_note = f"OpenAI usage export billing/{usage.name} (sha256 {sha256_file(usage)}) for the project"
-    counts = convert(args.tranche, args.machine, auth, reconciliation, usage_note, copy_trajectory=args.copy_trajectory, dry_run=args.dry_run)
+    counts = convert(args.tranche, args.machine, auth, reconciliation, usage_note, copy_trajectory=args.copy_trajectory, dry_run=args.dry_run, current_plan_sha256=current["plan_sha256"])
     print(json.dumps(counts))
     if not args.dry_run:
         print("Next: node scripts/check.mjs && node scripts/status.mjs --write", file=sys.stderr)

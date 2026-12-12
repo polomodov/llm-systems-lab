@@ -45,6 +45,7 @@ ROOT = HERE.parents[2]
 TRANCHES = HERE / "tranches.json"
 SUBSET = HERE / "subset.json"
 METADATA = HERE / "tb2-metadata.json"
+HARBOR_LOCK = ROOT / "experiments" / "common" / "harbor-interop" / "lock.json"
 OUT_ROOT = ROOT / ".cache" / "tb2-2026-12"
 ENV_PASSTHROUGH = ("PATH", "HOME", "LANG", "TMPDIR", "DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG", "XDG_RUNTIME_DIR")
 KEY_ENV = "OPENAI_API_KEY"
@@ -103,6 +104,12 @@ def source_revision() -> dict:
     commit = git("rev-parse", "HEAD")
     status = git("status", "--porcelain")
     return {"git_commit": commit, "git_dirty": None if status is None else bool(status)}
+
+
+def input_hashes() -> dict[str, str]:
+    """Files whose content defines a trial beyond the plan hash; records.py refuses to convert if they change."""
+    files = {"tranches": TRANCHES, "subset": SUBSET, "metadata": METADATA, "harbor_lock": HARBOR_LOCK}
+    return {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()}
 
 
 def harness_version(spec: dict) -> str:
@@ -341,7 +348,7 @@ class Batch:
         return not self.stop
 
     async def run(self, slots: int) -> dict:
-        self.ledger.append({"event": "start", "machine": self.machine, "plan_sha256": self.current["plan_sha256"], "pending": len(self.queue), "resumed": self.resumed, "cap_usd": self.budget.cap, **source_revision()})
+        self.ledger.append({"event": "start", "machine": self.machine, "plan_sha256": self.current["plan_sha256"], "pending": len(self.queue), "resumed": self.resumed, "cap_usd": self.budget.cap, "inputs_sha256": input_hashes(), **source_revision()})
         semaphore = asyncio.Semaphore(slots)
 
         async def guarded(trial: Trial) -> None:
