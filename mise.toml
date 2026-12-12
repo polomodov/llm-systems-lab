@@ -12,7 +12,8 @@ run = "npm test --"
 
 [tasks."test:python"]
 description = "Offline Python regressions"
-run = "npm run test:python"
+# The Terminal-Bench study tooling is listed here because package.json is hash-protected (docs/harbor.md).
+run = ["npm run test:python", "python3 -m unittest discover -s experiments/common/tb2-2026-12 -p 'test_*.py' -v"]
 
 [tasks.check]
 description = "Run records, ledger, version pins and contracts"
@@ -20,7 +21,7 @@ run = "npm run check"
 
 [tasks.verify]
 description = "All checks without Docker or model APIs"
-run = ["npm test", "npm run test:python", "npm run check"]
+run = ["npm test", "npm run test:python", "python3 -m unittest discover -s experiments/common/tb2-2026-12 -p 'test_*.py'", "npm run check"]
 
 [tasks."test:docker"]
 description = "Docker boundary smoke with a synthetic workload"
