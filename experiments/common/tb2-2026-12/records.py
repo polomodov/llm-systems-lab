@@ -34,6 +34,8 @@ RUNS = ROOT / "results" / "runs"
 CATALOG = load(HERE / "catalog" / "registration.json")
 HARBOR_LOCK = ROOT / "experiments" / "common" / "harbor-interop" / "lock.json"
 RUNNER_VERSION = "tb2-2026-12-records-v1"
+RUN_JSON = "run.json"
+MANIFEST = "inputs/manifest.json"
 SECRET = re.compile(r"sk-[A-Za-z0-9_-]{16,}")
 SAFE_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 METRICS = ("permissions.asked", "loop.turns", "loop.budget_usd", "loop.cost_usd", "loop.tokens_in", "loop.tokens_out", "loop.wall_clock_s", "loop.compactions", "loop.subagents")
@@ -118,6 +120,55 @@ def identity(result: dict, model_id: str, usage_note: str | None) -> tuple[str |
     return observed, f"{evidence}; {usage_note}" if usage_note else evidence
 
 
+def trace_files(trajectory: Path, event: dict, context: dict, copy_trajectory: bool) -> dict[str, bytes]:
+    if not trajectory.is_file():
+        return {"trace/.gitkeep": b""}
+    data = trajectory.read_bytes()
+    if copy_trajectory:
+        return {"trace/trajectory.json": data}
+    where = f".cache/tb2-2026-12/{event['tranche']}/{event['machine']}/{trajectory.relative_to(context['out'])}"
+    return {"trace/pointer.json": dump({"machine": context["machine"], "path": where, "bytes": len(data), "sha256": sha256_bytes(data)})}
+
+
+def loop_of(result: dict, turns: int | None, stop: str) -> tuple[dict, dict]:
+    """The record's loop block and the reasons for every metric it leaves null."""
+    agent = result.get("agent_result") or {}
+    unavailable = {
+        "permissions.asked": "Harbor adapters run without approval prompts; prompts are not counted.",
+        "loop.budget_usd": "No per-trial budget; spend is capped per tranche and machine by launcher.py.",
+        "loop.compactions": "Not reported by Harbor 0.25.0 result.json.",
+        "loop.subagents": "Not reported by Harbor 0.25.0 result.json.",
+    }
+    loop = {
+        "turns": turns,
+        "stop_reason": stop,
+        "budget_usd": None,
+        "cost_usd": agent.get("cost_usd"),
+        "tokens_in": agent.get("n_input_tokens"),
+        "tokens_out": agent.get("n_output_tokens"),
+        "wall_clock_s": round((parse(result["finished_at"]) - parse(result["started_at"])).total_seconds(), 3),
+        "compactions": None,
+        "subagents": None,
+    }
+    reasons = {
+        "turns": "No readable ATIF trajectory with steps.",
+        "cost_usd": "The harness did not report cost; billed spend is per tranche in the manifest's reconciliation.",
+        "tokens_in": "The harness did not report input tokens.",
+        "tokens_out": "The harness did not report output tokens.",
+    }
+    unavailable.update({f"loop.{key}": reason for key, reason in reasons.items() if loop[key] is None})
+    return loop, {k: unavailable[k] for k in METRICS if k in unavailable}
+
+
+def notes_for(event: dict, version: str | None, pinned: str | None, exception: str | None) -> str:
+    notes = [f"Terminal-Bench 2.0 trial {event['trial']} on machine {event['machine']}, tranche {event['tranche']}."]
+    if version != pinned:
+        notes.append(f"Reported harness version {version!r} differs from the pin {pinned!r}.")
+    if exception:
+        notes.append(f"Harbor exception: {exception}.")
+    return " ".join(notes)
+
+
 def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) -> tuple[str, dict[str, bytes]]:
     """Return the run ID and the files of its record, relative to the run directory."""
     result_path = directory / "result.json"
@@ -132,21 +183,13 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
     tranches, meta = context["tranches"], context["meta"][event["task"]]
     harness, model = tranches["harnesses"][event["harness"]], tranches["models"][event["model"]]
     pin = load(ROOT / harness["pin"])
-    agent = result.get("agent_result") or {}
     agent_info = result.get("agent_info") or {}
     status, verdict, stop = verdict_of(result)
     reward = reward_of(result)
     exception = (result.get("exception_info") or {}).get("exception_type")
     trajectory = directory / "agent" / "trajectory.json"
     turns = turns_from(trajectory) if trajectory.is_file() else None
-    files: dict[str, bytes] = {"evaluation/result.json": result_bytes}
-    if trajectory.is_file() and copy_trajectory:
-        files["trace/trajectory.json"] = trajectory.read_bytes()
-    elif trajectory.is_file():
-        data = trajectory.read_bytes()
-        files["trace/pointer.json"] = dump({"machine": context["machine"], "path": f".cache/tb2-2026-12/{event['tranche']}/{event['machine']}/" + str(trajectory.relative_to(context["out"])), "bytes": len(data), "sha256": sha256_bytes(data)})
-    else:
-        files["trace/.gitkeep"] = b""
+    files: dict[str, bytes] = {"evaluation/result.json": result_bytes, **trace_files(trajectory, event, context, copy_trajectory)}
     config_path = context["out"] / "trials" / event["trial"] / "config.json"
     manifest = {
         "schema_version": 1,
@@ -166,36 +209,10 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
         "authorization": {k: context["auth"].get(k) for k in ("tranche", "openai_project_id", "api_key_id", "approved_by", "approval_reference", "cap_usd")},
         "reconciliation": context["reconciliation"],
     }
-    files["inputs/manifest.json"] = dump(manifest)
-    unavailable = {
-        "permissions.asked": "Harbor adapters run without approval prompts; prompts are not counted.",
-        "loop.budget_usd": "No per-trial budget; spend is capped per tranche and machine by launcher.py.",
-        "loop.compactions": "Not reported by Harbor 0.25.0 result.json.",
-        "loop.subagents": "Not reported by Harbor 0.25.0 result.json.",
-    }
-    loop = {
-        "turns": turns,
-        "stop_reason": stop,
-        "budget_usd": None,
-        "cost_usd": agent.get("cost_usd"),
-        "tokens_in": agent.get("n_input_tokens"),
-        "tokens_out": agent.get("n_output_tokens"),
-        "wall_clock_s": round((parse(result["finished_at"]) - parse(result["started_at"])).total_seconds(), 3),
-        "compactions": None,
-        "subagents": None,
-    }
-    if turns is None:
-        unavailable["loop.turns"] = "No readable ATIF trajectory with steps."
-    for key, reason in (("cost_usd", "The harness did not report cost; billed spend is per tranche in the manifest's reconciliation."), ("tokens_in", "The harness did not report input tokens."), ("tokens_out", "The harness did not report output tokens.")):
-        if loop[key] is None:
-            unavailable[f"loop.{key}"] = reason
+    files[MANIFEST] = dump(manifest)
+    loop, unavailable = loop_of(result, turns, stop)
     observed, evidence = identity(result, model["id"], context["usage_note"])
     version = agent_info.get("version")
-    notes = [f"Terminal-Bench 2.0 trial {event['trial']} on machine {event['machine']}, tranche {event['tranche']}."]
-    if version != pin.get("version"):
-        notes.append(f"Reported harness version {version!r} differs from the pin {pin.get('version')!r}.")
-    if exception:
-        notes.append(f"Harbor exception: {exception}.")
     record = {
         "schema_version": 1,
         "run_id": rid,
@@ -208,8 +225,8 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
         "permissions": {"mode": f"harbor-0.25.0 {harness['harbor_agent']} adapter defaults", "blocked": [], "asked": None},
         "sandbox": {"kind": "container", "network": "full"},
         "loop": loop,
-        "metrics_unavailable": {k: unavailable[k] for k in METRICS if k in unavailable},
-        "inputs": {"manifest_path": "inputs/manifest.json", "manifest_sha256": sha256_bytes(files["inputs/manifest.json"]), "prepared_at": iso(context["admitted"].get(event["trial"])) or started},
+        "metrics_unavailable": unavailable,
+        "inputs": {"manifest_path": MANIFEST, "manifest_sha256": sha256_bytes(files[MANIFEST]), "prepared_at": iso(context["admitted"].get(event["trial"])) or started},
         "provenance": {
             "git_commit": context["start"].get("git_commit"),
             "git_dirty": context["start"].get("git_dirty"),
@@ -241,18 +258,18 @@ def build(event: dict, context: dict, directory: Path, copy_trajectory: bool) ->
         "verdict": {"result": verdict, "check_output": f"reward={reward}; exception={exception}", "human_notes": ""},
         "harness_changes": [],
         "trace_path": "trace/",
-        "notes": " ".join(notes),
+        "notes": notes_for(event, version, pin.get("version"), exception),
     }
-    files["run.json"] = dump(record)
+    files[RUN_JSON] = dump(record)
     return rid, files
 
 
 def write(rid: str, files: dict[str, bytes], runs: Path) -> str:
     target = runs / rid
     if target.exists():
-        same = all((target / name).is_file() and (target / name).read_bytes() == data for name, data in files.items() if name != "run.json")
-        old = json.loads((target / "run.json").read_text()) if (target / "run.json").is_file() else None
-        new = json.loads(files["run.json"])
+        same = all((target / name).is_file() and (target / name).read_bytes() == data for name, data in files.items() if name != RUN_JSON)
+        old = json.loads((target / RUN_JSON).read_text()) if (target / RUN_JSON).is_file() else None
+        new = json.loads(files[RUN_JSON])
         if old is not None:
             old["provenance"]["recorded_at"] = new["provenance"]["recorded_at"]
         if same and old == new:
@@ -312,7 +329,7 @@ def convert(tranche: str, machine: str, auth: dict, reconciliation: dict, usage_
     counts = {"written": 0, "unchanged": 0, "completed": 0, "aborted": 0}
     for event in sorted(events, key=lambda e: e["trial"]):
         rid, files = build(event, context, trial_dir(event, context["out"]), copy_trajectory)
-        counts[json.loads(files["run.json"])["status"]] += 1
+        counts[json.loads(files[RUN_JSON])["status"]] += 1
         if not dry_run:
             counts[write(rid, files, runs)] += 1
     return counts
