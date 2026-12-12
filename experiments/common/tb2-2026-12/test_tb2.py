@@ -138,7 +138,15 @@ class AuthorizationTest(unittest.TestCase):
                 self.check(**change)
 
     def test_unchosen_model_blocks_authorization(self):
-        current = launcher.plan("W0", None)
+        tranches = json.loads(launcher.TRANCHES.read_text())
+        tranches["models"]["cheap"]["id"] = tranches["models"]["cheap"]["harbor_model"] = None
+        unchosen = self.tmp / "tranches.json"
+        unchosen.write_text(json.dumps(tranches))
+        original, launcher.TRANCHES = launcher.TRANCHES, unchosen
+        try:
+            current = launcher.plan("W0", None)
+        finally:
+            launcher.TRANCHES = original
         path = self.tmp / "w0.json"
         path.write_text(json.dumps({**self.auth, "tranche": "W0", "plan_sha256": current["plan_sha256"], "cap_usd": 30}))
         with self.assertRaisesRegex(SystemExit, "model not chosen"):

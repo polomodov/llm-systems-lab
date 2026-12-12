@@ -109,6 +109,22 @@ function validateHarborPilotCatalog(root, record) {
   return true;
 }
 
+// Terminal-Bench 2.0 trials converted by experiments/common/tb2-2026-12/records.py.
+// Tasks come from the pinned benchmark snapshot, not from tasks/; one registered agent.
+function validateTb2Catalog(root, record) {
+  if (typeof record.task !== 'string' || !record.task.startsWith('tb2-')) return false;
+  const base = 'experiments/common/tb2-2026-12';
+  const registration = JSON.parse(readFileSync(safePath(root, `${base}/catalog/registration.json`), 'utf8'));
+  if (registration.schema_version !== 1 || registration.agent_id !== record.agent || registration.task_prefix !== 'tb2-') throw new Error('TB2 record requires the registered agent');
+  if (!registration.harnesses.includes(record.harness?.name) || record.harness?.mode !== 'cli') throw new Error('Unregistered TB2 harness');
+  if (!record.inputs?.manifest_path) throw new Error('TB2 record requires a manifest');
+  for (const file of [registration.contract, registration.agent_spec]) if (!lstatSync(safePath(root, `${base}/catalog/${file}`)).isFile()) throw new Error(`Missing TB2 ${file}`);
+  const metadata = JSON.parse(readFileSync(safePath(root, `${base}/tb2-metadata.json`), 'utf8'));
+  const name = record.task.slice('tb2-'.length);
+  if (!metadata.tasks.some((task) => task.name.toLowerCase().replaceAll('.', '-') === name)) throw new Error(`TB2 task ${name} not in the snapshot`);
+  return true;
+}
+
 export function validateRun(record, { root, folderName } = {}) {
   const errors = [];
   validateSchema(record, schema, "run", errors);
@@ -166,9 +182,9 @@ export function validateRun(record, { root, folderName } = {}) {
   if (root) {
     try {
       const dir = runDirectory(root, record.run_id);
-      const harborPilot = validateHarborPilotCatalog(root, record);
+      const externalCatalog = validateHarborPilotCatalog(root, record) || validateTb2Catalog(root, record);
       const catalogEntries = [["experiments", record.harness?.name, "README.md"]];
-      if (!harborPilot) catalogEntries.push(["agents", record.agent, "spec.md"], ["tasks", record.task, "task.md"]);
+      if (!externalCatalog) catalogEntries.push(["agents", record.agent, "spec.md"], ["tasks", record.task, "task.md"]);
       for (const [category, id, requiredFile] of catalogEntries) {
         assertSegment(id, category);
         if (!existsSync(safePath(root, category, id, requiredFile))) errors.push(`run: ${category}/${id}/${requiredFile} missing`);
