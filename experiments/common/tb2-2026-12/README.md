@@ -68,7 +68,7 @@ Upper bound if every trial used its full agent timeout, at six slots: W1 ≈ 11 
 - Codex 0.167.0, mini-SWE-agent 2.4.6 and Pi 0.73.1 installed by Harbor's own agents inside Terminal-Bench images. The earlier `harbor-native-2026-11` pilot used prebuilt immutable images instead; installing at setup needs network in the setup phase and is a different condition. W0 checks the install and records the reported version.
 - That the `reasoning_effort` keyword maps to the same effort in each adapter.
 - Cost reporting per harness: which adapters fill `cost_usd` and token counts for these models.
-- The cheaper model: not chosen yet; `tranches.json` blocks authorization until it is.
+- `gpt-6.1-terra`'s prices: read from a pricing table whose tier the page does not label; W0's bill confirms them.
 - That every adapter writes an ATIF `agent/trajectory.json`; `records.py` counts turns from it and leaves them null with a reason where it is missing.
 
 ## Run records

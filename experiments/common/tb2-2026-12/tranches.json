@@ -18,10 +18,10 @@
    "reserve_per_inflight_usd": 4
   },
   "cheap": {
-   "id": null,
-   "harbor_model": null,
-   "price_usd_per_mtok": null,
-   "price_note": "To be chosen in the protocol before W0; must be an OpenAI model covered by the credits.",
+   "id": "gpt-6.1-terra",
+   "harbor_model": "openai/gpt-6.1-terra",
+   "price_usd_per_mtok": {"input": 0.5, "cached_input": 0.025, "output": 2.5},
+   "price_note": "Chosen by Alex on 2026-12-12 (project thread decision card). Prices from the OpenAI pricing page as of 2026-12-11; the page does not label the tier of that table, so they are to be confirmed from W0's bill. Long-context surcharge unverified.",
    "reserve_per_inflight_usd": 1
   }
  },
@@ -30,7 +30,7 @@
   "W0": {"purpose": "Qualification of the lifecycle on five non-study tasks", "tasks": "w0", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["sol", "cheap"], "repeats": 1, "target_usd": 30, "cap_usd": 36, "counts_toward_study": false},
   "W1": {"purpose": "Variance pilot; sets sigma_d for the power decision", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["sol"], "repeats": 1, "first_repeat": 1, "target_usd": 180, "cap_usd": 216, "counts_toward_study": true, "after": "W0"},
   "W2": {"purpose": "Main series on Sol, repeats 2 to 5", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["sol"], "repeats": 4, "first_repeat": 2, "target_usd": 720, "cap_usd": 864, "counts_toward_study": true, "after": "W1"},
-  "W3": {"purpose": "Main series on the cheaper model", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["cheap"], "repeats": 5, "target_usd": 180, "cap_usd": 216, "counts_toward_study": true, "after": "W2"},
+  "W3": {"purpose": "Main series on the cheaper model", "tasks": "subset", "harnesses": ["codex", "mini-swe-agent", "pi"], "models": ["cheap"], "repeats": 5, "target_usd": 225, "cap_usd": 270, "counts_toward_study": true, "after": "W2"},
   "W4": {"purpose": "Ablation: best harness on Sol with one variant", "tasks": "subset", "harnesses": ["best-after-W2"], "models": ["sol"], "repeats": 3, "target_usd": 180, "cap_usd": 216, "counts_toward_study": true, "after": "W2", "variant": "chosen after W2 from roadmap direction 2"}
  }
 }
