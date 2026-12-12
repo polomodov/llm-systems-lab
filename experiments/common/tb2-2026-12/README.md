@@ -15,6 +15,7 @@ This directory prepares the paid WP3 study from [research-program.md](../../../d
 | [`launcher.py`](launcher.py) | Batch launcher: plan, image prefetch and the authorized run with a concurrency limit, a spend cap and a kill switch |
 | [`accounting.py`](accounting.py) | Per-tranche summary by arm and reconciliation against the OpenAI costs export |
 | [`W0.md`](W0.md) | The qualification protocol and its pass criteria |
+| [`freechecks.py`](freechecks.py) | W0's free checks (oracle, nop, install-only per harness) as Harbor jobs with no API key, judged into a report |
 | [`records.py`](records.py), [`catalog/`](catalog/registration.json) | Converter from finished, reconciled trials to lab run records (`results/runs/`), and the registered agent and contract those records cite |
 | [`authorization.example.json`](authorization.example.json), [`machines.example.json`](machines.example.json) | Templates |
 | [`test_tb2.py`](test_tb2.py) | Offline tests, standard library only: `python3 -m unittest discover -s experiments/common/tb2-2026-12` |
