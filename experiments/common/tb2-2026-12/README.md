@@ -2,7 +2,7 @@
 
 This directory prepares the paid WP3 study from [research-program.md](../../../docs/research-program.md#workshop-grade-study): Codex, mini-SWE-agent and Pi on the OpenAI API, on a 40-task subset of Terminal-Bench 2.0, run through Harbor 0.25.0 at the commit locked in [`harbor-interop/lock.json`](../harbor-interop/lock.json). It is a new protocol revision. The hash-protected `pilot-execution`, `harbor-native-*` and `harbor-interop` files are only read.
 
-**State on 2026-11-28: prepared, not authorized.** No model request has been made from this directory. Every tranche needs Alex's explicit go and an authorization file (below).
+**State on 2026-12-12: prepared, not authorized.** No model request has been made from this directory. Every tranche needs Alex's explicit go and an authorization file (below).
 
 ## Files
 
@@ -15,6 +15,8 @@ This directory prepares the paid WP3 study from [research-program.md](../../../d
 | [`launcher.py`](launcher.py) | Batch launcher: plan, image prefetch and the authorized run with a concurrency limit, a spend cap and a kill switch |
 | [`accounting.py`](accounting.py) | Per-tranche summary by arm and reconciliation against the OpenAI costs export |
 | [`W0.md`](W0.md) | The qualification protocol and its pass criteria |
+| [`freechecks.py`](freechecks.py) | W0's free checks (oracle, nop, install-only per harness) as Harbor jobs with no API key, judged into a report |
+| [`records.py`](records.py), [`catalog/`](catalog/registration.json) | Converter from finished, reconciled trials to lab run records (`results/runs/`), and the registered agent and contract those records cite |
 | [`authorization.example.json`](authorization.example.json), [`machines.example.json`](machines.example.json) | Templates |
 | [`test_tb2.py`](test_tb2.py) | Offline tests, standard library only: `python3 -m unittest discover -s experiments/common/tb2-2026-12` |
 
@@ -33,6 +35,7 @@ What the draw contains, from `subset.json`: 13 software-engineering tasks, the r
 5. **Run** on each machine: `python launcher.py run --tranche W0 --machines machines.json --machine ryzen --authorization W0.json`. Output goes to the ignored `.cache/tb2-2026-12/<tranche>/<machine>/`: `ledger.jsonl`, one Harbor job per trial, and Harbor's own logs. Rerunning the same command resumes; finished trials are not run again.
 6. **Stop.** `touch .cache/tb2-2026-12/<tranche>/<machine>/STOP` stops admission; running trials finish and are recorded.
 7. **Reconcile** after the last trial and once billing has settled (see below): `python accounting.py reconcile --tranche W0 --authorization W0.json --costs costs-W0.json`, with the export saved as `billing/costs-W0.json`. The next tranche starts only after this reports `reconciled` and Alex says go.
+8. **Records** (W1 onward): `python records.py convert --tranche W1 --machine ryzen --authorization W1.json --costs costs-W1.json [--usage usage-W1.json]`, then `node scripts/check.mjs` and `node scripts/status.mjs --write`. See [Run records](#run-records).
 
 ## Spend control
 
@@ -53,7 +56,7 @@ The response shape assumed by `accounting.py` (buckets with `results[].amount.va
 
 `machines.json` lists each machine's slots and platform. Every trial of a task runs on the same machine, so the machine is nested in the task and absorbed by the task effect in the analysis. Each machine runs its own launcher with its own slots.
 
-All 89 Terminal-Bench 2.0 images are `linux/amd64` only (Docker Hub manifests, 2026-11-28; digests in `tb2-metadata.json`). On the M5 they would run under emulation, which is slower and may hit task timeouts that native runs would not. The default proposal is all six slots on the Ryzen machine if it has the memory: two tasks ask for 4 CPUs and 8 GB, three for 2 CPUs and 4 GB, the rest for 1 CPU and 2–4 GB. The M5 joins with `"emulate_amd64": true` only after W0 shows its trials finish within the timeouts; the ledger records the machine of every trial.
+All 89 Terminal-Bench 2.0 images are `linux/amd64` only (Docker Hub manifests, 2026-11-28; digests in `tb2-metadata.json`). On the M5 they would run under emulation, which is slower and may hit task timeouts that native runs would not. The default is all six slots on the Ryzen machine. It has 128 GB of unified memory (Alex, 2026-12-12), so memory does not bind: two tasks ask for 4 CPUs and 8 GB, three for 2 CPUs and 4 GB, the rest for 1 CPU and 2–4 GB, so even six of the largest need 48 GB. CPU (16 cores) and the API rate limits set the slot count; more than six slots is possible only if W0 shows neither binds. The M5 joins with `"emulate_amd64": true` only after W0 shows its trials finish within the timeouts; the ledger records the machine of every trial.
 
 **Rate limits.** Six concurrent Sol trials are estimated at about 200K TPM. The organization's actual limits are **unknown** until read from the OpenAI limits page. If they are lower, lower the slots: the launcher does not throttle tokens.
 
@@ -66,5 +69,16 @@ Upper bound if every trial used its full agent timeout, at six slots: W1 ≈ 11 
 - Codex 0.167.0, mini-SWE-agent 2.4.6 and Pi 0.73.1 installed by Harbor's own agents inside Terminal-Bench images. The earlier `harbor-native-2026-11` pilot used prebuilt immutable images instead; installing at setup needs network in the setup phase and is a different condition. W0 checks the install and records the reported version.
 - That the `reasoning_effort` keyword maps to the same effort in each adapter.
 - Cost reporting per harness: which adapters fill `cost_usd` and token counts for these models.
-- The cheaper model: not chosen yet; `tranches.json` blocks authorization until it is.
-- How these trials become lab run records (`results/runs/*/run.json`). The ledger and Harbor results are complete records; a converter is planned before W1, so W0 trials stay out of `docs/status.md` counts.
+- `gpt-6.1-terra`'s prices: read from a pricing table whose tier the page does not label; W0's bill confirms them.
+- That every adapter writes an ATIF `agent/trajectory.json`; `records.py` counts turns from it and leaves them null with a reason where it is missing.
+
+## Run records
+
+`records.py` writes one `results/runs/<date>-tb2-<trial>/` per finished trial, after the tranche reconciles against the bill. It refuses W0 (qualification does not count), an unreconciled tranche, a ledger run under a plan other than the authorized one, anything shaped like an API key in Harbor's result, and an existing record with different content.
+
+- **Identity.** Task `tb2-<name>` (a dot in a name becomes a hyphen: `install-windows-3.11` → `tb2-install-windows-3-11`), agent `tb2-terminal-agent` from [`catalog/`](catalog/agent-spec.md). `scripts/lib/records.mjs` accepts these only for the three registered harnesses and for task names in the snapshot.
+- **Verdict.** Reward 1 is `pass`, 0 is `fail`, under Harbor 0.25.0's error policy: a reward counts with no exception or when the agent exhausted its budget (timeout, context or output limit) or refused. Any other exception, including a verifier timeout, makes the record `aborted`. The launcher's infrastructure-error streak uses the same classification.
+- **Inputs.** `inputs/manifest.json` pins the trial, plan hash, hashes of `tranches.json`, `subset.json`, the snapshot and the Harbor lock, the task's image digest and timeouts, the Harbor job config, the lab commit from the launcher ledger, the authorization's project and key IDs, and the tranche's reconciliation. `compare.mjs` groups TB2 records by task, dataset commit and Harbor lock.
+- **Evidence.** `evaluation/result.json` is Harbor's trial result, byte for byte.
+- **Trace.** By default `trace/pointer.json` names the trajectory in the machine's `.cache/`, with size and SHA-256; `--copy-trajectory` copies it in. 1,200 full trajectories are too large for git; where to archive them for the paper (a release asset or a dataset upload) is still open.
+- **Cost.** `loop.cost_usd` is the harness-reported figure; billed spend is per tranche, in the manifest's reconciliation.

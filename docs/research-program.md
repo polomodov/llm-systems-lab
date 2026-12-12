@@ -69,9 +69,9 @@ Each milestone publishes three things: a report in the lab with every run ID, th
 | # | Milestone | Hypotheses | Publication | Cost | Estimate |
 | --- | --- | --- | --- | --- | --- |
 | M0 | Agenda registered | all | This page; one `raw/protocol.md` per experiment committed before its first request | $0 | 2026-12-05 |
-| M1 | Serving noise | S1 | LAB53 report; new deck "Serving noise and agent decisions" | $0 | 2026-12-19 |
+| M1 | Serving noise | S1 | LAB53 report; new deck "Serving noise and agent decisions" | $0 | 2027-01-16 (was 2026-12-19; see the re-plan) |
 | M2 | Local station economics | S2, S3 | Report; adds measured pilot CPAT to "Own inference or API" with acceptance counts and an exploratory label | $0 | 2027-01-09 |
-| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
+| M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,155 (W0–W3, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
 | M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | $0 extra | 2027-05-31 |
 | M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
 | M6 | Provider probes | LAB58, LAB59 | Feeds WP1 and WP4 | ≈ $50 (W6, OpenRouter) | 2027-01-31 |
@@ -154,7 +154,7 @@ The author's target is papers at the level of a NeurIPS, ICLR or ICML workshop, 
 | --- | --- | --- |
 | Tasks | A 40-task subset of Terminal-Bench 2.0, stratified by its difficulty labels and fixed by a seeded draw recorded before the first run | Public, containerized, run through Harbor, which this lab already pins; 89 tasks in total; frontier agents score below 65%, so no ceiling ([paper](https://arxiv.org/abs/2601.11868)) |
 | Harnesses | Codex, mini-SWE-agent and Pi on the OpenAI API directly: the OpenAI cohort already prepared and fixture-qualified in [`harbor-native-2026-11`](../experiments/common/harbor-native-2026-11/README.md) | Same model, different harness; the route is paid by the author's OpenAI credits |
-| Models | Two OpenAI models: `gpt-6.1-sol` (already selected for the cohort) and one cheaper model of the same provider, chosen in the protocol. Optional third arm: one open-weight model through OpenRouter, pinned to one upstream | Tests whether harness effects survive a model change without changing the provider; the open-weight arm adds a provider change |
+| Models | Two OpenAI models: `gpt-6.1-sol` (already selected for the cohort) and one cheaper model of the same provider, `gpt-6.1-terra` (chosen 2026-12-12). Optional third arm: one open-weight model through OpenRouter, pinned to one upstream | Tests whether harness effects survive a model change without changing the provider; the open-weight arm adds a provider change |
 | Repeats | 5 per task × harness × model | `pass^k` and within-task variance; more tasks beat more repeats for power |
 | Main runs | 3 × 2 × 40 × 5 = 1,200 | |
 | Ablation | Best harness, mid model, one variant, 40 × 3 = 120 | A1 on a public benchmark |
@@ -180,7 +180,7 @@ Whether Harbor 0.25.0 runs the Terminal-Bench 2.0 registry unchanged with each p
 
 ### Workshop budget
 
-Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our harnesses; the targets below assume $1.50 per run for `gpt-6.1-sol`, $0.30 for the cheaper OpenAI model and $0.30 for the open-weight model. The pilot replaces these numbers before the main tranches are funded. Sol requests above 272K input tokens are billed at higher rates (campaign plan), so long trajectories can raise the first number.
+Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our harnesses; the targets below assume $1.50 per run for `gpt-6.1-sol`, $0.375 for the cheaper OpenAI model (`gpt-6.1-terra`, chosen 2026-12-12; a quarter of Sol's list price) and $0.30 for the open-weight model. The pilot replaces these numbers before the main tranches are funded. Sol requests above 272K input tokens are billed at higher rates (campaign plan), so long trajectories can raise the first number.
 
 **Funding.** The author has **$2,000 of OpenAI API credits** for experiments, valid until the end of December 2026, and tops up OpenRouter as needed. Any model restrictions on the credits are to be recorded here before W0. Because of the expiry, W0–W4 run in December; see [December schedule](#december-schedule-for-the-openai-runs).
 
@@ -189,14 +189,14 @@ Per-run cost on Terminal-Bench 2.0 is not published and is **unknown** for our h
 | W0 | Qualification: 3 harnesses × 2 OpenAI models × 5 tasks | OpenAI credits | 30 | $30 |
 | W1 | Variance pilot: 3 harnesses × Sol × 40 tasks × 1 | OpenAI credits | 120 | $180 |
 | W2 | Main, Sol: the remaining 4 repeats | OpenAI credits | 480 | $720 |
-| W3 | Main, cheaper OpenAI model: 3 × 40 × 5 | OpenAI credits | 600 | $180 |
+| W3 | Main, cheaper OpenAI model (`gpt-6.1-terra`): 3 × 40 × 5 | OpenAI credits | 600 | $225 |
 | W4 | Ablation: best harness, Sol, one variant, 40 × 3 | OpenAI credits | 120 | $180 |
 | W5 | Open-weight arm: 3 × 40 × 5 (optional) | OpenRouter | 600 | $180 |
 | W6 | Provider probes (LAB58, LAB59) | OpenRouter | replays | $50 |
-| | **OpenAI credits** | | 1,350 | **≈ $1,290** |
+| | **OpenAI credits** | | 1,350 | **≈ $1,335** |
 | | **OpenRouter** | | 600 plus replays | **≈ $230** |
 
-With a 20% reserve, the OpenAI share is about **$1,550** of the $2,000, and OpenRouter about **$280**. The remaining ≈ $450 of credits is held for the pilot's decision rule: if σ_d exceeds 0.30, it pays to grow the Sol subset from 40 toward 52 tasks before anything else. If the rule does not fire, it can fund LAB60 (the cascade between the two OpenAI models) or a second ablation.
+With a 20% reserve, the OpenAI share is about **$1,600** of the $2,000, and OpenRouter about **$280**. The remaining ≈ $400 of credits is held for the pilot's decision rule: if σ_d exceeds 0.30, it pays to grow the Sol subset from 40 toward 52 tasks before anything else. If the rule does not fire, it can fund LAB60 (the cascade between the two OpenAI models) or a second ablation.
 
 **Rules.** One tranche at a time; the next one starts only after the previous one is reconciled, and every tranche needs the author's explicit go-ahead. Runs paid by OpenAI credits and runs through OpenRouter are separate route conditions and are never pooled. The HN-O01 gates in [harbor.md](harbor.md) apply to the OpenAI route: a dedicated project and key per series, a billing export and a spending permit for the exact run.
 
@@ -251,7 +251,29 @@ The OpenAI credits expire at the end of December 2026, so every OpenAI-funded ru
 
 - An arm is never split across routes. If an arm cannot finish by 12-31, it finishes with fewer repeats: 40 tasks × 3 repeats is the minimum, and its power table is reported as such.
 - An arm that cannot reach 3 repeats in December is rerun in full on OpenRouter in January as its own route condition, not merged with the December runs.
-- Credits left after W0–W4 (up to ≈ $450 beyond the reserve) are spent only by the pilot's rule (grow the subset) or on LAB60, and only if they can finish before 12-31.
+- Credits left after W0–W4 (up to ≈ $400 beyond the reserve) are spent only by the pilot's rule (grow the subset) or on LAB60, and only if they can finish before 12-31.
+
+### Re-plan on 2026-12-12
+
+The engineering week finished on 2026-11-28 (`experiments/common/tb2-2026-12/`), and the run-record converter on 2026-12-12. W0 and W1 did not start: no tranche is authorized, and the rate limits, `docker login` and the Ryzen machine's memory are not confirmed. Nineteen days remain for the credits. The schedule below keeps the fallback rules above and moves every date; the upper bounds are wall-clock if every trial used its full timeout at six slots.
+
+| Dates | Step | Needs from the author | Upper bound |
+| --- | --- | --- | --- |
+| 12-13 – 12-15 | Read TPM/RPM for both models; `docker login` on the Ryzen machine; free W0 checks there (prefetch, oracle, nop, install-only) | Limits, machine access | hours |
+| 12-15 – 12-16 | W0, 30 trials, cap $36; reconcile next day | Go for W0, project and key | < 2 h |
+| 12-17 – 12-18 | W1, 120 trials, cap $216; power decision by 12-19 | Go for W1 | 11 h |
+| 12-19 – 12-24 | W2, 480 trials on Sol | Go for W2 | 44 h |
+| 12-24 – 12-29 | W3, 600 trials on `gpt-6.1-terra`, cap $270 | Go for W3 | 55 h |
+| 12-29 – 12-31 | Reconcile all tranches; W4 only if W3 finished early | Go for W4 | 11 h at 3 repeats |
+
+**What changes.**
+
+- **W4 becomes conditional.** The ablation compares against W2's Sol baseline, so it cannot move to OpenRouter. If W3 has not finished by 12-29, W4 is dropped from December and WP3 reports harness and model effects without an ablation; A1 then moves to a later study with its own baseline.
+- **W3 may shrink first.** If W2 runs past 12-24, W3 runs 3 repeats (the minimum) instead of 5, and the power table says so.
+- **Spare credits stay unspent** unless the pilot rule fires before 12-20; growing the subset after that does not fit in December.
+- **The main model stays `gpt-6.1-sol`.** OpenAI also lists `gpt-6.2-sol` at the same price (pricing page, 2026-12-11). Switching would undo the offline qualification in `model-refresh-2026-11` and change the plan hash; it is the author's choice, and the default is no switch.
+
+M1 (LAB53 serving noise, local, $0) was due 12-19; it runs on the same Ryzen machine and moves to January so it does not compete with W1–W3 for the slots.
 
 ## S2 local workstation protocol
 
