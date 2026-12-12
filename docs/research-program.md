@@ -23,7 +23,7 @@ Each hypothesis is tested once under the stated conditions. "Unknown" is a valid
 | ID | Layer | Hypothesis | Refuted if | Data source | Cost |
 | --- | --- | --- | --- | --- | --- |
 | S1 | Serving | A server factor (batch neighbors or backend) changes the agent's next action at least half as often as replacing one run ID in the prompt | Action-change rate of S2b and S3 is below half of the P1 anchor | [LAB53](labs/LAB53-serving-noise.md) stage A, H3 | $0, local |
-| S2 | Serving | On T002 with Pi and Qwen3.5-9B, Apple M5 Max gives a lower local CPAT than Ryzen AI Max+ 395 at the same acceptance rate | Ryzen CPAT is equal or lower, or acceptance rates differ by a Fisher p < 0.05 so CPAT is not comparable | Pi triples on both machines, energy metered at the wall | $0, local |
+| S2 | Serving | On T002 with Pi and Qwen3.5-9B, the Apple M5 Max configuration has lower local CPAT than Ryzen AI Max+ 395 when acceptance rates are practically equivalent | A separate confirmatory run must establish acceptance equivalence first. If it does, a CPAT difference confidently in the opposite direction refutes S2; inconclusive results remain unknown. The pilot cannot decide S2. | [S2 protocol](#s2-local-workstation-protocol): three exploratory attempts per machine, energy metered at the wall | $0 API spend, local |
 | S3 | Serving | Enabling the prompt cache cuts T002 wall-clock by at least 30% without lowering acceptance | Wall-clock drops by less than 20%, or acceptance drops by a Fisher p < 0.05 | Paired 10+10 series; needs a bridge change and a ledger row first | $0, local |
 | H1 | Harness | Within one cohort (one model), at least one harness reaches `pass^3` on a task where another does not | All harnesses of the cohort give the same `pass^3` on both tasks | [Workshop-grade study](#workshop-grade-study): 3 harnesses × 2 models × 40 tasks × 5 repeats | paid |
 | H2 | Harness | CPAT differs between harnesses more than the acceptance rate does | max/min CPAT ratio is smaller than max/min acceptance ratio | Same cohort | paid |
@@ -70,7 +70,7 @@ Each milestone publishes three things: a report in the lab with every run ID, th
 | --- | --- | --- | --- | --- | --- |
 | M0 | Agenda registered | all | This page; one `raw/protocol.md` per experiment committed before its first request | $0 | 2026-12-05 |
 | M1 | Serving noise | S1 | LAB53 report; new deck "Serving noise and agent decisions" | $0 | 2026-12-19 |
-| M2 | Local station economics | S2, S3 | Report; replaces the illustrative local slide of "Own inference or API" with measured CPAT | $0 | 2027-01-09 |
+| M2 | Local station economics | S2, S3 | Report; adds measured pilot CPAT to "Own inference or API" with acceptance counts and an exploratory label | $0 | 2027-01-09 |
 | M3 | First harness comparison | H1–H3, P1 | First `compare --out` table; fills the empty cells of "Same agent, different harness"; recalculates "Subscription, seat or API" on measured token profiles | ≈ $1,110 (W0–W3, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
 | M4 | Cascade on real verdicts | R1 | Routing-lab finding; updates "LLM router" with measured recall and false-positive rate | $0 extra | 2027-05-31 |
 | M5 | Ablation | A1 | Ledger rows move from proposed to confirmed or removed; an own answer to "How much harness" | ≈ $180 (W4, OpenAI credits) | runs by 2026-12-31; report 2027-02 |
@@ -252,6 +252,21 @@ The OpenAI credits expire at the end of December 2026, so every OpenAI-funded ru
 - An arm is never split across routes. If an arm cannot finish by 12-31, it finishes with fewer repeats: 40 tasks × 3 repeats is the minimum, and its power table is reported as such.
 - An arm that cannot reach 3 repeats in December is rerun in full on OpenRouter in January as its own route condition, not merged with the December runs.
 - Credits left after W0–W4 (up to ≈ $450 beyond the reserve) are spent only by the pilot's rule (grow the subset) or on LAB60, and only if they can finish before 12-31.
+
+## S2 local workstation protocol
+
+### Pilot: three attempts per machine
+
+- Run the same frozen T002 revision with Pi and Qwen3.5-9B, three fresh attempts on each machine. Predeclare the alternating run order (randomize which machine starts) and reset the task workspace and session for every attempt. Record the model artifact/quantization, runtime and backend, Pi revision, context and decoding settings, seed policy, budgets and cache/warm-up policy. Match these where possible. If the runtime or backend differs, compare the two named configurations, not hardware in isolation. Scope any conclusion to T002 and the frozen setup.
+- Use the same independent acceptance rubric. Keep machine identity out of the review where practical. Include judged task failures, timeouts and budget exhaustion in the attempt count and cost. Keep pending verdicts pending; do not calculate a final pilot CPAT until they are resolved. Report invalid runs and their costs separately under predeclared measurement or configuration failure rules; do not silently replace them or count agent failures as invalid.
+- Record run IDs, elapsed time, wall-socket kWh over the defined run window, electricity tariff, and the amortization inputs (hardware cost, expected service life and utilization). Apply the same metering window and accounting rule to each machine. Report energy spend and allocated amortization separately, with total spend and all accounting assumptions. If presenting alternate tariff or utilization assumptions, label them as sensitivity analysis.
+- For each machine report accepted/valid attempts, the acceptance rate with a 95% Wilson interval, total wall energy and descriptive local CPAT. Compute CPAT as **all valid attempts' attributable electricity and amortization spend divided by the independent pass count**, not the mean spend of passing attempts. With zero passes, CPAT is undefined; show the pass count and total spend, and do not rank the machine on CPAT. A 3/3 versus 0/3 split gives a two-sided Fisher p-value of 0.10, the minimum possible with 3+3 runs. A non-significant difference is not equivalence.
+
+### Confirmatory comparison: register separately before collecting confirmatory data
+
+- Fix a practically acceptable difference `delta` in acceptance rate (absolute percentage points), with an operational rationale. Define the estimand, analysis unit and dependence assumptions, an interval method for the difference matched to that design, and a fixed sample size. For example, use a two-sided 90% score interval for the difference in independent proportions for a 5%-level equivalence decision; use a paired method if seeds or runs are genuinely paired. Size the series using plausible acceptance rates and a declared power target (e.g. 80% at no true difference). If the resulting run count is not feasible, keep the study exploratory. Do not pool pilot runs into the confirmatory series.
+- Treat acceptance as equivalent only if the entire predeclared interval for Apple minus Ryzen lies inside `(-delta, +delta)`. An interval crossing a margin is inconclusive about equivalence unless it lies wholly on or beyond that margin, in which case the equivalence condition fails. In either case, report results descriptively without an equal-acceptance CPAT claim.
+- Predeclare the CPAT contrast (Apple minus Ryzen), its uncertainty method matched to the run design and how zero or unstable denominators are handled. After the acceptance gate passes, support S2 only if the CPAT interval lies entirely below zero; refute the predicted direction only if it lies entirely above zero. An interval spanning zero or an undefined contrast is inconclusive. Publish the pilot and confirmatory series separately.
 
 ## Out of scope
 
