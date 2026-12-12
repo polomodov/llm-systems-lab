@@ -48,7 +48,14 @@ METADATA = HERE / "tb2-metadata.json"
 OUT_ROOT = ROOT / ".cache" / "tb2-2026-12"
 ENV_PASSTHROUGH = ("PATH", "HOME", "LANG", "TMPDIR", "DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG", "XDG_RUNTIME_DIR")
 KEY_ENV = "OPENAI_API_KEY"
-NON_INFRA_EXCEPTIONS = {"AgentTimeoutError", "VerifierTimeoutError"}
+# Harbor 0.25.0 error_policy.py: the agent exhausted its budget or refused, so its reward is a
+# valid measurement. Verifier timeouts are not valid rewards but are not infrastructure either.
+AGENT_ENDED_EXCEPTIONS = frozenset({
+    "AgentTimeoutError", "ContextWindowExceededError", "OutputTokenExceededError",
+    "ContextLengthExceededError", "OutputLengthExceededError",
+    "AgentSafetyRefusalError", "ContentPolicyViolationError",
+})
+NON_INFRA_EXCEPTIONS = AGENT_ENDED_EXCEPTIONS | {"VerifierTimeoutError"}
 MAX_INFRA_STREAK = 3
 AMD64 = "linux/amd64"
 MAX_REPEATS = 10
@@ -84,6 +91,18 @@ def load(path: Path) -> dict:
 
 def seeded(seed: str, name: str) -> str:
     return hashlib.sha256(f"{seed}|{name}".encode()).hexdigest()
+
+
+def source_revision() -> dict:
+    """The lab commit the launcher ran from; run records cite it as provenance."""
+    def git(*args: str) -> str | None:
+        try:
+            return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    commit = git("rev-parse", "HEAD")
+    status = git("status", "--porcelain")
+    return {"git_commit": commit, "git_dirty": None if status is None else bool(status)}
 
 
 def harness_version(spec: dict) -> str:
@@ -322,7 +341,7 @@ class Batch:
         return not self.stop
 
     async def run(self, slots: int) -> dict:
-        self.ledger.append({"event": "start", "machine": self.machine, "plan_sha256": self.current["plan_sha256"], "pending": len(self.queue), "resumed": self.resumed, "cap_usd": self.budget.cap})
+        self.ledger.append({"event": "start", "machine": self.machine, "plan_sha256": self.current["plan_sha256"], "pending": len(self.queue), "resumed": self.resumed, "cap_usd": self.budget.cap, **source_revision()})
         semaphore = asyncio.Semaphore(slots)
 
         async def guarded(trial: Trial) -> None:

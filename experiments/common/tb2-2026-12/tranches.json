@@ -13,8 +13,8 @@
   "sol": {
    "id": "gpt-6.1-sol",
    "harbor_model": "openai/gpt-6.1-sol",
-   "price_usd_per_mtok": {"input": 2, "cached_input": null, "output": 10},
-   "price_note": "List price checked 2026-11-07 in campaigns/2026-11-first-comparison. Requests above 272K input tokens cost 2x input and 1.5x output. Cached-input price unverified.",
+   "price_usd_per_mtok": {"input": 2, "cached_input": 0.1, "output": 10},
+   "price_note": "List price checked 2026-11-07 in campaigns/2026-11-first-comparison; cached input $0.10 from the OpenAI pricing page (standard tier, short context) as of 2026-12-11. Requests above 272K input tokens cost 2x input and 1.5x output (campaign plan; not re-checked).",
    "reserve_per_inflight_usd": 4
   },
   "cheap": {

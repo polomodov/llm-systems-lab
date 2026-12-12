@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "agent_id": "tb2-terminal-agent",
+ "task_prefix": "tb2-",
+ "task_source": "../tb2-metadata.json",
+ "harnesses": ["codex", "mini-swe-agent", "pi"],
+ "contract": "contract.md",
+ "agent_spec": "agent-spec.md"
+}
