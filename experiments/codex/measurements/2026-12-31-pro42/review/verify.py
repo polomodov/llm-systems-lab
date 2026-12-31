@@ -112,7 +112,7 @@ def main():
     assert all(digest(FIXTURES / p) == sha for p, sha in plan["inputs"].items())
     assignments = plan["assignments"]
     assert len({a["id"] for a in assignments}) == 42
-    assert Counter(a["id"][0] for a in assignments) == dict(D=6, M=9, E=9, H=6, J=12)
+    assert Counter(a["id"][0] for a in assignments) == {"D": 6, "M": 9, "E": 9, "H": 6, "J": 12}
     assert {p.parent.name for p in CASES.glob("*/run.json")} == {a["id"] for a in assignments}
     reference = read(FIXTURES / "judge-calibration/reference-evaluation.json")
     key = {c["candidate"][-1]: c["criteria"] for c in reference["cases"]}
