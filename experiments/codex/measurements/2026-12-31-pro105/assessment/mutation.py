@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
+ENTRY_POINT = "mutants.mjs"
 CASES = json.loads((HERE / "mutations.json").read_text(encoding="utf-8"))
 
 
@@ -23,7 +24,7 @@ def run(directory, source, sandbox):
     (directory / "subject.mjs").write_text(source, encoding="utf-8")
     command = [*sandbox, "node", "--permission", "--allow-fs-read=./test.mjs",
                "--allow-fs-read=./subject.mjs", "--disallow-code-generation-from-strings",
-               "--max-old-space-size=64", "mutants.mjs"]
+               "--max-old-space-size=64", ENTRY_POINT]
     result = subprocess.run(command, cwd=directory, env={"PATH": os.environ["PATH"]},
                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL, timeout=1.5)
@@ -41,7 +42,7 @@ def evaluate_suite(workspace, record, sandbox):
     with TemporaryDirectory() as tmp:
         directory = Path(tmp)
         (directory / "test.mjs").write_text(tests, encoding="utf-8")
-        (directory / "mutants.mjs").write_bytes((HERE / "mutants.mjs").read_bytes())
+        (directory / ENTRY_POINT).write_bytes((HERE / ENTRY_POINT).read_bytes())
         reference = run(directory, source, sandbox) == 0
         for name, target, replacement in case["edits"]:
             mutant = source.replace(target, replacement)
