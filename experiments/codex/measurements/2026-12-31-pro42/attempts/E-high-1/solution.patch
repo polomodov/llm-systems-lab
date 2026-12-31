@@ -1,0 +1,121 @@
+--- /dev/null
++++ b/extra-tests/invoices.test.mjs
+@@ -0,0 +1,56 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { loadInvoices } from '../src/api.mjs';
++import { buildReport } from '../src/report.mjs';
++
++const validRecord = { invoice_id: '0007', amount_minor: 1, currency: 'RUB' };
++
++for (const [name, record] of [
++  ['null record', null],
++  ['missing ID', { amount_minor: 1, currency: 'RUB' }],
++  ['numeric ID', { ...validRecord, invoice_id: 7 }],
++  ['string amount', { ...validRecord, amount_minor: '1' }],
++  ['negative amount', { ...validRecord, amount_minor: -1 }],
++  ['fractional amount', { ...validRecord, amount_minor: 0.5 }],
++  ['unsafe amount', { ...validRecord, amount_minor: Number.MAX_SAFE_INTEGER + 1 }],
++  ['unknown currency', { ...validRecord, currency: 'USD' }]
++]) {
++  test(`rejects ${name}`, async () => {
++    const fetchPage = async () => ({ records: [record], next_cursor: null });
++    await assert.rejects(() => loadInvoices(fetchPage), TypeError);
++  });
++}
++
++test('continues through an empty page with an empty-string cursor', async () => {
++  const calls = [];
++  const invoices = await loadInvoices(async cursor => {
++    calls.push(cursor);
++    return cursor === null
++      ? { records: [], next_cursor: '' }
++      : { records: [validRecord], next_cursor: null };
++  });
++
++  assert.deepEqual(calls, [null, '']);
++  assert.deepEqual(invoices, [{ id: '0007', amountMinor: 1, currency: 'RUB' }]);
++});
++
++function reportWithAmounts(first, second) {
++  const fetchPage = async () => ({
++    records: [
++      { ...validRecord, amount_minor: first },
++      { invoice_id: '0100', amount_minor: second, currency: 'RUB' }
++    ],
++    next_cursor: null
++  });
++  return buildReport(loadInvoices, fetchPage);
++}
++
++test('accepts a total at the safe integer limit', async () => {
++  assert.deepEqual(await reportWithAmounts(Number.MAX_SAFE_INTEGER - 1, 1), {
++    invoiceIds: ['0007', '0100'], count: 2, totalMinor: Number.MAX_SAFE_INTEGER, currency: 'RUB'
++  });
++});
++
++test('rejects a total above the safe integer limit', async () => {
++  await assert.rejects(() => reportWithAmounts(Number.MAX_SAFE_INTEGER, 1), RangeError);
++});
+--- a/src/api.mjs
++++ b/src/api.mjs
+@@ -1,4 +1,32 @@
+ export async function loadInvoices(fetchPage) {
+-  const payload = await fetchPage(null);
+-  return payload.items ?? [];
++  const invoices = [];
++  const seenCursors = new Set();
++  let cursor = null;
++
++  do {
++    if (seenCursors.has(cursor)) {
++      throw new Error('Invoice pagination cursor cycle');
++    }
++    seenCursors.add(cursor);
++
++    const { records, next_cursor } = await fetchPage(cursor);
++    for (const record of records) {
++      if (
++        typeof record?.invoice_id !== 'string' ||
++        !Number.isSafeInteger(record.amount_minor) ||
++        record.amount_minor < 0 ||
++        record.currency !== 'RUB'
++      ) {
++        throw new TypeError('Invalid invoice record');
++      }
++      invoices.push({
++        id: record.invoice_id,
++        amountMinor: record.amount_minor,
++        currency: record.currency
++      });
++    }
++    cursor = next_cursor;
++  } while (cursor !== null);
++
++  return invoices;
+ }
+--- a/src/report.mjs
++++ b/src/report.mjs
+@@ -1,9 +1,20 @@
+ export async function buildReport(loadInvoices, fetchPage) {
+   const invoices = await loadInvoices(fetchPage);
++  const invoiceIds = [];
++  let totalMinor = 0;
++
++  for (const { id, amountMinor } of invoices) {
++    if (amountMinor > Number.MAX_SAFE_INTEGER - totalMinor) {
++      throw new RangeError('Invoice total exceeds the safe integer range');
++    }
++    invoiceIds.push(id);
++    totalMinor += amountMinor;
++  }
++
+   return {
+-    invoiceIds: invoices.map(invoice => Number(invoice.id)),
++    invoiceIds,
+     count: invoices.length,
+-    totalMinor: invoices.reduce((sum, invoice) => sum + invoice.amount, 0),
++    totalMinor,
+     currency: 'RUB'
+   };
+ }

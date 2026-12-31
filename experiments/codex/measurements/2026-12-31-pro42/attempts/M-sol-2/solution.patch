@@ -1,0 +1,134 @@
+--- /dev/null
++++ b/extra-tests/order-stock.test.mjs
+@@ -0,0 +1,70 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { checkout } from '../src/checkout.mjs';
++import { reserve } from '../src/inventory.mjs';
++
++test('checkout accepts the maximum safe total and rejects overflow atomically', () => {
++  const max = Number.MAX_SAFE_INTEGER;
++  const stock = { ink: 4, pen: max };
++  const lines = [
++    { sku: 'ink', quantity: 1 },
++    { sku: 'pen', quantity: max - 1 },
++    { sku: ' pen ', quantity: 1 },
++  ];
++
++  assert.throws(() => checkout([...lines, { sku: 'pen', quantity: 1 }], stock));
++  assert.deepEqual(stock, { ink: 4, pen: max });
++  assert.deepEqual(checkout(lines, stock), {
++    items: [{ sku: 'ink', quantity: 1 }, { sku: 'pen', quantity: max }],
++  });
++  assert.deepEqual(stock, { ink: 3, pen: 0 });
++});
++
++test('checkout rejects a missing line and leaves empty orders unchanged', () => {
++  const stock = { pen: 5 };
++  const lines = [{ sku: 'pen', quantity: 1 }];
++  lines.length = 2;
++
++  assert.throws(() => checkout(lines, stock));
++  assert.deepEqual(checkout([], stock), { items: [] });
++  assert.deepEqual(stock, { pen: 5 });
++});
++
++test('direct reservation checks duplicates against their cumulative demand', () => {
++  const stock = { pen: 5, ink: 4 };
++  const items = [
++    { sku: 'pen', quantity: 2 },
++    { sku: 'ink', quantity: 1 },
++    { sku: 'pen', quantity: 3 },
++  ];
++
++  assert.throws(() => reserve([...items, { sku: 'pen', quantity: 1 }], stock));
++  assert.deepEqual(stock, { pen: 5, ink: 4 });
++  reserve(items, stock);
++  assert.deepEqual(stock, { pen: 0, ink: 3 });
++});
++
++test('direct reservation rejects inherited, read-only, and malformed entries atomically', () => {
++  const stock = Object.create({ inherited: 3 });
++  stock.pen = 5;
++  stock.malformed = NaN;
++  Object.defineProperty(stock, 'locked', { value: 3 });
++  const before = Object.getOwnPropertyDescriptors(stock);
++
++  for (const sku of ['inherited', 'locked', 'malformed']) {
++    assert.throws(() => reserve([{ sku: 'pen', quantity: 1 }, { sku, quantity: 1 }], stock));
++    assert.deepEqual(Object.getOwnPropertyDescriptors(stock), before);
++  }
++});
++
++test('checkout treats an own __proto__ stock entry as an ordinary SKU', () => {
++  const stock = { ['__proto__']: 5 };
++  const prototype = Object.getPrototypeOf(stock);
++
++  assert.deepEqual(checkout([
++    { sku: ' __proto__ ', quantity: 1 },
++    { sku: '__proto__', quantity: 2 },
++  ], stock), { items: [{ sku: '__proto__', quantity: 3 }] });
++  assert.deepEqual(stock, { ['__proto__']: 2 });
++  assert.equal(Object.getPrototypeOf(stock), prototype);
++});
+--- a/src/basket.mjs
++++ b/src/basket.mjs
+@@ -1,8 +1,18 @@
+ export function normalize(lines) {
+   if (!Array.isArray(lines)) throw new Error('Order must be an array');
+-  return lines.map(line => {
+-    if (typeof line?.sku !== 'string' || !line.sku.trim()) throw new Error('Invalid SKU');
+-    if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) throw new Error('Invalid quantity');
+-    return { sku: line.sku.trim(), quantity: line.quantity };
+-  });
++
++  const itemsBySku = new Map();
++  for (const line of lines) {
++    const rawSku = line?.sku;
++    const sku = typeof rawSku === 'string' ? rawSku.trim() : '';
++    if (!sku) throw new Error('Invalid SKU');
++
++    const quantity = line.quantity;
++    if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error('Invalid quantity');
++
++    const total = (itemsBySku.get(sku)?.quantity ?? 0) + quantity;
++    if (!Number.isSafeInteger(total)) throw new Error('Invalid combined quantity');
++    itemsBySku.set(sku, { sku, quantity: total });
++  }
++  return [...itemsBySku.values()];
+ }
+--- a/src/checkout.mjs
++++ b/src/checkout.mjs
+@@ -2,6 +2,7 @@
+ import { reserve } from './inventory.mjs';
+ 
+ export function checkout(lines, stock) {
++  // Validate and combine client lines before attempting a reservation.
+   const items = normalize(lines);
+   reserve(items, stock);
+   return { items };
+--- a/src/inventory.mjs
++++ b/src/inventory.mjs
+@@ -1,6 +1,20 @@
+ export function reserve(items, stock) {
++  const remainingBySku = new Map();
+   for (const { sku, quantity } of items) {
+-    if (!Object.hasOwn(stock, sku) || stock[sku] < quantity) throw new Error('Insufficient stock');
+-    stock[sku] -= quantity;
++    if (typeof sku !== 'string' || !sku.trim()) throw new Error('Invalid SKU');
++    if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error('Invalid quantity');
++
++    let available = remainingBySku.get(sku);
++    if (available === undefined) {
++      const entry = Object.getOwnPropertyDescriptor(stock, sku);
++      if (!entry?.writable || !Number.isFinite(entry.value)) throw new Error('Invalid stock entry');
++      available = entry.value;
++    }
++    if (available < quantity) throw new Error('Insufficient stock');
++    remainingBySku.set(sku, available - quantity);
++  }
++
++  for (const [sku, remaining] of remainingBySku) {
++    stock[sku] = remaining;
+   }
+ }

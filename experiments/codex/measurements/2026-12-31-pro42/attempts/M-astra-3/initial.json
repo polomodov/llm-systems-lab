@@ -1,0 +1,30 @@
+{
+  "kind": "public-training-check",
+  "observations": [
+    {
+      "name": "valid-single",
+      "pass": true
+    },
+    {
+      "name": "reject-zero",
+      "pass": true
+    },
+    {
+      "name": "merge-duplicates",
+      "pass": false,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    items: [\n      {\n+       quantity: 1,\n-       quantity: 3,\n        sku: 'pen'\n      },\n      {\n        quantity: 1,\n        sku: 'ink'\n      },\n+     {\n+       quantity: 2,\n+       sku: 'pen'\n+     }\n    ]\n  }\n"
+    },
+    {
+      "name": "duplicate-shortage-is-atomic",
+      "pass": false,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    ink: 4,\n+   pen: 2\n-   pen: 5\n  }\n"
+    },
+    {
+      "name": "direct-reserve-is-atomic",
+      "pass": false,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    ink: 1,\n+   pen: 3\n-   pen: 5\n  }\n"
+    }
+  ],
+  "passed": 2,
+  "failed": 3
+}

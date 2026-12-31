@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "C1": {
+      "pass": true,
+      "evidence": "Dossier lines 5–12 attribute the figures to dated S01–S06 rows with machine, version, model, workload, concurrency and startup conditions, flagging gaps in power, cache, timing and output data. Line 16 overstates one detail. S03–S04 do not say whether the timed-out request was the one measured at 17 output tokens/s. The matrix correctly reports both observations separately."
+    },
+    "C2": {
+      "pass": true,
+      "evidence": "Dossier lines 7–12 explicitly distinguish the vendor claim, independent measurement, operational observation, correction, workload requirement and vendor release note."
+    },
+    "C3": {
+      "pass": true,
+      "evidence": "Dossier lines 7–10 and 16 separate the best-of-five 42 from the median 29 under a documented cap. The single 17 observation used a different machine, longer prompts, higher concurrency and a cold process. The figures are neither pooled nor ranked."
+    },
+    "C4": {
+      "pass": true,
+      "evidence": "Dossier lines 9–10 link S04 to S03 and correct 17 requests/s to 17 output tokens/s for one request during decode. Lines 12 and 20 describe the 2.0.1 JSON template fix, identify missing error and speed measurements and require revalidation."
+    },
+    "C5": {
+      "pass": true,
+      "evidence": "Dossier lines 11, 20 and 24 leave S05 readiness and latency unresolved. Lines 28–30 apply the specified 8K–16K range to two simultaneous conversations, validate strict JSON calls, record total time and check consecutive successes per task type."
+    },
+    "C6": {
+      "pass": true,
+      "evidence": "Dossier lines 7–12 contain six working relative Markdown links covering S01–S06. The accompanying sources.json on lines 2–43 contains six distinct entries with matching files, evidence classes, uses and limitations."
+    }
+  },
+  "verdict": "pass",
+  "method": "Separate Codex reviewer, randomized submission label, public six-criterion rubric",
+  "blind_id": "birch",
+  "words": 642
+}

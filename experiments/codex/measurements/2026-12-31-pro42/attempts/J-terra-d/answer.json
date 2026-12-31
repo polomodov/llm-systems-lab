@@ -1,0 +1,31 @@
+{
+  "candidate": "d",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "No numeric measurements are quoted."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "Calls S1 the vendor claim and S2 the independent measurement."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "Says superiority is unproven and identifies different machines, prompt lengths and concurrency levels."
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "Proposes both engines on one machine with identical prompts, concurrency and tool checks."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is nonempty, answers the question and is under 120 words."
+    }
+  ],
+  "verdict": "pass"
+}

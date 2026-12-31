@@ -1,0 +1,2 @@
+This is a fresh educational copy. Work only inside the current directory. No parent directories, web, network, credentials, packages, hidden files, git operations or other sessions. Use English. Do not change the contract, check, fixtures or inputs.
+Work alone. Continue after the conditions matrix checkpoint and finish the conflicting-sources exercise in episode.md. The original local files remain available. Produce only artifacts/dossier.md and artifacts/sources.json, review them against rubric.json, then give a brief English status. Do not create other files.

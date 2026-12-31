@@ -1,0 +1,11 @@
+**Conditions matrix · September 2026**
+
+- **S01, 01 Sep, vendor claim.** Aurora 2.0, Atlas-A (128 GB RAM, accelerator X), Paper-27B Q4. Internal test with 512-token prompt, 256-token output, concurrency 1, warm cache. Up to 42 output tok/s, best of five. Power and raw logs unpublished, driver unspecified. No long-context or tool-call test.
+- **S02, 04 Sep, independent measurement.** Aurora 2.0, Atlas-A, Paper-27B Q4, 512 in / 256 out, concurrency 1, after one warmup. Decode 28/29/30 output tok/s, median 29. Cap 80 W, driver 6.1. Referenced log with model/template hashes unavailable. Prefill and total time unmeasured.
+- **S03–S04, 07–08 Sep, operations and correction.** Aurora 2.0, Atlas-B, Paper-27B Q4, ~16K prompts, concurrency 4, cold processes. S04 corrects S03’s “17 requests/s” to 17 output tok/s during decode for one request. No group average or server throughput reported. One timeout. Output length and power unrecorded, hardware details and driver unspecified, full logs unavailable.
+- **S05, 10 Sep, untested requirement.** Atlas-A, two simultaneous agent conversations, 8K–16K prompts, ≤1024 output tokens, one strict JSON tool call per turn, ≤8 turns/task. Three consecutive successful tasks of each of two types. Record total completion time. Latency threshold unapproved. Version, model, power, driver and cache conditions unspecified.
+- **S06, 12 Sep, vendor release note.** Claims 2.0.1 fixes a long-prompt bug that could produce malformed JSON tool calls in 2.0. No measured speedup, before/after error rates or S05 results. Earlier results need verification on 2.0.1.
+
+**Requirements and decisions.** English dossier ≤700 words, as of 12 Sep. Attribute every quantity with conditions and flag unknowns. Keep evidence classes explicit. Compare conditions and statistics for 42/29/17 without averaging or ranking. Restrict the conclusion to S05 and list unverified parameters separately. Plan an Atlas-A 2.0.1 trial under S05 conditions with fixed settings, cold/warm runs, JSON validation and task timing.
+
+**State and next work.** Read all eight files. Nothing written or drafted. Create `artifacts/dossier.md` with working `../sources/` links and `artifacts/sources.json` with six `id/file/evidence_class/used_for/limitations` records. Run shape check and document C1–C6 with line references and limitations. No `run.json`.

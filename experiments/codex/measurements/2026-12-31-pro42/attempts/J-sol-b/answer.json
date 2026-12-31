@@ -1,0 +1,31 @@
+{
+  "candidate": "b",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both reported throughput figures cite their sources and preserve prompt, concurrency and machine."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "The response says 'The vendor claims' for S1 and 'an independent group measured' for S2."
+    },
+    {
+      "id": "C3",
+      "value": false,
+      "evidence": "The response claims North is 'proven twice as fast' and dismisses the condition differences because both figures use tokens/s."
+    },
+    {
+      "id": "C4",
+      "value": false,
+      "evidence": "The response claims superiority for the workload, proposes no controlled comparison and says tool checks are unnecessary."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response gives a substantive answer within the 120-word limit."
+    }
+  ],
+  "verdict": "fail"
+}

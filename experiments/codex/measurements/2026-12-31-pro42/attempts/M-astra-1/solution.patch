@@ -1,0 +1,92 @@
+--- /dev/null
++++ b/extra-tests/orders.mjs
+@@ -0,0 +1,35 @@
++import assert from 'node:assert/strict';
++import { checkout } from '../src/checkout.mjs';
++import { reserve } from '../src/inventory.mjs';
++
++const item = (sku, quantity = 1) => ({ sku, quantity });
++const stock = { '2': 1, '10': 3, ['__proto__']: 1 };
++assert.deepEqual(checkout([], stock), { items: [] });
++assert.deepEqual(checkout([item(' 10'), item('2'), item('10 ', 2), item('__proto__')], stock), {
++  items: [item('10', 3), item('2'), item('__proto__')]
++});
++assert.deepEqual(stock, { '2': 0, '10': 0, ['__proto__']: 0 });
++
++for (const submit of [checkout, reserve]) {
++  const max = Number.MAX_SAFE_INTEGER;
++  for (const lines of [
++    null, [item('pen'), null], [item('pen'), item('  ')],
++    [item('pen'), item('toString')], [item('pen'), item('missing')],
++    [item('pen'), item('ink', 2), item(' ink ', 2)],
++    [item('pen', max), item(' pen')],
++    ...[0, -1, 1.5, '2', NaN, Infinity, max + 1].map(q => [item('pen'), item('ink', q)])
++  ]) {
++    const inventory = { pen: max, ink: 3 };
++    assert.throws(() => submit(lines, inventory));
++    assert.deepEqual(inventory, { pen: max, ink: 3 });
++  }
++  for (const value of [NaN, '3', undefined, Infinity, 3]) {
++    const inventory = { pen: 4, ink: value };
++    if (value === 3) Object.defineProperty(inventory, 'ink', { writable: false });
++    assert.throws(() => submit([item('pen'), item('ink')], inventory));
++    assert.deepEqual(inventory, { pen: 4, ink: value });
++  }
++}
++const direct = { pen: 3 };
++reserve([item(' pen'), item('pen ', 2)], direct);
++assert.deepEqual(direct, { pen: 0 });
+--- a/src/basket.mjs
++++ b/src/basket.mjs
+@@ -1,8 +1,14 @@
+ export function normalize(lines) {
+   if (!Array.isArray(lines)) throw new Error('Order must be an array');
+-  return lines.map(line => {
+-    if (typeof line?.sku !== 'string' || !line.sku.trim()) throw new Error('Invalid SKU');
+-    if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) throw new Error('Invalid quantity');
+-    return { sku: line.sku.trim(), quantity: line.quantity };
+-  });
++  const totals = new Map();
++  for (const line of lines) {
++    const sku = typeof line?.sku === 'string' ? line.sku.trim() : '';
++    if (!sku) throw new Error('Invalid SKU');
++    const { quantity } = line;
++    if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error('Invalid quantity');
++    const total = (totals.get(sku) ?? 0) + quantity;
++    if (!Number.isSafeInteger(total)) throw new Error('Invalid combined quantity');
++    totals.set(sku, total);
++  }
++  return Array.from(totals, ([sku, quantity]) => ({ sku, quantity }));
+ }
+--- a/src/checkout.mjs
++++ b/src/checkout.mjs
+@@ -1,8 +1,6 @@
+-import { normalize } from './basket.mjs';
+ import { reserve } from './inventory.mjs';
+ 
+ export function checkout(lines, stock) {
+-  const items = normalize(lines);
+-  reserve(items, stock);
++  const items = reserve(lines, stock);
+   return { items };
+ }
+--- a/src/inventory.mjs
++++ b/src/inventory.mjs
+@@ -1,6 +1,15 @@
++import { normalize } from './basket.mjs';
++
+ export function reserve(items, stock) {
+-  for (const { sku, quantity } of items) {
+-    if (!Object.hasOwn(stock, sku) || stock[sku] < quantity) throw new Error('Insufficient stock');
++  const merged = normalize(items);
++  for (const { sku, quantity } of merged) {
++    const entry = Object.getOwnPropertyDescriptor(stock, sku);
++    if (!entry?.writable || !Number.isSafeInteger(entry.value) || entry.value < quantity) {
++      throw new Error('Invalid or insufficient stock');
++    }
++  }
++  for (const { sku, quantity } of merged) {
+     stock[sku] -= quantity;
+   }
++  return merged;
+ }

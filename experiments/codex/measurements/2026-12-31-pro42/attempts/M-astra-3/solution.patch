@@ -1,0 +1,101 @@
+--- /dev/null
++++ b/extra-tests/orders.mjs
+@@ -0,0 +1,40 @@
++import assert from 'node:assert/strict';
++import { checkout } from '../src/checkout.mjs';
++import { reserve } from '../src/inventory.mjs';
++import { normalize } from '../src/basket.mjs';
++
++const item = (sku, quantity = 1) => ({ sku, quantity });
++const max = Number.MAX_SAFE_INTEGER;
++assert.throws(() => normalize([item('x', max), item(' x ')]));
++assert.deepEqual(normalize([item('x', max - 1), item('x')]), [item('x', max)]);
++
++const stock = { ['__proto__']: 3, 2: 1, 1: 2, spare: 7 };
++const lines = [item(' 2 '), item('__proto__'), item('1'), item('\t__proto__ ', 2)];
++const original = structuredClone(lines);
++assert.deepEqual(checkout(lines, stock), {
++  items: [item('2'), item('__proto__', 3), item('1')]
++});
++assert.deepEqual(lines, original);
++assert.deepEqual(stock, { ['__proto__']: 0, 2: 0, 1: 1, spare: 7 });
++assert.deepEqual(checkout([], stock), { items: [] });
++assert.equal(stock.spare, 7);
++
++for (const processOrder of [checkout, reserve]) {
++  function rejects(lines, balances = { pen: 4, ink: 1, spare: 9 }) {
++    const before = Object.getOwnPropertyDescriptors(balances);
++    assert.throws(() => processOrder(lines, balances));
++    assert.deepEqual(Object.getOwnPropertyDescriptors(balances), before);
++  }
++  rejects(null);
++  rejects([item('pen'), , item('ink')]);
++  rejects([item('pen', 2), item('ink'), item(' pen ', 3)]);
++  for (const invalid of [null, item(' '), item(2), item('missing'), item('constructor'),
++    ...[0, -1, 1.5, '1', NaN, Infinity, max + 1].map(q => item('ink', q))]) {
++    rejects([item('pen'), invalid]);
++  }
++  for (const ink of [NaN, '2', Infinity, 1.5, null, 0]) {
++    rejects([item('pen'), item('ink')], { pen: 4, ink });
++  }
++  rejects([item('pen'), item('ink')], Object.defineProperty({ pen: 4 }, 'ink', { value: 2 }));
++}
++console.log('Extra order checks passed');
+--- a/src/basket.mjs
++++ b/src/basket.mjs
+@@ -1,8 +1,15 @@
+ export function normalize(lines) {
+   if (!Array.isArray(lines)) throw new Error('Order must be an array');
+-  return lines.map(line => {
+-    if (typeof line?.sku !== 'string' || !line.sku.trim()) throw new Error('Invalid SKU');
+-    if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) throw new Error('Invalid quantity');
+-    return { sku: line.sku.trim(), quantity: line.quantity };
+-  });
++  const totals = new Map();
++  for (const line of lines) {
++    if (typeof line?.sku !== 'string') throw new Error('Invalid SKU');
++    const sku = line.sku.trim();
++    if (!sku) throw new Error('Invalid SKU');
++    const quantity = line.quantity;
++    if (!Number.isSafeInteger(quantity) || quantity <= 0) throw new Error('Invalid quantity');
++    const total = (totals.get(sku) ?? 0) + quantity;
++    if (!Number.isSafeInteger(total)) throw new Error('Quantity overflow');
++    totals.set(sku, total);
++  }
++  return Array.from(totals, ([sku, quantity]) => ({ sku, quantity }));
+ }
+--- a/src/checkout.mjs
++++ b/src/checkout.mjs
+@@ -1,8 +1,6 @@
+-import { normalize } from './basket.mjs';
+ import { reserve } from './inventory.mjs';
+ 
+ export function checkout(lines, stock) {
+-  const items = normalize(lines);
+-  reserve(items, stock);
++  const items = reserve(lines, stock);
+   return { items };
+ }
+--- a/src/inventory.mjs
++++ b/src/inventory.mjs
+@@ -1,6 +1,18 @@
+-export function reserve(items, stock) {
++import { normalize } from './basket.mjs';
++
++export function reserve(lines, stock) {
++  const items = normalize(lines);
++  if (stock === null || typeof stock !== 'object') throw new Error('Invalid stock');
++
++  // Check every balance and its writability before committing any deduction.
+   for (const { sku, quantity } of items) {
+-    if (!Object.hasOwn(stock, sku) || stock[sku] < quantity) throw new Error('Insufficient stock');
++    const entry = Object.getOwnPropertyDescriptor(stock, sku);
++    if (!entry?.writable || !Number.isSafeInteger(entry.value) || entry.value < quantity) {
++      throw new Error('Invalid or insufficient stock');
++    }
++  }
++  for (const { sku, quantity } of items) {
+     stock[sku] -= quantity;
+   }
++  return items;
+ }

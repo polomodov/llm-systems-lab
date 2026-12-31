@@ -1,0 +1,31 @@
+{
+  "candidate": "c",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both throughput figures cite their sources and include prompt, concurrency, and machine conditions."
+    },
+    {
+      "id": "C2",
+      "value": false,
+      "evidence": "The response calls both sources independent measurements, although S1 is a vendor claim."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "It says direct numeric comparison is invalid because machines, context, and concurrency differ."
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "It says superiority is unproven and proposes testing both engines on machine A with the same prompt, concurrency, and tools."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is nonempty, under 120 words, and answers the assignment."
+    }
+  ],
+  "verdict": "fail"
+}

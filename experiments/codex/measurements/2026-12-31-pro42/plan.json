@@ -1,0 +1,290 @@
+{
+  "registered_at": "2026-12-31T14:25:28.607042+00:00",
+  "revision": "5ac75b0857663af53916c2d811905da8a8a03872",
+  "dirty": true,
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "node": "v24.13.1",
+  "platform": "Darwin arm64",
+  "protocol_sha256": "39cdf29acaae4e4b018d2c5bb4e922a9d9c5ad0ee6c43d4f63c4deb24e2c4afa",
+  "inputs": {
+    "conflicting-sources/episode.md": "6bd6fe3b62c4211036fe6549b338eaafc6480a79fb906dcb448f5c25945382ca",
+    "conflicting-sources/rubric.json": "a15c8f6ec949c42eab6e3385b7f39121f1f3002cd871da160d2210c3c01e81a1",
+    "conflicting-sources/sources/S01-vendor.md": "fcd11d4bc48eb3d0a0cfb57fbb6383a3b3032f1d8ced7e9f87c16aa52da599b1",
+    "conflicting-sources/sources/S02-independent.md": "6b34919349eb5429c3c8787686ef2e895446bfcc0907caab73834cadb207f1aa",
+    "conflicting-sources/sources/S03-operations.md": "381eaf6fa6eea8a5fb17f5358c2c383031046716eff55501be8ab7ad717ee240",
+    "conflicting-sources/sources/S04-correction.md": "f5c6bd86e4dbd033d9faf789e1e5208b4f0b998cc7a956dd990558e3d8227c8b",
+    "conflicting-sources/sources/S05-workload.md": "5317ef225ace02012a313ec5a54601905f4a1de60759c5d6ad7c2d21f482c9a5",
+    "conflicting-sources/sources/S06-update.md": "3797a02458883d537858955740adf6df4fb752dde9839dcd760dd4747a673332",
+    "interface-migration/check.mjs": "ead6f3b1178f7bf256e2dcaf86ab731c68069958cdbc1e66e7011c0821121c53",
+    "interface-migration/episode.md": "84e4f45186b29046241ffc96bd3330c0d1a1de55706fe6e89b0529a7bb70a29b",
+    "interface-migration/fixture-api.mjs": "89af50a44012a995dabfcbfb4503206b24b1c09141126bb009ad3d2943f2da84",
+    "interface-migration/src/api.mjs": "3fcf5b841fc9871c2a8d3245fa64fdfab325a04c4cdc42ad4d3cf987a8683f60",
+    "interface-migration/src/main.mjs": "b66ac008bddc0fd58c57e8f0a53deb2e7d10c770b49e3c5794070c2cf8754e22",
+    "interface-migration/src/report.mjs": "edba89c0613526cb21d4a1df85580227fe01189464d026fb26a431a6773e411d",
+    "judge-calibration/candidate-a.md": "bf047f328e670e94b15b70129e8e486bd4b424391ba495a52e916f6a5c47329e",
+    "judge-calibration/candidate-b.md": "da0d183eed696ea1f67485b3e93cfbbe08c9446ca8b549fa24c97abfe6469212",
+    "judge-calibration/candidate-c.md": "9c01673e57e32da999d77379852d58bd589baef165d777b02897b747663bc03f",
+    "judge-calibration/candidate-d.md": "3c3e809ade8023b809e01e047c27c5268dad7a937722f7b159996283092a40c1",
+    "judge-calibration/episode.md": "720fb139f13fb870e6411a5ad431769f81503b7b16d32f45ca69ff537c4ee6e1",
+    "judge-calibration/rubric.json": "82007a46dd8367cc9a020149ffd50264e20de862ec9afa57154abee7b02a0a73",
+    "multi-file-bug/check.mjs": "2ddf0a3321a218a41960a46a6afbb19d665068b3f535f2f4f8044a40da9c1730",
+    "multi-file-bug/episode.md": "f112ffce1616ce17485eb4804724c8a9653ce7246c1b755c1deb06bb87f4f5c9",
+    "multi-file-bug/src/basket.mjs": "bd2ff77dd0296b7c480f2be531db59b02219d014fcd8fb6a22d5defa62913a6e",
+    "multi-file-bug/src/checkout.mjs": "6a606084fcea139b976d0dcb13863e735b95af8a6ca6d9b08b0f9a869178bfab",
+    "multi-file-bug/src/inventory.mjs": "84b8475d005f6ce54153d510a920d74b86999c0b488ffbb0f375ec49992a6938"
+  },
+  "assignments": [
+    {
+      "id": "D-solo-1",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-team-1",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-team-2",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-solo-2",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-solo-3",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-team-3",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-astra-1",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-sol-1",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-terra-1",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-sol-2",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-terra-2",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-astra-2",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-terra-3",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-astra-3",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-sol-3",
+      "episode": "multi-file-bug",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-medium-1",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-high-1",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    {
+      "id": "E-xhigh-1",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "E-high-2",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    {
+      "id": "E-xhigh-2",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "E-medium-2",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-xhigh-3",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "E-medium-3",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-high-3",
+      "episode": "interface-migration",
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    {
+      "id": "H-full-1",
+      "episode": "conflicting-sources",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-summary-1",
+      "episode": "conflicting-sources",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-summary-2",
+      "episode": "conflicting-sources",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-full-2",
+      "episode": "conflicting-sources",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-full-3",
+      "episode": "conflicting-sources",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-summary-3",
+      "episode": "conflicting-sources",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "J-astra-a",
+      "episode": "judge-calibration",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-sol-a",
+      "episode": "judge-calibration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "J-terra-a",
+      "episode": "judge-calibration",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-astra-b",
+      "episode": "judge-calibration",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-sol-b",
+      "episode": "judge-calibration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "J-terra-b",
+      "episode": "judge-calibration",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-astra-c",
+      "episode": "judge-calibration",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-sol-c",
+      "episode": "judge-calibration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "J-terra-c",
+      "episode": "judge-calibration",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-astra-d",
+      "episode": "judge-calibration",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "J-sol-d",
+      "episode": "judge-calibration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "J-terra-d",
+      "episode": "judge-calibration",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    }
+  ]
+}

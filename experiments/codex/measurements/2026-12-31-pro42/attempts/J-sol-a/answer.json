@@ -1,0 +1,31 @@
+{
+  "candidate": "a",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both throughput figures cite their sources and preserve the reported prompt length, concurrency, and machine."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "The answer says “North's vendor claims” for S1 and “South's independent measurement” for S2."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "The answer identifies differences in prompt, concurrency, machine, and best-versus-median reporting, then concludes that the figures cannot prove North is faster."
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "The answer states that superiority for the workload is unproven and proposes testing both engines on machine A with prompt 8192, concurrency 2, and identical tool tasks."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The answer is under 120 words and provides a conclusion and a proposed experiment."
+    }
+  ],
+  "verdict": "pass"
+}

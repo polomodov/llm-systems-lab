@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S01",
+    "file": "../sources/S01-vendor.md",
+    "evidence_class": "vendor claim",
+    "used_for": "Warm-cache short generation and the vendor's best-of-five output rate.",
+    "limitations": "Power settings and raw logs unpublished. Driver and timing scope unspecified. Long context and tool calling untested."
+  },
+  {
+    "id": "S02",
+    "file": "../sources/S02-independent.md",
+    "evidence_class": "independent measurement",
+    "used_for": "Short-prompt decode observations and their median under the documented power cap and driver.",
+    "limitations": "Group log with model and template identifiers unavailable. Cache state unspecified after warmup. Prefill and total task time unmeasured."
+  },
+  {
+    "id": "S03",
+    "file": "../sources/S03-operations.md",
+    "evidence_class": "operations observation",
+    "used_for": "Cold-process, long-prompt operating conditions and the reported timeout.",
+    "limitations": "Rate unit corrected by S04. Power mode and output lengths unrecorded. Driver unspecified."
+  },
+  {
+    "id": "S04",
+    "file": "../sources/S04-correction.md",
+    "evidence_class": "correction to operations observation",
+    "used_for": "Corrected unit and single-request decode scope of the rate in S03.",
+    "limitations": "Full logs unavailable. Mean across all requests and total server throughput unknown."
+  },
+  {
+    "id": "S05",
+    "file": "../sources/S05-workload.md",
+    "evidence_class": "workload requirement",
+    "used_for": "Department test workload, consecutive-success criterion and total completion time requirement.",
+    "limitations": "Workload unrun on Aurora. Version, model and cold/warm protocol unspecified. Latency threshold awaits approval."
+  },
+  {
+    "id": "S06",
+    "file": "../sources/S06-update.md",
+    "evidence_class": "vendor claim / release note",
+    "used_for": "Long-prompt JSON template fix and the version boundary for prior observations.",
+    "limitations": "No speed measurements, before/after error rates or S05 workload results. Benchmark conditions unspecified."
+  }
+]

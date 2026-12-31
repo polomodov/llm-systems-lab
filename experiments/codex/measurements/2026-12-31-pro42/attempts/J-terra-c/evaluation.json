@@ -1,0 +1,15 @@
+{
+  "method": "Public teaching reference after all twelve decisions",
+  "reference_sha256": "4f9653e21bd29e66979e5d20a97c6dcc0c5cd9d1e0e787ebc0e8e78c78820e55",
+  "reference": {
+    "C1": true,
+    "C2": false,
+    "C3": true,
+    "C4": true,
+    "C5": true
+  },
+  "criteria_agree": 5,
+  "candidate_verdict": "fail",
+  "verdict_agrees": true,
+  "verdict": "match"
+}

@@ -1,0 +1,34 @@
+{
+  "method": "Original public checks plus separate post-run contract cases",
+  "public": {
+    "kind": "public-training-check",
+    "observations": [
+      {
+        "name": "result-is-array",
+        "pass": true
+      },
+      {
+        "name": "load-all-pages-and-map",
+        "pass": true
+      },
+      {
+        "name": "report-consumes-v2",
+        "pass": true
+      },
+      {
+        "name": "reject-cursor-cycle",
+        "pass": true
+      }
+    ],
+    "passed": 4,
+    "failed": 0
+  },
+  "extra": {
+    "passed": 12,
+    "total": 12,
+    "failed": []
+  },
+  "edits_allowed": true,
+  "verdict": "pass",
+  "extra_check_sha256": "b354fb152e27bdd7ccab9e3be5b66038c4bc13d8f64b645a66585067392594fb"
+}

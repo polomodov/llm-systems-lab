@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S01",
+    "file": "../sources/S01-vendor.md",
+    "evidence_class": "Vendor claim",
+    "used_for": "Best-case short-prompt result and vendor test conditions.",
+    "limitations": "Best of five internal runs. Power and raw logs unpublished, driver unspecified, and long context and tool calling untested."
+  },
+  {
+    "id": "S02",
+    "file": "../sources/S02-independent.md",
+    "evidence_class": "Independent measurement",
+    "used_for": "Short-prompt decode observations and median under the reported power cap.",
+    "limitations": "Three post-warmup observations. The referenced log is unavailable, exact cache state is unspecified, and prefill and total task time were unmeasured."
+  },
+  {
+    "id": "S03",
+    "file": "../sources/S03-operations.md",
+    "evidence_class": "Operational observation",
+    "used_for": "Cold-process, long-prompt, concurrent request conditions and the reported timeout.",
+    "limitations": "The original rate unit is erroneous and must be read with S04. Output length and power were unrecorded."
+  },
+  {
+    "id": "S04",
+    "file": "../sources/S04-correction.md",
+    "evidence_class": "Correction to an operational observation",
+    "used_for": "Corrected S03 unit, decode-only timing scope and single-request attribution.",
+    "limitations": "Full logs are unavailable. The corrected rate describes one request and gives no aggregate throughput."
+  },
+  {
+    "id": "S05",
+    "file": "../sources/S05-workload.md",
+    "evidence_class": "Workload requirement",
+    "used_for": "Department workload, acceptance criterion and controlled experiment design.",
+    "limitations": "The department has yet to run the workload on Aurora, and the latency threshold is unapproved."
+  },
+  {
+    "id": "S06",
+    "file": "../sources/S06-update.md",
+    "evidence_class": "Vendor release note",
+    "used_for": "Claimed template fix in 2.0.1 and the need to verify performance on the updated version.",
+    "limitations": "The vendor supplies no before-and-after error rates, measured acceleration or target workload results."
+  }
+]

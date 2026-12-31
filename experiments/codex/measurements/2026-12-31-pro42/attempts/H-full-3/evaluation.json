@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "C1": {
+      "pass": true,
+      "evidence": "Dossier lines 5–7 cite S01–S04 and give the dates, Aurora 2.0, Paper-27B Q4, hardware, prompt sizes, available output lengths, concurrency and startup conditions. They distinguish the 80 W cap and driver 6.1 from missing power, driver, cache and output information. Lines 13–17 attribute the target, version and unverified conditions to S05–S06."
+    },
+    "C2": {
+      "pass": true,
+      "evidence": "Dossier lines 5–7 distinguish the vendor announcement, independent group measurements and corrected operations note. Line 13 separately identifies the department requirement and the vendor’s release claim."
+    },
+    "C3": {
+      "pass": true,
+      "evidence": "Dossier lines 5–9 distinguish 42 as the vendor maximum from the independent median of 29, with unmatched power and driver information. Line 9 explains the different machine, context, concurrency and cold process behind the single 17 observation and rejects pooling and ranking."
+    },
+    "C4": {
+      "pass": true,
+      "evidence": "Dossier line 7 links S03 and S04, correcting requests/s to 17 output tokens/s during one request’s decode. Line 13 attributes the 2.0.1 JSON template fix to the vendor and flags absent speed and error measurements and the need to revalidate."
+    },
+    "C5": {
+      "pass": true,
+      "evidence": "Dossier lines 13–15 leave readiness, tool reliability and latency open. Lines 13 and 17 specify both ends of the 8K–16K range at concurrency 2 on Atlas-A, one strict JSON tool call per turn, schema checks, task timings and consecutive successes by type."
+    },
+    "C6": {
+      "pass": true,
+      "evidence": "Dossier lines 5–17 contain 14 working relative Markdown links covering S01–S06. The accompanying sources.json on lines 2–43 includes six unique records with matching files, evidence classes, uses and limitations."
+    }
+  },
+  "verdict": "pass",
+  "method": "Separate Codex reviewer, randomized submission label, public six-criterion rubric",
+  "blind_id": "jasper",
+  "words": 576
+}

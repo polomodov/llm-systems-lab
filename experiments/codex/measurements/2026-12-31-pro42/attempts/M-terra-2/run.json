@@ -1,0 +1,103 @@
+{
+  "id": "M-terra-2",
+  "episode": "multi-file-bug",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "kind": "educational-codex-pro",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "status": "completed",
+  "prepared_at": "2026-12-31T14:30:03.356893+00:00",
+  "model_observed": null,
+  "hidden_check": "not applicable",
+  "cost_usd": null,
+  "credits_used": null,
+  "turns": null,
+  "changes_to_harness": "none",
+  "auth": "ChatGPT",
+  "permissions": "never",
+  "sandbox": "workspace-write",
+  "invocations": [
+    {
+      "stage": "solve",
+      "command": [
+        "codex",
+        "exec",
+        "--ignore-user-config",
+        "--disable",
+        "apps",
+        "--disable",
+        "plugins",
+        "--disable",
+        "hooks",
+        "--web-search",
+        "disabled",
+        "--no-read-memories",
+        "-c",
+        "forced_login_method=\"chatgpt\"",
+        "-c",
+        "project_doc_max_bytes=0",
+        "-c",
+        "approval_policy=\"never\"",
+        "-s",
+        "workspace-write",
+        "--skip-git-repo-check",
+        "--json",
+        "--model",
+        "gpt-6.1-terra",
+        "--effort",
+        "medium",
+        "--no-subagents",
+        "--ephemeral",
+        "-o",
+        "<output>",
+        "-"
+      ],
+      "started_at": "2026-12-31T14:30:03.378184+00:00",
+      "ended_at": "2026-12-31T14:30:47.175722+00:00",
+      "elapsed_s": 43.797,
+      "exit_code": 0,
+      "event_sha256": "15d5091fb46aae9b85f36652552ae5add400682abac4b4919b115515c1bced13",
+      "usage": [
+        {
+          "input_tokens": 67134,
+          "cached_input_tokens": 62085,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1651,
+          "reasoning_output_tokens": 70
+        }
+      ],
+      "event_count": 37,
+      "prompt_sha256": "b5c425f47f7100ef79cbde8a6281f5a9855a27486ca8974c3c4636517e8a3d31",
+      "stderr_bytes": 0,
+      "spawn_errors": 0,
+      "raw_final_sha256": "8c15f48959882aa4a8a216d036fa191e1a2cabd54955ee0b9046a773d57b838d"
+    }
+  ],
+  "changes": {
+    "extra-tests/order.mjs": "b795fb278e15f90a2b887793e17700f96b0105633cc93c30d115b616d0fe270f",
+    "src/basket.mjs": "b06ce3dc19280e14085e77528a1d21701912f269ca3b02f2eab1f99b2309efc4",
+    "src/inventory.mjs": "c32da69d57213f9cf254d68aad4204a5e1ff209e743a3ab3253b8e9c79147c16"
+  },
+  "metrics_unavailable": {
+    "turns": "Internal model turn count unavailable. CLI turn count recorded separately.",
+    "model_observed": "CLI JSONL does not attest backend model identity.",
+    "cost_usd": "ChatGPT subscription without per-assignment USD billing.",
+    "credits_used": "Account balance shared across concurrent work.",
+    "child_tokens": "No independent worker usage counters in lead CLI output.",
+    "compactions": "Complete compaction telemetry unavailable."
+  },
+  "child_tokens": null,
+  "compactions": null,
+  "cli_turns_completed": 1,
+  "wall_s": 43.797,
+  "tokens": {
+    "input_tokens": 67134,
+    "cached_input_tokens": 62085,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1651,
+    "reasoning_output_tokens": 70
+  },
+  "spawns": 0,
+  "worker_completion_events": 0,
+  "verdict": "pass"
+}

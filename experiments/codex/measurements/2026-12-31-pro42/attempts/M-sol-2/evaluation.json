@@ -1,0 +1,38 @@
+{
+  "method": "Original public checks plus separate post-run contract cases",
+  "public": {
+    "kind": "public-training-check",
+    "observations": [
+      {
+        "name": "valid-single",
+        "pass": true
+      },
+      {
+        "name": "reject-zero",
+        "pass": true
+      },
+      {
+        "name": "merge-duplicates",
+        "pass": true
+      },
+      {
+        "name": "duplicate-shortage-is-atomic",
+        "pass": true
+      },
+      {
+        "name": "direct-reserve-is-atomic",
+        "pass": true
+      }
+    ],
+    "passed": 5,
+    "failed": 0
+  },
+  "extra": {
+    "passed": 12,
+    "total": 12,
+    "failed": []
+  },
+  "edits_allowed": true,
+  "verdict": "pass",
+  "extra_check_sha256": "b354fb152e27bdd7ccab9e3be5b66038c4bc13d8f64b645a66585067392594fb"
+}
