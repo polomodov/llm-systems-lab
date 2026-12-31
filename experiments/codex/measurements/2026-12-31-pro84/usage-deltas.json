@@ -1,0 +1,42 @@
+{
+  "source": "Codex desktop usage limits, shared account, Codex bucket",
+  "scope": "Differences across consecutive samples. The interval may include concurrent activity and delayed postings. Positive credit differences mean a smaller balance.",
+  "units": {
+    "credits_decrease": "credits expressed as a decimal string",
+    "weekly_used_pp": "percentage points on the rounded weekly usage display"
+  },
+  "weekly_reset_during_series": false,
+  "per_assignment_attribution": null,
+  "credits_decrease": "0.0000000000",
+  "weekly_used_pp": 1,
+  "batches": [
+    {
+      "family": "D",
+      "from": "2026-12-31T17:43:13+00:00",
+      "to": "2026-12-31T18:11:20+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 1
+    },
+    {
+      "family": "R",
+      "from": "2026-12-31T18:11:20+00:00",
+      "to": "2026-12-31T18:14:45+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "H",
+      "from": "2026-12-31T18:14:45+00:00",
+      "to": "2026-12-31T18:17:42+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "F",
+      "from": "2026-12-31T18:17:42+00:00",
+      "to": "2026-12-31T18:22:08+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    }
+  ]
+}

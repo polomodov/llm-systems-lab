@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "",
+      "/"
+    ],
+    [
+      "/",
+      ""
+    ]
+  ],
+  "reason": "label doubles slashes, but key joins components with a single slash. Both distinct pairs produce the key \"///\", so index counts the second pair as an earlier occurrence and returns [0,1] instead of [0,0]."
+}

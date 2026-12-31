@@ -1,0 +1,10 @@
+{
+  "defect": true,
+  "example": [
+    1,
+    [
+      5
+    ]
+  ],
+  "reason": "parts.mjs separates the sum into 1 unit and 5 tenths. index.mjs passes only the tenths to round.mjs, which rounds the tie to 0 without seeing that the whole-unit count is odd. solve returns 1 instead of 2."
+}

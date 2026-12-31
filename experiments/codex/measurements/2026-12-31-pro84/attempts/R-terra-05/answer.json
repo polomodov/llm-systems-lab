@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "split assigns every score to one nonempty lane, and best selects the higher score or the lower index on a tie. Applying best within lanes and then across lane winners therefore returns the first occurrence of the maximum."
+}

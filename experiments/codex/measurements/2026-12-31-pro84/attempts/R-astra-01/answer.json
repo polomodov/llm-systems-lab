@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "code produces unique integers from 1 through 32, which Uint8Array preserves. JavaScript masks shift counts modulo 32, so code 32 uses bit 0 while codes 1 through 31 use distinct remaining bits. The unsigned right shift in width counts all set bits correctly, including the sign bit."
+}

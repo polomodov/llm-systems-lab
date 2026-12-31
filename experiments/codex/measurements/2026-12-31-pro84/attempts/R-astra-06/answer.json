@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "/",
+      ""
+    ],
+    [
+      "",
+      "/"
+    ]
+  ],
+  "reason": "label doubles slashes and key joins components with a slash, so both distinct routes produce the key \"///\". The shared counter returns [0,1] instead of [0,0]."
+}

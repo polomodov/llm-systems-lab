@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "read deduplicates and sorts eligible ids before limiting them. For a non-null cursor, index requests one extra id so project can skip the cursor if present without losing a qualifying id. For a null cursor, all ids qualify and no offset is applied."
+}

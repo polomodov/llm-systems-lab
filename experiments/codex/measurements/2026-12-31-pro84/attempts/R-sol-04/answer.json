@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "events.mjs combines starts at a and stops at b + 1 into net changes. index.mjs sorts those changes by position, and sweep.mjs counts the integer points between consecutive positions whenever coverage is positive. Dropping a zero net change is safe because coverage stays the same there."
+}

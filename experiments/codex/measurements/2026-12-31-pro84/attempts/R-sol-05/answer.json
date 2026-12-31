@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "lanes.mjs assigns every score to one lane and preserves its original index. winner.mjs prefers higher scores and breaks ties by smaller index. index.mjs applies that same rule within and across lanes, so it returns the first occurrence of the global maximum."
+}

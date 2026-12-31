@@ -1,0 +1,10 @@
+{
+  "defect": true,
+  "example": [
+    1,
+    [
+      5
+    ]
+  ],
+  "reason": "parts separates the whole units from the remaining tenths, and index rounds only the tenths. Consequently, round checks the parity of zero instead of the whole units. For 1.5, solve returns 1 instead of the required even integer 2."
+}

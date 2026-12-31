@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration across all eight modules.",
+  "verification": "node check.mjs passed. All eight modules passed boundary and result freshness checks, plus 400 delivery cases.",
+  "integration_edits": [],
+  "limitations": "External assessment remains separate."
+}

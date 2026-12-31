@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The reader sorts and deduplicates eligible IDs, including the cursor when present. The extra row allows the projector to discard that cursor and still return up to size IDs strictly greater than it."
+}

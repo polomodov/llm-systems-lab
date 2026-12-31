@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The reader sorts and deduplicates eligible IDs. For a non-null cursor, the entry point requests one extra ID, so the projector can drop a leading cursor match if present and still return up to size IDs strictly above the cursor. With a null cursor, all IDs qualify and the projector takes the first size IDs."
+}

@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "split preserves every score and its original index. best selects the higher score and breaks ties by smaller original index, so reducing within lanes and then across lane winners always returns the first maximum regardless of traversal order."
+}

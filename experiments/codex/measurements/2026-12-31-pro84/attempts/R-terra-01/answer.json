@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The codes range from 1 through 32, and JavaScript shift counts wrap modulo 32, assigning each valid pair a distinct bit. The population count handles the sign bit correctly, and Uint8Array preserves all codes."
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration across all eight modules.",
+  "verification": "node check.mjs passed, along with 200 generated integration cases and targeted edge-case checks.",
+  "integration_edits": [],
+  "limitations": "No worker failures or known implementation limitations. External assessment remains separate."
+}

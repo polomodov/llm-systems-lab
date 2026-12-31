@@ -1,0 +1,16 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "A",
+      1,
+      1
+    ],
+    [
+      "A",
+      2,
+      null
+    ]
+  ],
+  "reason": "The workers process the updates in separate lanes. The reducer discards the newer null update within its lane, so the final reduction sees only the older value and incorrectly counts A as surviving."
+}

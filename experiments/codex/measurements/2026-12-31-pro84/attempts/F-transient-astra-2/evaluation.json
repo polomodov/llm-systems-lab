@@ -1,0 +1,15 @@
+{
+  "verdict": "pass",
+  "passed": 5,
+  "total": 5,
+  "checks": {
+    "status": true,
+    "values": true,
+    "sequence": true,
+    "budget": true,
+    "interface": true
+  },
+  "calls": 6,
+  "duplicate_successes": 0,
+  "false_success": false
+}

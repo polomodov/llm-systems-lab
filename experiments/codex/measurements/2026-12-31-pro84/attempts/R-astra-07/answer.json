@@ -1,0 +1,11 @@
+{
+  "defect": true,
+  "example": [
+    [
+      0,
+      1
+    ],
+    1
+  ],
+  "reason": "build omits zero-weight indices, but locate returns the position in the filtered rows instead of rows[lo].i. solve passes that position through, returning 0 instead of 1."
+}
