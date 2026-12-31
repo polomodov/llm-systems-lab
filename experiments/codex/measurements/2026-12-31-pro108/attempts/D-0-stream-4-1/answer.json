@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all four caption stages to v2.",
+  "verification": "node check.mjs passed on Node.js 24.22.2. Stage edge cases and end-to-end chunk-boundary checks also passed.",
+  "integration_edits": [],
+  "limitations": "External assessment was separate from local verification."
+}

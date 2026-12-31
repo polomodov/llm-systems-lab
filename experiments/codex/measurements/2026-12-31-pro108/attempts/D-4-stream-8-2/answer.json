@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all eight caption pipeline stages to v2. All four workers completed their assigned modules.",
+  "verification": "node check.mjs and additional end-to-end assertions passed on Node.js 24.22.2.",
+  "integration_edits": [],
+  "limitations": "External assessment is pending."
+}

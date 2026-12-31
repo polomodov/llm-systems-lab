@@ -1,0 +1,4 @@
+{
+  "src/arrive.mjs": "const DAY = 1440;\n\nexport function toLocal(day, minute, east) {\n  const shifted = minute + east;\n  return [day + Math.floor(shifted / DAY), (shifted + DAY) % DAY];\n}\n",
+  "src/depart.mjs": "const DAY = 1440;\n\nexport function toUtc(day, minute, east) {\n  const shifted = minute - east;\n  const clock = (shifted + DAY) % DAY;\n  return [day + Math.floor(shifted / DAY), clock];\n}\n"
+}

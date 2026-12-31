@@ -1,0 +1,6 @@
+{
+  "cause": "locate, cut and excerpt used UTF-16 code units instead of Unicode code points, causing incorrect boundaries and split surrogate pairs.",
+  "fix": "Count and slice by code point, and omit the end bound when selecting the remainder of a run.",
+  "verification": "Reproduced the failure with node check.mjs. The check now passes, along with 57 additional range tests covering Unicode, boundaries, empty runs, style merging and input immutability.",
+  "limitations": "External assessment was not run. Code point conversion uses temporary arrays proportional to run length."
+}

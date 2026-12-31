@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all four caption stages to v2, covering stream framing, escape decoding, cue normalization, and last-update compaction.",
+  "verification": "node check.mjs passed on Node.js 24.22.2. Stage-level and end-to-end edge-case assertions also passed.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this run."
+}

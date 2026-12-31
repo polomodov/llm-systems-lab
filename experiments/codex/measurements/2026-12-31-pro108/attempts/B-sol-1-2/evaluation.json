@@ -1,0 +1,31 @@
+{
+  "passed": 18,
+  "total": 18,
+  "failed": [],
+  "bug_cases": [
+    "afterNonBmp",
+    "insideLaterRun",
+    "finalCursor",
+    "supplementarySlice",
+    "joinerCoordinates",
+    "adjacentStyles",
+    "selectionStartsAfterIcon",
+    "trailingLetter",
+    "isolatedMark"
+  ],
+  "regression_cases": [
+    "noRuns",
+    "leadingEmpty",
+    "skipEmpty",
+    "accentPreserved",
+    "emptyCut",
+    "emptyParagraph",
+    "emptySelection",
+    "asciiBoundary",
+    "singleStyle"
+  ],
+  "edits_allowed": true,
+  "fixed": 9,
+  "regressions": [],
+  "verdict": "pass"
+}

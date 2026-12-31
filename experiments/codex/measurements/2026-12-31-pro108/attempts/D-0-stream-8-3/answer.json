@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all eight caption pipeline stages to v2 within the existing src/*.mjs modules.",
+  "verification": "node check.mjs passed, along with stage edge cases and an additional end-to-end test.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this verification."
+}

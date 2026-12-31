@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 migration across the eight dispatch modules.",
+  "verification": "node check.mjs and combined edge-case assertions passed.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this verification."
+}

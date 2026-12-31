@@ -1,0 +1,6 @@
+{
+  "cause": "inspect used batch-wide peaks for boundary lengths, and combine ignored runs that crossed batch boundaries.",
+  "fix": "Record the actual first and last runs. When boundary statuses match, merge their lengths and update the peak and any affected outer boundary.",
+  "verification": "Reproduced the failure and reran node check.mjs successfully. Checked all partitions and three-way merge groupings for 255 streams, plus empty batches, status ordering, frozen inputs, and safe-integer limits.",
+  "limitations": "External assessment was outside this verification."
+}

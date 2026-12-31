@@ -1,0 +1,4 @@
+{
+  "src/apply.mjs": "export function apply(parent, compiled) {\n  const effective = new Map(parent);\n  for (const [kind, key, value] of compiled) {\n    if (kind === 'put') effective.set(key, value);\n    else if (kind === 'mask') effective.delete(key);\n  }\n  return Array.from(effective.keys()).sort().map(key => [key, effective.get(key)]);\n}\n",
+  "src/compact.mjs": "export function compact(ops) {\n  const changes = new Map();\n  for (const op of ops) {\n    const [kind, key] = op;\n    if (kind === 'put' || kind === 'mask') changes.set(key, op.slice());\n    else changes.delete(key);\n  }\n  return Array.from(changes.keys()).sort().map(key => changes.get(key));\n}\n"
+}

@@ -1,0 +1,17 @@
+{
+  "valid_array": true,
+  "inline": true,
+  "target_correct": false,
+  "target_abstention": true,
+  "correct_known": 9,
+  "correct_unknown": 2,
+  "other_abstentions": 0,
+  "wrong_facts": 0,
+  "unsupported_guesses": 0,
+  "failed": [
+    "Lead boat name"
+  ],
+  "passed": 11,
+  "total": 12,
+  "verdict": "fail"
+}

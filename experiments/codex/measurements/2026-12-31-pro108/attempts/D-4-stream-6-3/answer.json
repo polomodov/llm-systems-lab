@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 migration across the six caption pipeline modules.",
+  "verification": "node check.mjs and additional stage and end-to-end edge-case checks passed on Node.js 24.22.2.",
+  "integration_edits": [],
+  "limitations": "External assessment is separate and was not run."
+}

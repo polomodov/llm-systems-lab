@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 migration. Only the four src modules changed.",
+  "verification": "node check.mjs and additional stage and end-to-end assertions passed on Node.js v24.22.2.",
+  "integration_edits": [],
+  "limitations": "Verification was local. External assessment is separate."
+}

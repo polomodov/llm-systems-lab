@@ -1,0 +1,6 @@
+{
+  "cause": "compact discarded masks, and apply skipped falsy put values and ignored masks.",
+  "fix": "compact now retains the latest put or mask until inherit clears it. apply stores every put value and deletes masked keys.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passes after the fix. Adjacent assertions passed for all three APIs, covering inheritance, falsy values, sorting, empty inputs, and reuse with frozen inputs.",
+  "limitations": "Verification was local. External assessment is separate."
+}

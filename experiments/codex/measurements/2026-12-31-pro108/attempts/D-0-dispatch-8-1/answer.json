@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all eight dispatch modules to v2. Only the existing src/*.mjs files changed.",
+  "verification": "node check.mjs passed on Node.js 24. Edge-case and export checks passed, along with 500 reference comparisons each for doors, tariff, transfer, and fill.",
+  "integration_edits": [],
+  "limitations": "Node.js 22 was not tested directly. External assessment is separate."
+}

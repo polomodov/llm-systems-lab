@@ -1,0 +1,6 @@
+{
+  "cause": "Both conversion helpers wrapped the clock minute but discarded the day change when an offset crossed midnight.",
+  "fix": "Added the floor of shifted minutes divided by 1440 to the day in both helpers. The itinerary uses the corrected UTC departure and keeps accumulating elapsed minutes in UTC.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passes after the fix. Additional assertions covered round trips across every supported offset, negative days, zero-duration transfers, a week-long leg, empty routes, and repeated calls with frozen inputs.",
+  "limitations": "External assessment was outside the scope of this run."
+}

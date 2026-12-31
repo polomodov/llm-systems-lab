@@ -1,0 +1,6 @@
+{
+  "cause": "Selection coordinates were interpreted as UTF-16 code units instead of Unicode code points across locate, cut, and excerpt.",
+  "fix": "Updated all three modules to count and slice by code point.",
+  "verification": "The original node check.mjs now passes. Adjacent checks covered boundaries, empty runs and selections, combining marks, zero-width joiners, style merging, and input preservation.",
+  "limitations": "External assessment was not run."
+}

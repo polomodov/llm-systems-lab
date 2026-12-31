@@ -1,0 +1,6 @@
+{
+  "cause": "inspect used peak lengths for boundary runs. combine ignored runs spanning batches.",
+  "fix": "Track actual head and tail lengths, merge matching boundary runs, and extend outer runs when appropriate.",
+  "verification": "Reproduced the failure. node check.mjs now passes, along with 18,998 three-way splits testing merge grouping, empty batches, ordering and input immutability.",
+  "limitations": "External assessment was not run."
+}

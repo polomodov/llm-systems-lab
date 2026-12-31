@@ -1,0 +1,6 @@
+{
+  "cause": "Compaction discarded masks, and application ignored masks and falsy values.",
+  "fix": "Preserved masks during compaction and applied masks and all put values.",
+  "verification": "node check.mjs passes. Adjacent checks passed for falsy values, inheritance, masks, sorting, empty inputs, reuse, and input preservation.",
+  "limitations": "External assessment was not run."
+}

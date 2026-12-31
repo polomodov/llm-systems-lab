@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 caption pipeline migration.",
+  "verification": "node check.mjs and end-to-end edge-case checks passed.",
+  "integration_edits": [],
+  "limitations": "External assessment was not run."
+}
