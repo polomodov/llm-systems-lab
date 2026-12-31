@@ -83,14 +83,14 @@ for (const [i, [name, checks]] of [...cases].slice(0, selected.length).entries()
   assert.equal(selected[i], filename);
   const mod = await import(pathToFileURL(resolve('src', filename))).catch(() => ({}));
   for (const [label, args, expected] of checks) {
-    assert.equal(typeof label, 'string');
+    if (typeof label !== 'string') throw new TypeError('Expected a string case label');
     total++;
     try {
       assert.deepEqual(Object.keys(mod), [name]);
       checkCall(mod[name], args, expected);
       checkCall(mod[name], args, expected);
     } catch {
-      failed.push([name, label].join('/'));
+      failed.push(`${name}/${label}`);
     }
   }
 }
