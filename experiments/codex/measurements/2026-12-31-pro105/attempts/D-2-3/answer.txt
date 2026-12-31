@@ -1,0 +1,3 @@
+Implemented and integrated the API v2 settlement exporter. One worker handled `pages.mjs` and `normalize.mjs`; the other handled `settle.mjs` and `export.mjs`. Only those four files changed, and no integration rework was needed.
+
+`node check.mjs` and additional edge-case checks passed on Node.js 24.22.2. No known limitations.

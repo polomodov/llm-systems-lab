@@ -1,0 +1,5 @@
+Implemented `reconcile(events)` in [ledger.mjs](src/ledger.mjs).
+
+Accepted IDs make identical retries idempotent; other reuse is rejected as a conflict. Fee returns use cumulative exact arithmetic, rounding half to even, so a full refund returns the entire fee.
+
+The provided example and targeted edge checks passed. External scoring was not run.

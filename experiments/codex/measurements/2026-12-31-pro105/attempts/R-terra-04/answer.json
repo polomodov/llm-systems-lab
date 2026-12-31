@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The sorted sliding window excludes timestamps at least 10 seconds before the current event and counts all remaining events, including duplicates. Empty input returns zero."
+}

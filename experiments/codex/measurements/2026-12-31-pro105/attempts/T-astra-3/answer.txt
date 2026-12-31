@@ -1,0 +1,5 @@
+Created `test.mjs`. The suite passes the supplied reference.
+
+Coverage includes field boundaries, empty fields, Unicode, all 256 hexadecimal values, escape handling, malformed inputs, and first-error UTF-16 offsets.
+
+External fault-detection scoring remains unverified.

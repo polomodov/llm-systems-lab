@@ -1,0 +1,5 @@
+Implemented `select(source, rows)` in `src/select.mjs`.
+
+The parser tokenizes the entire expression and compiles it to postfix instructions, preserving operator precedence and syntax error offsets. Evaluation uses three-valued logic. NOT preserves unknown, false dominates AND, and true dominates OR. Only true matches are selected.
+
+`node check.mjs` and additional edge-case tests passed. External scoring remains unverified.

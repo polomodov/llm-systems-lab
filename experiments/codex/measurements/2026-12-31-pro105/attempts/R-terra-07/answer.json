@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The algorithm maintains the smallest possible tail for each subsequence length, using a lower-bound search so equal values do not extend a strictly increasing subsequence."
+}

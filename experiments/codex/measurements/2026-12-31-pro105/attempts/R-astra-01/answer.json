@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "reason": "A contained interval incorrectly shrinks the previous interval, returning [[1,3]] instead of [[1,5]]."
+}

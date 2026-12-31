@@ -1,0 +1,7 @@
+Implemented `plan` in `src/plan.mjs` only.
+
+The exact search prunes previously visited job subsets that finished no later. It maximizes reward, then job count, then minimizes finish time, with lexicographic traversal resolving remaining ties.
+
+**Verification passed** — public examples and 300 randomized comparisons against exhaustive search, including input preservation.
+
+External scoring was not performed.

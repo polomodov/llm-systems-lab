@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The sliding window retains exactly the events less than 10 seconds apart, correctly counts duplicates, and returns zero for empty input."
+}

@@ -15,3 +15,7 @@ Parser tests use synthetic events and check literal argv, unsupported mandatory-
 The [42-assignment observation](measurements/2026-12-31-pro42/README.md) uses native Codex CLI 0.180.0-alpha.5.1 on macOS arm64 with ChatGPT authentication. [Assignment IDs and selectors](measurements/2026-12-31-pro42/plan.json) cover delegation (D), model choice (M), reasoning effort (E), history transfer (H) and model judging (J). All use public teaching materials. The pinned API adapter, Harbor slots and SN-C01 remain separate.
 
 Native delegation produced two completed worker launches per team after context-loading errors. Keep those errors in elapsed time. For a future replication, test child context handling in ephemeral mode before collecting timings. Full-history continuation required dropping fresh-session-only flags on resume. The lead trace lacks independently verified backend IDs and child costs. No component was added to the harness or identified for removal.
+
+## Signed-in follow-up, 2026-12-31
+
+The [105-assignment follow-up](measurements/2026-12-31-pro105/README.md) completed 103 full passes. All 18 requested native workers launched and finished with persistent delegation sessions. The solo migration was fastest in all three rounds. Two fresh sessions using prose handoffs missed four facts. [Account differences](measurements/2026-12-31-pro105/usage-deltas.json) show no visible credit decrease and a one-point rise in weekly usage. [Offline replay](measurements/2026-12-31-pro105/EVIDENCE.md) covers all seven families.

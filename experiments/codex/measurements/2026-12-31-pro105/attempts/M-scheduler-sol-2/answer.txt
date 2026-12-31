@@ -1,0 +1,3 @@
+Implemented `plan(jobs, outages)` in [src/plan.mjs](src/plan.mjs). Subset dynamic programming maximizes reward, then job count, then minimizes finish time. A backward feasibility pass lets reconstruction choose the smallest ID at each step that can still reach the optimum, placing each job at its earliest feasible start.
+
+`node check.mjs` passed, along with 3,000 randomized comparisons against exhaustive search. External scoring was outside this verification.

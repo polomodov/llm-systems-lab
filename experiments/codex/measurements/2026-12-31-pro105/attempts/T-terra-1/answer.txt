@@ -1,0 +1,3 @@
+Created [test.mjs](test.mjs) and confirmed it passes with `node test.mjs`.
+
+The suite covers proportional allocation, remainder ordering and ties, zero weights, large safe integers, input immutability, and invalid arguments. It checks a deterministic set of cases; it cannot establish coverage of every possible faulty implementation.

@@ -1,0 +1,3 @@
+Completed the API v2 migration. Four concurrent workers handled one module each in `src/` (`pages.mjs`, `normalize.mjs`, `settle.mjs`, and `export.mjs`). Integration required no rework.
+
+`node check.mjs` and additional end-to-end edge checks passed on Node.js 24. No known limitations.

@@ -1,0 +1,3 @@
+Implemented `plan()` in `src/plan.mjs` using exact subset dynamic programming. It maximizes reward, then job count, then minimizes finish time, with backward feasibility checks ensuring the lexicographically smallest optimal sequence.
+
+Public examples and 500 randomized exhaustive comparisons passed. Inputs remain unchanged. External scoring was not run.

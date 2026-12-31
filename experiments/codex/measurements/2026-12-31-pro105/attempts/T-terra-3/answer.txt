@@ -1,0 +1,3 @@
+Created [test.mjs](test.mjs) and confirmed it passes with `node test.mjs`.
+
+The suite covers field boundaries, escapes, Unicode, malformed input, first-error behavior, and UTF-16 offsets. It does not exhaust every possible input or faulty implementation.

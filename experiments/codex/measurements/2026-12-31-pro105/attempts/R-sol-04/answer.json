@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "After sorting, the window ending at each event excludes timestamps at least 10 seconds earlier. This enforces the half-open boundary, counts duplicates separately, and leaves the result at zero for empty input."
+}

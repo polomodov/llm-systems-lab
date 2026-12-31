@@ -1,0 +1,106 @@
+{
+  "id": "T-terra-2",
+  "task": "test2",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "kind": "signed-in-educational",
+  "status": "completed",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "permission": "never",
+  "sandbox": "workspace-write",
+  "model_observed": null,
+  "cost_usd": null,
+  "credits": null,
+  "turns": null,
+  "hidden_check": "not applicable",
+  "harness_changes": "none",
+  "invocations": [
+    {
+      "stage": "solve",
+      "command": [
+        "codex",
+        "exec",
+        "--ignore-user-config",
+        "--disable",
+        "apps",
+        "--disable",
+        "plugins",
+        "--disable",
+        "hooks",
+        "--web-search",
+        "disabled",
+        "-c",
+        "forced_login_method=\"chatgpt\"",
+        "-c",
+        "project_doc_max_bytes=0",
+        "-c",
+        "approval_policy=\"never\"",
+        "-s",
+        "workspace-write",
+        "--skip-git-repo-check",
+        "--json",
+        "--model",
+        "gpt-6.1-terra",
+        "--effort",
+        "medium",
+        "--no-read-memories",
+        "--no-subagents",
+        "--ephemeral",
+        "-o",
+        "<answer>",
+        "-"
+      ],
+      "started_at": "2026-12-31T16:47:45.166670+00:00",
+      "prompt_sha256": "97736a358c840373ac2e5f9ea3f112a34ea27d719da10e31af0559bd672b8e16",
+      "elapsed_s": 27.187,
+      "ended_at": "2026-12-31T16:48:12.353359+00:00",
+      "exit_code": 0,
+      "trace_sha256": "bf4c8bb7572cba92c39048198d74e184372cae9d1880f8a650777cdcc425fa2f",
+      "stderr_bytes": 0,
+      "events": 13,
+      "usage": [
+        {
+          "input_tokens": 28656,
+          "cached_input_tokens": 25909,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1154,
+          "reasoning_output_tokens": 51
+        }
+      ],
+      "spawn_errors": 0,
+      "raw_answer_sha256": "45c137d5be3df4a0bd76cc19f92700bae9824c5954da9a165edf7188f07d501d"
+    }
+  ],
+  "prepared_at": "2026-12-31T16:47:45.151704+00:00",
+  "inputs": {
+    "episode.md": "08f896fe75175c7539e2e240bd357d5a59af458643680f62a2efcd3e2cbbb0c4",
+    "subject.mjs": "f8f5fd0b1420c488aac12ca67799c15bf7160476f9a64905e1a70c74d7a8d0a2"
+  },
+  "wall_s": 27.187,
+  "tokens": {
+    "input_tokens": 28656,
+    "cached_input_tokens": 25909,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1154,
+    "reasoning_output_tokens": 51
+  },
+  "cli_turns": 1,
+  "workers_started": 0,
+  "workers_completed": 0,
+  "command_count": 2,
+  "metrics_unavailable": {
+    "credits": "Only shared account differences observed.",
+    "cost_usd": "No per-assignment USD billing for this sign-in.",
+    "model_observed": "Selector recorded, backend response ID not independently confirmed.",
+    "turns": "Internal model turns unavailable. CLI turns measured separately.",
+    "worker_tokens": "Lead JSONL does not isolate child usage.",
+    "compactions": "No complete counter."
+  },
+  "worker_tokens": null,
+  "compactions": null,
+  "changed": {
+    "test.mjs": "7205afbbb5b088956ab2fac5c10187bcdbc43c35e13ba35789810dc76a3f040a"
+  },
+  "verdict": "pass",
+  "evaluation_sha256": "fea1099a75206fdf887c7be469cb0060f8dc732e5562a31c60e76eed5f8a0bb0"
+}

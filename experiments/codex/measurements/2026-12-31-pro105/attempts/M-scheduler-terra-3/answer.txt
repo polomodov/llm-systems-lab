@@ -1,0 +1,3 @@
+Implemented `plan` in [src/plan.mjs](src/plan.mjs). It merges outages, searches feasible job sequences, and applies the reward, job count, finish time, and ID tie-breakers in order.
+
+`node check.mjs` and additional edge-case checks passed. The exhaustive search is intended for the specified limit of ten jobs.

@@ -1,0 +1,107 @@
+{
+  "id": "M-scheduler-astra-3",
+  "task": "scheduler",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "kind": "signed-in-educational",
+  "status": "completed",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "permission": "never",
+  "sandbox": "workspace-write",
+  "model_observed": null,
+  "cost_usd": null,
+  "credits": null,
+  "turns": null,
+  "hidden_check": "not applicable",
+  "harness_changes": "none",
+  "invocations": [
+    {
+      "stage": "solve",
+      "command": [
+        "codex",
+        "exec",
+        "--ignore-user-config",
+        "--disable",
+        "apps",
+        "--disable",
+        "plugins",
+        "--disable",
+        "hooks",
+        "--web-search",
+        "disabled",
+        "-c",
+        "forced_login_method=\"chatgpt\"",
+        "-c",
+        "project_doc_max_bytes=0",
+        "-c",
+        "approval_policy=\"never\"",
+        "-s",
+        "workspace-write",
+        "--skip-git-repo-check",
+        "--json",
+        "--model",
+        "gpt-6.3-astra",
+        "--effort",
+        "medium",
+        "--no-read-memories",
+        "--no-subagents",
+        "--ephemeral",
+        "-o",
+        "<answer>",
+        "-"
+      ],
+      "started_at": "2026-12-31T16:05:02.516679+00:00",
+      "prompt_sha256": "97736a358c840373ac2e5f9ea3f112a34ea27d719da10e31af0559bd672b8e16",
+      "elapsed_s": 37.927,
+      "ended_at": "2026-12-31T16:05:40.444811+00:00",
+      "exit_code": 0,
+      "trace_sha256": "7919214c993c2e58e7e148ff43ce66fcc15baa4f136eb290316eed3f3751c4c7",
+      "stderr_bytes": 0,
+      "events": 21,
+      "usage": [
+        {
+          "input_tokens": 46741,
+          "cached_input_tokens": 43671,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1285,
+          "reasoning_output_tokens": 35
+        }
+      ],
+      "spawn_errors": 0,
+      "raw_answer_sha256": "36c8c318e298b46b421628e6de151354e2ad0bb9fb3fb5cbdb62aa1a32e9ac8b"
+    }
+  ],
+  "prepared_at": "2026-12-31T16:05:02.497532+00:00",
+  "inputs": {
+    "check.mjs": "b6fcf684fbef30898b9733244415d54f0a368b15112859dc39508dce25f60cd6",
+    "episode.md": "081b7ad7ebbcfd1a9c6263c8aa6dea77741401d5a9debe262fa866790263ea9d",
+    "src/plan.mjs": "035015d81310621d27cfb921a13907e37b2865b1ca60b5fd893b40e9c14e622b"
+  },
+  "wall_s": 37.927,
+  "tokens": {
+    "input_tokens": 46741,
+    "cached_input_tokens": 43671,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1285,
+    "reasoning_output_tokens": 35
+  },
+  "cli_turns": 1,
+  "workers_started": 0,
+  "workers_completed": 0,
+  "command_count": 4,
+  "metrics_unavailable": {
+    "credits": "Only shared account differences observed.",
+    "cost_usd": "No per-assignment USD billing for this sign-in.",
+    "model_observed": "Selector recorded, backend response ID not independently confirmed.",
+    "turns": "Internal model turns unavailable. CLI turns measured separately.",
+    "worker_tokens": "Lead JSONL does not isolate child usage.",
+    "compactions": "No complete counter."
+  },
+  "worker_tokens": null,
+  "compactions": null,
+  "changed": {
+    "src/plan.mjs": "edf91085902cbf2d7bf38f36c2d25e7194c4dafb986e39bd7ccfe10ff72dcf7e"
+  },
+  "verdict": "pass",
+  "evaluation_sha256": "01f351e905635e38c5620c53ca104790ff1a21a02437298ba99e19101672d233"
+}

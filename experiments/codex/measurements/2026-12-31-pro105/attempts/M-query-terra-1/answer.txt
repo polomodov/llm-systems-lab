@@ -1,0 +1,5 @@
+Implemented `select` in [src/select.mjs](src/select.mjs). The tokenizer records UTF-16 offsets, and the recursive-descent parser enforces operator precedence and parses the complete input before evaluating rows.
+
+Evaluation uses an unknown value for missing or incompatible operands. `NOT` preserves unknown; false dominates `AND`, true dominates `OR`, and only true results are selected.
+
+The public examples and additional checks passed on Node 24. External scoring was not run.

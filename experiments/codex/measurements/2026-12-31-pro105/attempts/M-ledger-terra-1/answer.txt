@@ -1,0 +1,3 @@
+Implemented `reconcile(events)` in [src/ledger.mjs](src/ledger.mjs). The public example passes with `node check.mjs`; no additional checks were run.
+
+Accepted IDs make identical retries idempotent: retries are ignored, while other reuse is rejected as a conflict. Rejected events do not reserve IDs. Refund fees use cumulative exact arithmetic, rounding halves to the nearest even integer.

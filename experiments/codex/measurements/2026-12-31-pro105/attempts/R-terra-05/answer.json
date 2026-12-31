@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "2",
+      1
+    ],
+    [
+      "1",
+      2
+    ]
+  ],
+  "reason": "Object.entries enumerates integer-like keys in numeric order, so the result is [[\"1\",2],[\"2\",1]] instead of first appearance order."
+}

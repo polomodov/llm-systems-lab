@@ -1,0 +1,7 @@
+Implemented `select(source, rows)` in `src/select.mjs`. Only that file was changed.
+
+The parser tokenizes the entire source and compiles it into postfix instructions, preserving operator precedence and reporting syntax errors with UTF-16 offsets.
+
+Evaluation uses three-valued logic. `NOT` preserves unknown, false dominates `AND`, and true dominates `OR`. Only true results select rows.
+
+**Verification:** `node check.mjs` and additional edge-case tests passed. External scoring remains unverified.

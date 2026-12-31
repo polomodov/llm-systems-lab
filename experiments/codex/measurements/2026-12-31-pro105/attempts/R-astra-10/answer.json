@@ -1,0 +1,8 @@
+{
+  "defect": true,
+  "example": [
+    1,
+    2
+  ],
+  "reason": "The right shift truncates the mean to 1 instead of 1.5 and also coerces the sum to a signed 32-bit integer."
+}

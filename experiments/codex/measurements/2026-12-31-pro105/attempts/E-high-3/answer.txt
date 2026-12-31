@@ -1,0 +1,5 @@
+Implemented the exact scheduler in [src/plan.mjs](src/plan.mjs). It places each job at its earliest feasible start and prunes sequences when a lexicographically earlier sequence completed the same jobs at least as soon.
+
+Schedules are ranked by total reward, job count, earliest finish, then lexicographic ID order. The search is designed for the specified limit of ten jobs.
+
+`node check.mjs` passed, along with 3,000 comparisons against exhaustive search and targeted edge cases.

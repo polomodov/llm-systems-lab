@@ -1,0 +1,3 @@
+Migrated all four `src/` modules to API v2. The exporter now follows cursors, validates records, resolves payment revisions, sums minor units exactly, and emits CRLF-terminated CSV.
+
+The combined `node check.mjs` smoke test and focused edge-case checks passed on Node.js 24. No remaining limitations were identified in local verification. External scoring was not run.

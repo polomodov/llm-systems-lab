@@ -1,0 +1,5 @@
+Implemented `select(source, rows)` in [src/select.mjs](src/select.mjs). The parser tokenizes the entire filter before evaluating rows, applies `NOT`, `AND`, and `OR` in precedence order, and reports syntax errors with UTF-16 offsets.
+
+Evaluation uses three-valued logic. `NOT` preserves unknown, false dominates `AND`, and true dominates `OR`. `IN` combines equality results with `OR`. Only rows whose filter evaluates to true are selected.
+
+`node check.mjs` and additional checks for syntax offsets, quoted keys, own-property lookup, and deep nesting passed. External scoring was not run.

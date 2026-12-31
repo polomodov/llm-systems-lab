@@ -1,0 +1,63 @@
+{
+  "source": "Codex desktop usage limits, shared account, Codex bucket",
+  "scope": "Differences between consecutive samples. Positive values mean credits spent or a higher percentage of weekly usage. Concurrent activity and posting delays are possible.",
+  "units": {
+    "credits_decrease": "credits (decimal string)",
+    "weekly_used_pp": "percentage points (rounded display)"
+  },
+  "weekly_reset_during_series": false,
+  "per_assignment_attribution": null,
+  "credits_decrease": "0.0000000000",
+  "weekly_used_pp": 1,
+  "batches": [
+    {
+      "family": "R",
+      "from": "2026-12-31T15:35:07+00:00",
+      "to": "2026-12-31T15:39:01+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "D",
+      "from": "2026-12-31T15:39:01+00:00",
+      "to": "2026-12-31T15:48:31+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "M",
+      "from": "2026-12-31T15:48:31+00:00",
+      "to": "2026-12-31T16:12:32+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 1
+    },
+    {
+      "family": "E",
+      "from": "2026-12-31T16:12:32+00:00",
+      "to": "2026-12-31T16:39:44+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "H",
+      "from": "2026-12-31T16:39:44+00:00",
+      "to": "2026-12-31T16:43:24+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "F",
+      "from": "2026-12-31T16:43:24+00:00",
+      "to": "2026-12-31T16:45:25+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "T",
+      "from": "2026-12-31T16:45:25+00:00",
+      "to": "2026-12-31T16:50:15+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    }
+  ]
+}

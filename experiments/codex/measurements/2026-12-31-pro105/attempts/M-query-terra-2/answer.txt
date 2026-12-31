@@ -1,0 +1,3 @@
+Implemented `select` in [src/select.mjs](src/select.mjs). The parser tokenizes the full input and uses recursive descent to enforce precedence and report syntax offsets. Evaluation uses three-valued logic: unknown survives `NOT`, false dominates `AND`, and true dominates `OR`. Only true results select a row.
+
+`node check.mjs` and additional parser and evaluation checks passed. External scoring was not run.

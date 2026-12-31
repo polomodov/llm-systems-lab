@@ -1,0 +1,3 @@
+Implemented the exact scheduler in [src/plan.mjs](src/plan.mjs). It merges outages, uses subset dynamic programming to maximize reward and job count and then minimize finish time, and works backward to recover the lexicographically smallest optimal sequence. Each chosen job is placed at its earliest feasible start.
+
+`node check.mjs` passed, along with 2,000 randomized comparisons against exhaustive search, a lexicographic tie regression, and a ten-job case. Verification was local.

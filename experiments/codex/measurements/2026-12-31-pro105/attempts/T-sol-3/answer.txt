@@ -1,0 +1,3 @@
+Wrote [test.mjs](test.mjs) and verified that `node test.mjs` passes on the supplied reference. The suite covers field boundaries, empty fields, literal character preservation, legal escapes, all 256 hex values, and first-error reporting with UTF-16 offsets.
+
+Coverage is finite. Independent faulty versions were not run.

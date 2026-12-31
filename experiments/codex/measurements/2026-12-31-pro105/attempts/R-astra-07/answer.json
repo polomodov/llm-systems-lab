@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The binary search finds the first tail greater than or equal to x, maintaining minimum tails for strictly increasing subsequences of each length. The resulting length is correct, including for empty arrays and duplicates."
+}

@@ -1,0 +1,5 @@
+Created `test.mjs` and confirmed `node test.mjs` passes the supplied reference.
+
+Coverage includes LRU eviction, TTL boundaries, overwrites, deletion, zero capacity, equal-time ordering, unusual keys, safe-integer limits, and input immutability.
+
+External fault detection remains unverified. No other files were changed.

@@ -1,0 +1,3 @@
+Completed the API v2 migration. One worker handled `pages.mjs` and `normalize.mjs`. The other handled `settle.mjs` and `export.mjs`. No integration rework was needed.
+
+`node check.mjs` and additional edge-case checks passed on Node.js 24.22.2. No known limitations within the assignment contract.

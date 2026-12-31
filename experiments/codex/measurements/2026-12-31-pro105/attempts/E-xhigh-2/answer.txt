@@ -1,0 +1,5 @@
+Implemented the exact scheduler in [src/plan.mjs](src/plan.mjs).
+
+Subset dynamic programming ranks schedules by reward, job count, and earliest finish. A backward pass identifies which choices can still reach that score, so reconstruction picks the smallest viable ID at each step and schedules it at its earliest feasible start.
+
+`node check.mjs` passed. The implementation also matched exhaustive search on 2,000 seeded cases and passed a ten-job boundary case.

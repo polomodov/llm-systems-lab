@@ -1,0 +1,5 @@
+Created `test.mjs`. The suite passes the supplied reference.
+
+Coverage includes exact proportional allocation, tie-breaking, zero weights, large integers, invalid inputs, immutability, and fresh output arrays.
+
+Limitation: External fault-detection scoring remains unverified.

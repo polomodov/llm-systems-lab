@@ -1,0 +1,13 @@
+{"stage":"solve","event":"thread.started","thread":"956f65192a0d6fe6"}
+{"stage":"solve","event":"turn.started"}
+{"stage":"solve","event":"item.completed","id":"item_0","type":"agent_message"}
+{"stage":"solve","event":"item.started","id":"item_1","type":"tool_call","tool":"exec"}
+{"stage":"solve","event":"item.started","id":"item_2","type":"command_execution","status":"in_progress","exit_code":null,"command_hash":"7848c4dec8160eaf0525937eb5aeb9bbdf0686e2f25631f1a38a1c4be90e2c4b"}
+{"stage":"solve","event":"item.completed","id":"item_2","type":"command_execution","status":"completed","exit_code":0,"command_hash":"7848c4dec8160eaf0525937eb5aeb9bbdf0686e2f25631f1a38a1c4be90e2c4b"}
+{"stage":"solve","event":"item.completed","id":"item_1","type":"tool_call","tool":"exec"}
+{"stage":"solve","event":"item.started","id":"item_3","type":"tool_call","tool":"exec"}
+{"stage":"solve","event":"item.started","id":"item_4","type":"command_execution","status":"in_progress","exit_code":null,"command_hash":"c3a0a1483c69187677b3ca6838a8ebe058fd6d4e1cf4ca9817ca027ae437afef"}
+{"stage":"solve","event":"item.completed","id":"item_4","type":"command_execution","status":"completed","exit_code":0,"command_hash":"c3a0a1483c69187677b3ca6838a8ebe058fd6d4e1cf4ca9817ca027ae437afef"}
+{"stage":"solve","event":"item.completed","id":"item_3","type":"tool_call","tool":"exec"}
+{"stage":"solve","event":"item.completed","id":"item_5","type":"agent_message"}
+{"stage":"solve","event":"turn.completed"}

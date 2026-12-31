@@ -1,0 +1,5 @@
+Implemented `reconcile(events)` in `src/ledger.mjs`. The public example and targeted edge-case checks passed. External scoring was outside this verification.
+
+Each call starts from scratch and leaves the input untouched. Only accepted events reserve IDs. An identical retry is ignored without changing balances, and any other reuse is rejected as a conflict.
+
+Fee returns use exact `BigInt` arithmetic. Each refund returns the increase in the rounded cumulative fee, with exact halves rounded to the nearest even integer. A full refund returns the entire original fee.

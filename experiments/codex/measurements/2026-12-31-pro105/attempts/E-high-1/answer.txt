@@ -1,0 +1,5 @@
+Implemented `plan(jobs, outages)` in [src/plan.mjs](src/plan.mjs).
+
+The planner uses subset dynamic programming to maximize reward, then job count, then minimize finish time. A backward pass identifies which choices can still reach that optimum, and reconstruction picks the smallest feasible ID at each step and schedules it at its earliest legal start.
+
+`node check.mjs` passed on Node 24, along with targeted cases and 3,000 comparisons against brute force. Verification was local.

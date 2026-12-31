@@ -1,0 +1,3 @@
+Completed the API v2 migration in the four `src/` modules. The exporter now follows cursor pagination, validates records, resolves revisions and voids, sums minor units exactly, and emits CRLF CSV.
+
+`node check.mjs` passed on Node.js 24. Additional edge-case checks passed. External scoring was outside this verification.

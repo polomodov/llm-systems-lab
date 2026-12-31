@@ -1,0 +1,3 @@
+Implemented the exact scheduler in [src/plan.mjs](src/plan.mjs). It tracks the earliest finish for each feasible job subset, ranks subsets by reward, job count, and finish time, then uses suffix feasibility to choose the lexicographically smallest optimal sequence.
+
+`node check.mjs`, 1,500 comparisons against exhaustive search, and two targeted tie-break cases passed. External scoring was outside this verification.

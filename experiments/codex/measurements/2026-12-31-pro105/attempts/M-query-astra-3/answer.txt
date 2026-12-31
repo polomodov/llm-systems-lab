@@ -1,0 +1,7 @@
+Implemented `select(source, rows)` in `src/select.mjs` only.
+
+The parser validates the entire expression before evaluating rows, respects operator precedence, and reports syntax errors with UTF-16 offsets.
+
+Unknown propagates through `NOT`, while false dominates `AND` and true dominates `OR`. Only true results select rows.
+
+**Verification:** Public examples and additional edge-case tests passed. External scoring remains unverified.

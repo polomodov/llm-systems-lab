@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The implementation computes floor shares and distributes the remaining pennies by descending remainder, breaking ties by original index."
+}

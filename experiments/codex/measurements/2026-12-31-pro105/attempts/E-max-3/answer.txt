@@ -1,0 +1,3 @@
+Implemented `plan` with exact subset optimization. It maximizes reward, then job count, then chooses the earliest finish. A backward feasibility pass recovers the lexicographically smallest ID sequence among schedules tied on those criteria. [src/plan.mjs](src/plan.mjs:54)
+
+`node check.mjs` passed, along with 2,000 comparisons against an exhaustive solver and a stress case at the specified 10-job limit.

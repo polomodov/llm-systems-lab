@@ -1,0 +1,3 @@
+Implemented [plan](src/plan.mjs). It merges outages, searches feasible job sequences, and applies the requested tie-breakers.
+
+`node check.mjs` and additional edge checks passed. The exhaustive search can grow factorially with the number of jobs, within the specified limit of ten.

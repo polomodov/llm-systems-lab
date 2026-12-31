@@ -1,0 +1,5 @@
+Implemented `select(source, rows)` in [src/select.mjs](src/select.mjs). It parses the entire filter before scanning rows and reports syntax errors at zero-based UTF-16 offsets. An operator stack enforces `NOT`, `AND`, and `OR` precedence without recursive parsing.
+
+Unknown survives `NOT`. False dominates `AND`, and true dominates `OR`. `IN` combines equality results with `OR`, and `NOT IN` negates the combined result. Only rows whose filter evaluates to true are selected.
+
+`node check.mjs` and additional edge-case assertions passed. External scoring was outside this verification.

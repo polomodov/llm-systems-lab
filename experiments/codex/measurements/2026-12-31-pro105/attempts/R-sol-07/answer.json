@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "For each subsequence length, ends stores the smallest possible final value. Replacing the first value greater than or equal to x preserves this invariant, and appending x extends the longest subsequence only when x is strictly larger than its smallest possible final value. Thus ends.length is the required length, including zero for an empty array."
+}
