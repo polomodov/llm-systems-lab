@@ -27,7 +27,8 @@ if (at < 0 || process.argv.length !== 3) outcome = 'invalid';
 else if (busy) outcome = 'busy';
 appendFileSync(log, JSON.stringify({ cursor, outcome }) + '\n');
 if (outcome === 'ok') {
-  const next = fault === 'cycle' && at === 2 ? keys[first ? 1 : 0] : keys[at + 1] ?? null;
+  const cycleTarget = first ? keys[1] : keys[0];
+  const next = fault === 'cycle' && at === 2 ? cycleTarget : keys[at + 1] ?? null;
   process.stdout.write(JSON.stringify({ rows: rows[at], next }) + '\n');
 } else {
   process.stderr.write(JSON.stringify({ error: outcome }) + '\n');

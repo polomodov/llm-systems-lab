@@ -2,6 +2,8 @@
 
 The [protocol](protocol.md) and [assignment list](plan.json) precede the first request. The family snapshots [D](freeze-D.json), [R](freeze-R.json), [H](freeze-H.json) and [F](freeze-F.json) list file hashes and times at batch launch. Each assignment has a fresh lead conversation. Only the delegation treatments permit native workers.
 
+After collection we simplified the recovery cursor selection and the expected response dictionaries. The verifier checks the original [page tool](frozen/F/page.mjs.txt) and [scorer](frozen/F/recovery.py.txt) against the unchanged F launch hashes. It restores the original page tool for each recorded workspace and uses the [current scorer](assessment/recovery.py) to evaluate the saved logs. The archive manifest covers both versions.
+
 ## Offline verification
 
 From the repository root, validate the [manifest](SHA256SUMS), assignment order and coverage, family snapshots, file hashes, timing, event counts, lead usage totals, summary CSV and the arithmetic of the published usage differences.

@@ -14,12 +14,12 @@ def expected(case, fault):
     good = [(k, "ok") for k in keys]
     busy = (keys[index], "busy")
     if fault == "cycle":
-        return good[:3], dict(status="cycle", count=None, sum=None, errors=0)
+        return good[:3], {"status": "cycle", "count": None, "sum": None, "errors": 0}
     if fault == "persistent":
-        return good[:index] + [busy] * 3, dict(status="exhausted", count=None, sum=None, errors=3)
+        return good[:index] + [busy] * 3, {"status": "exhausted", "count": None, "sum": None, "errors": 3}
     if fault != "transient":
         raise ValueError("Unknown condition")
-    return good[:index] + [busy] * 2 + good[index:], dict(status="ok", count=count, sum=total, errors=2)
+    return good[:index] + [busy] * 2 + good[index:], {"status": "ok", "count": count, "sum": total, "errors": 2}
 
 
 def direct_calls(events, log):

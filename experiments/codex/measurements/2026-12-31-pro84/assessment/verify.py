@@ -18,6 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 COUNTS = {"D": 18, "R": 24, "H": 24, "F": 18}
 TASKS = {"D": {"independent", "coupled"}, "R": {"reviews"},
          "H": {"history"}, "F": {"recovery"}}
+# These two sources were refactored after the runs. Keep the launch hashes intact.
+LAUNCH_COPIES = {
+    "inputs/recovery/page.mjs": ROOT / "frozen/F/page.mjs.txt",
+    "assessment/recovery.py": ROOT / "frozen/F/recovery.py.txt",
+}
 
 
 def check(condition, where):
@@ -56,6 +61,7 @@ def restore(record, folder, work):
         return
     shutil.copytree(original, work, dirs_exist_ok=True)
     if kind == "F":
+        shutil.copyfile(LAUNCH_COPIES["inputs/recovery/page.mjs"], work / "page.mjs")
         (work / "condition.txt").write_text(f"{record['fault']} {record['case']}\n", encoding="utf-8")
     before = {p.relative_to(work).as_posix(): sha(p) for p in work.rglob("*") if p.is_file()}
     check(before == record["inputs"], folder)
@@ -166,7 +172,7 @@ def check_batches(rows):
         group = [r for r in rows if r["id"].startswith(family + "-")]
         freeze = load(ROOT / f"freeze-{family}.json")
         for name, digest in freeze["sha256"].items():
-            path = ROOT / name
+            path = LAUNCH_COPIES.get(name, ROOT / name)
             check(path.resolve().is_relative_to(ROOT) and sha(path) == digest, name)
         start = datetime.fromisoformat(group[0]["started_at"])
         finish = datetime.fromisoformat(group[-1]["ended_at"])
