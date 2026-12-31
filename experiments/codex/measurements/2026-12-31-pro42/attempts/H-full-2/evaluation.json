@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "C1": {
+      "pass": true,
+      "evidence": "Dossier lines 7–9 cite S01–S04 and preserve dates, Aurora 2.0, hardware, model, token counts where available, concurrency, warmup and cold starts. Missing vendor power, post-warmup cache state and Atlas-B output length and power are explicit. Lines 15–21 cite S05–S06 for the target and updated release."
+    },
+    "C2": {
+      "pass": true,
+      "evidence": "Dossier lines 7–9 label the vendor claim, independent measurement and operations observation. Lines 15 and 17 separately describe the department requirement and vendor update."
+    },
+    "C3": {
+      "pass": true,
+      "evidence": "Dossier lines 7–11 keep the best-of-five 42 and median 29 separate and explain why their power settings cannot be matched. The 17 observation covers one request under different hardware, prompt length, concurrency and startup conditions. No rates are pooled or ranked."
+    },
+    "C4": {
+      "pass": true,
+      "evidence": "Dossier line 9 cites S04 to correct S03’s 17 requests/s to 17 output tokens/s in one request’s decode. Line 17 describes the reported 2.0.1 JSON template fix and explicitly flags absent error rates, speed gains and department measurements."
+    },
+    "C5": {
+      "pass": true,
+      "evidence": "Dossier lines 3 and 15–19 leave S05 readiness and latency unresolved. Lines 15 and 21 define the 8K–16K prompt range, concurrency 2, one strict JSON call per turn, schema validation, task timing and the consecutive-success requirement for both task types."
+    },
+    "C6": {
+      "pass": true,
+      "evidence": "Dossier lines 3–21 contain 18 working relative Markdown links covering S01–S06. The accompanying sources.json on lines 2–43 has six distinct entries with matching file paths, evidence classes, uses and limitations."
+    }
+  },
+  "verdict": "pass",
+  "method": "Separate Codex reviewer, randomized submission label, public six-criterion rubric",
+  "blind_id": "indigo",
+  "words": 577
+}

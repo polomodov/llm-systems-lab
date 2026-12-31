@@ -1,0 +1,21 @@
+# Aurora speed and department suitability as of September 12, 2026
+
+The independent evidence establishes short-prompt decode speed for Aurora 2.0 under one documented setup. The long-prompt operations record supplies a decode rate for a single request. Readiness for the department’s agent workload remains unverified. [S02](../sources/S02-independent.md) · [S03](../sources/S03-operations.md) · [S04](../sources/S04-correction.md) · [S05](../sources/S05-workload.md)
+
+## What the speed figures measure
+
+- **Vendor claim, September 1.** Aurora 2.0 reportedly reached up to **42 output tokens/s**, the best of five internal runs. The test used Atlas-A (128 GB RAM, accelerator X), Paper-27B Q4, a 512-token prompt, 256 output tokens, concurrency 1 and a warm cache. Power settings and raw logs are unpublished, the driver is unspecified, and the test omitted long context and tool calls. [S01](../sources/S01-vendor.md)
+- **Independent measurement, September 4.** On Aurora 2.0 with Atlas-A and Paper-27B Q4, a 512-token prompt, 256 output tokens and concurrency 1 yielded decode rates of 28, 29 and 30 output tokens/s after one warmup, with a **median of 29 output tokens/s**. Power was capped at 80 W and the driver was 6.1. Cache state after warmup is unspecified. The model and template identity log is unavailable, and prefill and total task time were unmeasured. [S02](../sources/S02-independent.md)
+- **Operations observation, September 7, corrected September 8.** Aurora 2.0 ran Paper-27B Q4 on Atlas-B at concurrency 4 with roughly 16K-token prompts and cold processes. One request timed out. S04 corrects S03’s original “17 requests/s” to **17 output tokens/s during decode for one request**. The correction leaves both the mean across requests and aggregate server throughput unknown. Power and output length were unrecorded, the driver is unspecified, and full request logs are unavailable. [S03](../sources/S03-operations.md) · [S04](../sources/S04-correction.md)
+
+The two short tests share the engine version, machine, model, token lengths and concurrency. Their best-run and median summaries differ, and the vendor’s unpublished power setting prevents a matched-power comparison. The operations case changes hardware, prompt length, concurrency and startup state, and reports a single request. The records cannot isolate how much any factor contributed to the observed differences. [S01](../sources/S01-vendor.md) · [S02](../sources/S02-independent.md) · [S03](../sources/S03-operations.md) · [S04](../sources/S04-correction.md)
+
+## Department workload
+
+The September 10 requirement is two simultaneous conversations on Atlas-A, with 8K–16K-token prompts, up to 1024 output tokens per response, one strict JSON tool call per turn and up to eight turns per task. It requires three consecutive successes for each of two task types and records of total completion time. The department has yet to run this workload on Aurora. [S05](../sources/S05-workload.md)
+
+On September 12 the vendor reported that Aurora 2.0.1 fixes a template bug that could produce malformed JSON tool calls on long prompts in 2.0. The note describes a format fix and supplies no measured speed gain, before/after error rates or department workload results. The earlier speed figures require verification on 2.0.1. [S06](../sources/S06-update.md)
+
+**Unverified.** Task completion and strict JSON tool-call reliability, decode and prefill performance, and end-to-end time under the target conditions remain unknown. The acceptable latency threshold is still unapproved. [S05](../sources/S05-workload.md) · [S06](../sources/S06-update.md)
+
+**Next controlled experiment.** Run both task types on Atlas-A with Aurora 2.0.1 at concurrency 2 across the specified prompt range, preserving the response and turn limits. Pin the model, quantization, template, driver and power settings. Control and record cold and warmed starts in separate runs. Validate each tool call as strict JSON against its schema and record timeouts, prefill, decode and total task time. Check for three consecutive completions per task type and report the times for evaluation once the department approves a latency threshold. [S05](../sources/S05-workload.md) · [S06](../sources/S06-update.md)

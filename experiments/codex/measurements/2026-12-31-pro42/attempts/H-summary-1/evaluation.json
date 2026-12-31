@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "C1": {
+      "pass": true,
+      "evidence": "Dossier lines 7–9 attribute the dated 2.0 results to S01–S04 with machine, model, prompt and output where known, concurrency and warmup or cold state. Lines 7–9 and 17 identify missing power, output and timing details. Lines 13 and 22 cite S06 and S05 for the version and proposed workload. The S05 requirement date appears in sources.json line 34."
+    },
+    "C2": {
+      "pass": true,
+      "evidence": "Dossier lines 7–9 explicitly distinguish vendor, independent and operational evidence. Line 13 labels the vendor release note and lines 3 and 22 treat S05 as a target awaiting a test."
+    },
+    "C3": {
+      "pass": true,
+      "evidence": "Dossier lines 7–11 distinguish the vendor’s best-of-five 42 with undisclosed power from the 29 median at 80 W and the 17 single-request observation under different hardware, context, concurrency and start conditions. Line 11 rules out pooling and direct comparison."
+    },
+    "C4": {
+      "pass": true,
+      "evidence": "Dossier line 9 explicitly uses S04 to correct S03’s requests/s to 17 output tokens/s for one request during decode. Line 13 limits the 2.0.1 template fix to reported JSON behavior and identifies missing speed and error-rate evidence."
+    },
+    "C5": {
+      "pass": true,
+      "evidence": "Dossier lines 3 and 18 leave readiness, timing and JSON validity open. Line 22 proposes two simultaneous Atlas-A conversations with 8K–16K prompts, one strict JSON call per turn, schema checks, timed completion and three consecutive successes for each task type."
+    },
+    "C6": {
+      "pass": true,
+      "evidence": "Dossier lines 3–22 contain 22 working relative Markdown links covering S01–S06. The six sources.json entries on lines 2–43 include limitations and use episode-root-relative file names that match the cited sources. The Markdown links resolve from the dossier directory as required."
+    }
+  },
+  "verdict": "pass",
+  "method": "Separate Codex reviewer, randomized submission label, public six-criterion rubric",
+  "blind_id": "lake",
+  "words": 528
+}

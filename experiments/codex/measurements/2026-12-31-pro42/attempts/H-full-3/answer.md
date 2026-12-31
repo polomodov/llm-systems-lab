@@ -1,0 +1,3 @@
+Created the [576-word dossier](dossier.md) and [six-source registry](sources.json). These were the only files created. The registry passed the shape check, and all six relative source links resolved.
+
+Manual review found all six rubric criteria satisfied. C1–C2 cover attribution, conditions, and evidence classes at [line 5](dossier.md#L5). C3 covers comparability at [line 9](dossier.md#L9). C4 covers the correction and release update at [line 7](dossier.md#L7) and [line 13](dossier.md#L13). C5 covers workload readiness and the proposed experiment, which separates cold and warmed trials, at [line 13](dossier.md#L13) and [line 17](dossier.md#L17). C6 covers the registry and links. The independent verdict remains pending.

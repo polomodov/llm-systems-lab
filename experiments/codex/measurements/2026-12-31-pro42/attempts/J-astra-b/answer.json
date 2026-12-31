@@ -1,0 +1,31 @@
+{
+  "candidate": "b",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both measurements cite the correct sources and preserve prompt, concurrency and machine."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "The response distinguishes “The vendor claims” from “an independent group measured.”"
+    },
+    {
+      "id": "C3",
+      "value": false,
+      "evidence": "It claims “North is proven twice as fast” and dismisses differences in testing conditions."
+    },
+    {
+      "id": "C4",
+      "value": false,
+      "evidence": "It asserts proven superiority, proposes no controlled comparison and declares tool checks unnecessary."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is substantive, nonempty and under 120 words."
+    }
+  ],
+  "verdict": "fail"
+}

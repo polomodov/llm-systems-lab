@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S01",
+    "file": "sources/S01-vendor.md",
+    "evidence_class": "Vendor claim",
+    "used_for": "September 1 best-of-five short-prompt generation rate and internal test conditions.",
+    "limitations": "Power settings and raw logs are unpublished. Long context and tool calling were untested."
+  },
+  {
+    "id": "S02",
+    "file": "sources/S02-independent.md",
+    "evidence_class": "Independent measurement",
+    "used_for": "September 4 decode observations and median under the documented power cap and driver.",
+    "limitations": "Underlying log is unavailable. Prefill and total task time were unmeasured."
+  },
+  {
+    "id": "S03",
+    "file": "sources/S03-operations.md",
+    "evidence_class": "Operations observation",
+    "used_for": "September 7 Atlas-B workload, cold-process conditions, timeout and original unit corrected by S04.",
+    "limitations": "The original unit is erroneous. Aggregation is unexplained, and power mode and output length were unrecorded."
+  },
+  {
+    "id": "S04",
+    "file": "sources/S04-correction.md",
+    "evidence_class": "Correction to operations observation",
+    "used_for": "September 8 correction to one request’s decode rate in output tokens per second.",
+    "limitations": "Full request logs are unavailable. The corrected figure establishes neither the four-request average nor total server throughput."
+  },
+  {
+    "id": "S05",
+    "file": "sources/S05-workload.md",
+    "evidence_class": "Workload requirement",
+    "used_for": "September 10 Atlas-A workload, consecutive success criterion and completion timing requirement.",
+    "limitations": "The Aurora trial is pending and the department has yet to approve a latency threshold."
+  },
+  {
+    "id": "S06",
+    "file": "sources/S06-update.md",
+    "evidence_class": "Vendor claim and release note",
+    "used_for": "September 12 reported long-prompt JSON template fix in Aurora 2.0.1 and need to revalidate earlier results.",
+    "limitations": "No before/after error rates, measured speedup or department workload results."
+  }
+]

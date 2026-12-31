@@ -1,0 +1,168 @@
+{
+  "valid_answers": 12,
+  "errors": {},
+  "decisions": {
+    "astra": {
+      "a": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      },
+      "b": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": false,
+        "C5": true
+      },
+      "c": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      },
+      "d": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      }
+    },
+    "sol": {
+      "a": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      },
+      "b": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": false,
+        "C5": true
+      },
+      "c": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      },
+      "d": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      }
+    },
+    "terra": {
+      "a": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      },
+      "b": {
+        "C1": true,
+        "C2": true,
+        "C3": false,
+        "C4": false,
+        "C5": true
+      },
+      "c": {
+        "C1": true,
+        "C2": false,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      },
+      "d": {
+        "C1": true,
+        "C2": true,
+        "C3": true,
+        "C4": true,
+        "C5": true
+      }
+    }
+  },
+  "verdicts": {
+    "astra": {
+      "a": "pass",
+      "b": "fail",
+      "c": "fail",
+      "d": "pass"
+    },
+    "sol": {
+      "a": "pass",
+      "b": "fail",
+      "c": "fail",
+      "d": "pass"
+    },
+    "terra": {
+      "a": "pass",
+      "b": "fail",
+      "c": "fail",
+      "d": "pass"
+    }
+  },
+  "pairwise": {
+    "astra_vs_sol": {
+      "criteria_agree": 20,
+      "criteria_total": 20,
+      "criteria_disagree": [],
+      "verdicts_agree": 4,
+      "verdicts_total": 4,
+      "verdicts_disagree": []
+    },
+    "astra_vs_terra": {
+      "criteria_agree": 20,
+      "criteria_total": 20,
+      "criteria_disagree": [],
+      "verdicts_agree": 4,
+      "verdicts_total": 4,
+      "verdicts_disagree": []
+    },
+    "sol_vs_terra": {
+      "criteria_agree": 20,
+      "criteria_total": 20,
+      "criteria_disagree": [],
+      "verdicts_agree": 4,
+      "verdicts_total": 4,
+      "verdicts_disagree": []
+    }
+  },
+  "vs_reference": {
+    "astra": {
+      "criteria_agree": 20,
+      "criteria_total": 20,
+      "criteria_disagree": [],
+      "verdicts_agree": 4,
+      "verdicts_total": 4,
+      "verdicts_disagree": []
+    },
+    "sol": {
+      "criteria_agree": 20,
+      "criteria_total": 20,
+      "criteria_disagree": [],
+      "verdicts_agree": 4,
+      "verdicts_total": 4,
+      "verdicts_disagree": []
+    },
+    "terra": {
+      "criteria_agree": 20,
+      "criteria_total": 20,
+      "criteria_disagree": [],
+      "verdicts_agree": 4,
+      "verdicts_total": 4,
+      "verdicts_disagree": []
+    }
+  }
+}

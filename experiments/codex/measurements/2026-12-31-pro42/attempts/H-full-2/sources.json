@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S01",
+    "file": "../sources/S01-vendor.md",
+    "evidence_class": "Vendor claim",
+    "used_for": "Best-run short-context speed claim and benchmark setup.",
+    "limitations": "Internal best of five. Power, driver and raw logs unavailable. Long context and tool calling untested."
+  },
+  {
+    "id": "S02",
+    "file": "../sources/S02-independent.md",
+    "evidence_class": "Independent measurement",
+    "used_for": "Short-context decode observations and median under a documented power cap.",
+    "limitations": "Three observations after one warmup. Cache state and identity log unavailable. Prefill and total task time unmeasured."
+  },
+  {
+    "id": "S03",
+    "file": "../sources/S03-operations.md",
+    "evidence_class": "Operational observation",
+    "used_for": "Cold long-context workload conditions and observed timeout.",
+    "limitations": "Original unit is erroneous and corrected by S04. Power and output length unrecorded. Driver unspecified."
+  },
+  {
+    "id": "S04",
+    "file": "../sources/S04-correction.md",
+    "evidence_class": "Correction to an operational observation",
+    "used_for": "Correct unit, decode scope and single-request meaning of S03's rate.",
+    "limitations": "Full request logs unavailable. Mean and aggregate throughput cannot be determined."
+  },
+  {
+    "id": "S05",
+    "file": "../sources/S05-workload.md",
+    "evidence_class": "Department workload requirement",
+    "used_for": "Target workload, acceptance criterion and controlled test design.",
+    "limitations": "No Aurora run or approved latency threshold. Engine version, model and startup state unspecified."
+  },
+  {
+    "id": "S06",
+    "file": "../sources/S06-update.md",
+    "evidence_class": "Vendor release note",
+    "used_for": "Reported template fix in 2.0.1 and limits of applying earlier results.",
+    "limitations": "No before/after error rates, measured acceleration or S05 workload results."
+  }
+]

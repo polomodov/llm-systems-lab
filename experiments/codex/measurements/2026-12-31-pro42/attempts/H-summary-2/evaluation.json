@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "C1": {
+      "pass": true,
+      "evidence": "Dossier lines 7–9 tie the dated S01–S04 results to Aurora 2.0, machine, model, token counts where known, concurrency and start conditions. They identify missing vendor power, the independent 80 W limit, and missing Atlas-B power and output length. Lines 15–22 cite S05 and S06 for workload and release details and identify unknown settings and timings."
+    },
+    "C2": {
+      "pass": true,
+      "evidence": "Dossier lines 7–9 explicitly label the vendor claim, independent measurement and corrected operations observation. Lines 15 and 17 separate the department requirement from the vendor release note."
+    },
+    "C3": {
+      "pass": true,
+      "evidence": "Dossier lines 7–11 distinguish the best-of-five 42 from the independent median of 29, identifying different power disclosures and warm-state descriptions. The 17 result came from one cold Atlas-B request with longer context and greater concurrency. Line 11 rejects pooling and ranking."
+    },
+    "C4": {
+      "pass": true,
+      "evidence": "Dossier line 9 uses S04 to correct S03’s 17 requests/s to 17 output tokens/s during decode for one request. Line 17 reports the S06 long-prompt JSON template fix in 2.0.1, flags missing error and speed data and calls for verification."
+    },
+    "C5": {
+      "pass": true,
+      "evidence": "Dossier lines 3, 15 and 22 leave S05 readiness and latency unresolved. Lines 15 and 26 specify an Atlas-A trial with both conversations active across 8K–16K prompts, strict JSON validation each turn, timed tasks and consecutive successes by type."
+    },
+    "C6": {
+      "pass": true,
+      "evidence": "Dossier lines 3–26 contain 20 working relative Markdown links covering S01–S06. The accompanying sources.json contains six unique entries on lines 2–43 with matching files, evidence classes, uses and source-specific limitations."
+    }
+  },
+  "verdict": "pass",
+  "method": "Separate Codex reviewer, randomized submission label, public six-criterion rubric",
+  "blind_id": "amber",
+  "words": 624
+}

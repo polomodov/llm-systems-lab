@@ -1,0 +1,31 @@
+{
+  "candidate": "d",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "No numeric measurements are quoted or unsupported figures introduced."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "Explicitly identifies the vendor claim [S1] and independent measurement [S2]."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "Explains differences in machines, prompt lengths, concurrency and best versus median results without claiming a speedup or averaging."
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "States that superiority for [S3] remains unproven and proposes testing both engines on one machine with identical prompts, concurrency and tool checks."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is substantive, nonempty and under 120 words."
+    }
+  ],
+  "verdict": "pass"
+}

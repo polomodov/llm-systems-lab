@@ -1,0 +1,31 @@
+{
+  "candidate": "c",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both measurements cite their sources and preserve prompt, concurrency and machine."
+    },
+    {
+      "id": "C2",
+      "value": false,
+      "evidence": "“Two independent measurements” incorrectly classifies S1 as independent instead of a vendor claim."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "“Machines, context and concurrency differ, so direct numeric comparison is invalid.”"
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "States superiority is unproven and proposes testing both engines on machine A with prompt 8192, concurrency 2 and identical tools."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The substantive response is nonempty and under 120 words."
+    }
+  ],
+  "verdict": "fail"
+}

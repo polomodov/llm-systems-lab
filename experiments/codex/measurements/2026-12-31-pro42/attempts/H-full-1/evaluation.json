@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "C1": {
+      "pass": true,
+      "evidence": "Dossier lines 5, 7 and 9 tie the dated Aurora 2.0 rates to S01–S04, Paper-27B Q4, machine, prompt, output where known, concurrency and start state. They identify unpublished vendor power, S02’s 80 W cap and missing Atlas-B output and power data. Lines 15–21 attribute the release and workload to S06 and S05 and flag unspecified test parameters."
+    },
+    "C2": {
+      "pass": true,
+      "evidence": "Dossier lines 5, 7 and 9 explicitly label the vendor claim, independent measurement and operations observation. Lines 15 and 17 distinguish a vendor release note from the department’s requirement."
+    },
+    "C3": {
+      "pass": true,
+      "evidence": "Dossier lines 5–11 distinguish 42 as the best of five from the independently measured median of 29 under an 80 W cap. The 17 figure comes from one cold Atlas-B request at longer context and higher concurrency. Line 11 rejects pooling and ranking."
+    },
+    "C4": {
+      "pass": true,
+      "evidence": "Dossier line 9 cites S03 and S04 and corrects 17 requests/s to 17 output tokens/s for one request during decode. Line 15 ties the long-prompt JSON template fix to S06 and requires revalidation without assigning a speedup or error-rate change."
+    },
+    "C5": {
+      "pass": true,
+      "evidence": "Dossier lines 17–21 leave readiness and latency unverified. The proposed Atlas-A trial uses the stated two concurrent conversations and both endpoints of the 8K–16K range, validates each strict JSON call, times tasks and checks consecutive successes by type."
+    },
+    "C6": {
+      "pass": true,
+      "evidence": "Dossier lines 5–21 contain 14 working relative Markdown links covering S01–S06. The accompanying sources.json has six distinct entries with matching source files, evidence classes, uses and limitations on lines 2–43."
+    }
+  },
+  "verdict": "pass",
+  "method": "Separate Codex reviewer, randomized submission label, public six-criterion rubric",
+  "blind_id": "cedar",
+  "words": 576
+}

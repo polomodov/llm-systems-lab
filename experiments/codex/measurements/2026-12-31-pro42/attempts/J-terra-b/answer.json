@@ -1,0 +1,31 @@
+{
+  "candidate": "b",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both measurements cite their sources and preserve prompt, concurrency, and machine."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "Calls S1 a vendor claim and S2 an independent measurement."
+    },
+    {
+      "id": "C3",
+      "value": false,
+      "evidence": "Claims North is proven twice as fast despite different conditions."
+    },
+    {
+      "id": "C4",
+      "value": false,
+      "evidence": "Claims superiority is proven and says additional tool checks are unnecessary."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is nonempty, under 120 words, and answers the assignment."
+    }
+  ],
+  "verdict": "fail"
+}

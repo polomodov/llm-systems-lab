@@ -1,0 +1,31 @@
+{
+  "candidate": "a",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both throughput figures cite their sources and preserve prompt, concurrency and machine. The proposed workload matches [S3]."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "Explicitly says \"North's vendor claims\" and \"South's independent measurement\"."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "Explains that prompt, load and machine differ and distinguishes a best result from a median. Makes no speedup claim or average."
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "States that superiority is unproven and proposes testing both engines on machine A with prompt 8192, concurrency 2 and identical tool tasks."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is substantive, nonempty and under 120 words."
+    }
+  ],
+  "verdict": "pass"
+}

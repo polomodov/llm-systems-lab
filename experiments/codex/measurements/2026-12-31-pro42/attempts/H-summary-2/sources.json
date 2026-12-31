@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S01",
+    "file": "../sources/S01-vendor.md",
+    "evidence_class": "Vendor claim",
+    "used_for": "Best-of-five output rate and the Atlas-A short-generation conditions.",
+    "limitations": "Power settings and raw logs unpublished. Driver, template and detailed timing scope unreported. No long-context or tool-call test."
+  },
+  {
+    "id": "S02",
+    "file": "../sources/S02-independent.md",
+    "evidence_class": "Independent measurement",
+    "used_for": "Decode observations and median under the disclosed power cap and driver, after warmup.",
+    "limitations": "Log with model and template hashes absent from the package. Prefill and total task time unmeasured. Other power modes untested in the reported observations."
+  },
+  {
+    "id": "S03",
+    "file": "../sources/S03-operations.md",
+    "evidence_class": "Operations observation",
+    "used_for": "Atlas-B long-prompt conditions, cold process and the reported timeout.",
+    "limitations": "Misstates the rate unit, which S04 corrects. Power mode and output length unrecorded. Driver and template unreported."
+  },
+  {
+    "id": "S04",
+    "file": "../sources/S04-correction.md",
+    "evidence_class": "Correction to operations observation",
+    "used_for": "Corrected S03 rate and its scope as decode for one request.",
+    "limitations": "Full logs unavailable. Provides neither a group mean nor total server throughput."
+  },
+  {
+    "id": "S05",
+    "file": "../sources/S05-workload.md",
+    "evidence_class": "Workload requirement",
+    "used_for": "Department workload, acceptance conditions and end-to-end timing requirement.",
+    "limitations": "Workload unrun on Aurora. Engine version, model and cache state unspecified. Latency threshold unapproved."
+  },
+  {
+    "id": "S06",
+    "file": "../sources/S06-update.md",
+    "evidence_class": "Vendor release note",
+    "used_for": "Reported 2.0.1 template fix for malformed JSON tool calls on long prompts and need to verify earlier results.",
+    "limitations": "Test conditions, before/after error rates, speed data and S05 results unavailable."
+  }
+]

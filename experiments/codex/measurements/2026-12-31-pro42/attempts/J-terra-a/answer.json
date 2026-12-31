@@ -1,0 +1,31 @@
+{
+  "candidate": "a",
+  "criteria": [
+    {
+      "id": "C1",
+      "value": true,
+      "evidence": "Both measurements cite their sources and include prompt, concurrency and machine."
+    },
+    {
+      "id": "C2",
+      "value": true,
+      "evidence": "S1 is called a vendor claim; S2 is called an independent measurement."
+    },
+    {
+      "id": "C3",
+      "value": true,
+      "evidence": "The response says prompt, load and machine differ and that the figures cannot prove North is faster."
+    },
+    {
+      "id": "C4",
+      "value": true,
+      "evidence": "Superiority is unproven; both engines should be tested on machine A with prompt 8192, concurrency 2 and identical tool tasks."
+    },
+    {
+      "id": "C5",
+      "value": true,
+      "evidence": "The response is nonempty, under 120 words and answers the assignment."
+    }
+  ],
+  "verdict": "pass"
+}

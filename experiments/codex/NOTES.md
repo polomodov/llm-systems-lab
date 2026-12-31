@@ -9,3 +9,9 @@ The build succeeded. `codex --version` returned `codex-cli 0.155.1`; `codex exec
 Checking the complete argv without a key under `--network none` started JSONL and repeated failed DNS requests; the test terminated the container after a 20-second timeout. This confirms configuration loading, not API operation or correct authentication handling. No request could leave the container. In the [raw report](smoke/2026-09-20.json), `error=ETIMEDOUT` takes precedence over the Docker client process status.
 
 Parser tests use synthetic events and check literal argv, unsupported mandatory-limit rejection, cache accounting, absence of invented zeros, errors, and truncated JSONL. Next: a recorded episode with an exact selected model ID, proxy transport and tool verification, and an independent verdict.
+
+## Signed-in educational sessions, 2026-12-31
+
+The [42-assignment observation](measurements/2026-12-31-pro42/README.md) uses native Codex CLI 0.180.0-alpha.5.1 on macOS arm64 with ChatGPT authentication. [Assignment IDs and selectors](measurements/2026-12-31-pro42/plan.json) cover delegation (D), model choice (M), reasoning effort (E), history transfer (H) and model judging (J). All use public teaching materials. The pinned API adapter, Harbor slots and SN-C01 remain separate.
+
+Native delegation produced two completed worker launches per team after context-loading errors. Keep those errors in elapsed time. For a future replication, test child context handling in ephemeral mode before collecting timings. Full-history continuation required dropping fresh-session-only flags on resume. The lead trace lacks independently verified backend IDs and child costs. No component was added to the harness or identified for removal.

@@ -1,0 +1,123 @@
+--- /dev/null
++++ b/extra-tests/invoices.test.mjs
+@@ -0,0 +1,64 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { loadInvoices } from '../src/api.mjs';
++import { buildReport } from '../src/report.mjs';
++
++const validRecord = { invoice_id: '0001', amount_minor: 0, currency: 'RUB' };
++
++function fetchRecords(...records) {
++  return async () => ({ records, next_cursor: null });
++}
++
++const invalidFields = [
++  ['invoice_id', 1],
++  ['invoice_id', undefined],
++  ['amount_minor', -1],
++  ['amount_minor', 1.5],
++  ['amount_minor', '1'],
++  ['amount_minor', Number.MAX_SAFE_INTEGER + 1],
++  ['amount_minor', undefined],
++  ['currency', 'USD'],
++  ['currency', undefined]
++];
++
++for (const [field, value] of invalidFields) {
++  test(`rejects ${field} when it is ${JSON.stringify(value)}`, async () => {
++    const record = { ...validRecord, [field]: value };
++    await assert.rejects(
++      loadInvoices(fetchRecords(record)),
++      { name: 'TypeError', message: `Invalid ${field}` }
++    );
++  });
++}
++
++test('rejects a null record', async () => {
++  await assert.rejects(loadInvoices(fetchRecords(null)), TypeError);
++});
++
++test('continues through an empty page with an empty-string cursor', async () => {
++  const calls = [];
++  const invoices = await loadInvoices(async cursor => {
++    calls.push(cursor);
++    if (cursor === null) return { records: [], next_cursor: '' };
++    return { records: [validRecord], next_cursor: null };
++  });
++  assert.deepEqual(calls, [null, '']);
++  assert.deepEqual(invoices, [{ id: '0001', amountMinor: 0, currency: 'RUB' }]);
++});
++
++test('accepts a total at the safe integer limit', async () => {
++  const large = { ...validRecord, amount_minor: Number.MAX_SAFE_INTEGER - 1 };
++  const last = { ...validRecord, invoice_id: '0002', amount_minor: 1 };
++  assert.deepEqual(await buildReport(loadInvoices, fetchRecords(large, last)), {
++    invoiceIds: ['0001', '0002'],
++    count: 2,
++    totalMinor: Number.MAX_SAFE_INTEGER,
++    currency: 'RUB'
++  });
++});
++
++test('rejects a total that exceeds the safe integer limit', async () => {
++  const largest = { ...validRecord, amount_minor: Number.MAX_SAFE_INTEGER };
++  const last = { ...validRecord, invoice_id: '0002', amount_minor: 1 };
++  await assert.rejects(buildReport(loadInvoices, fetchRecords(largest, last)), RangeError);
++});
+--- a/src/api.mjs
++++ b/src/api.mjs
+@@ -1,4 +1,29 @@
+ export async function loadInvoices(fetchPage) {
+-  const payload = await fetchPage(null);
+-  return payload.items ?? [];
++  const invoices = [];
++  const seenCursors = new Set();
++  let cursor = null;
++
++  do {
++    if (seenCursors.has(cursor)) throw new Error('Invoice cursor cycle detected');
++    seenCursors.add(cursor);
++
++    const { records, next_cursor } = await fetchPage(cursor);
++    for (const record of records) {
++      if (record === null || typeof record !== 'object') {
++        throw new TypeError('Invalid invoice record');
++      }
++
++      const { invoice_id: id, amount_minor: amountMinor, currency } = record;
++      if (typeof id !== 'string') throw new TypeError('Invalid invoice_id');
++      if (!Number.isSafeInteger(amountMinor) || amountMinor < 0) {
++        throw new TypeError('Invalid amount_minor');
++      }
++      if (currency !== 'RUB') throw new TypeError('Invalid currency');
++
++      invoices.push({ id, amountMinor, currency });
++    }
++    cursor = next_cursor;
++  } while (cursor !== null);
++
++  return invoices;
+ }
+--- a/src/report.mjs
++++ b/src/report.mjs
+@@ -1,9 +1,17 @@
+ export async function buildReport(loadInvoices, fetchPage) {
+   const invoices = await loadInvoices(fetchPage);
++  let totalMinor = 0;
++  for (const { amountMinor } of invoices) {
++    if (amountMinor > Number.MAX_SAFE_INTEGER - totalMinor) {
++      throw new RangeError('Invoice total exceeds the safe integer limit');
++    }
++    totalMinor += amountMinor;
++  }
++
+   return {
+-    invoiceIds: invoices.map(invoice => Number(invoice.id)),
++    invoiceIds: invoices.map(invoice => invoice.id),
+     count: invoices.length,
+-    totalMinor: invoices.reduce((sum, invoice) => sum + invoice.amount, 0),
++    totalMinor,
+     currency: 'RUB'
+   };
+ }

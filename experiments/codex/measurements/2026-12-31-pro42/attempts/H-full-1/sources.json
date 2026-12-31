@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S01",
+    "file": "../sources/S01-vendor.md",
+    "evidence_class": "Vendor claim",
+    "used_for": "Internal best-of-five short-prompt generation rate and test conditions.",
+    "limitations": "Power and raw logs are unpublished. Driver and template identifiers are unspecified. Long context and tool calls were outside the test."
+  },
+  {
+    "id": "S02",
+    "file": "../sources/S02-independent.md",
+    "evidence_class": "Independent measurement",
+    "used_for": "Warmed, power-limited decode observations and median under a short, single-stream workload.",
+    "limitations": "Log with exact model and template identifiers is unavailable. Cache state beyond the warmup is unspecified. Prefill and total task time were unmeasured."
+  },
+  {
+    "id": "S03",
+    "file": "../sources/S03-operations.md",
+    "evidence_class": "Operational observation",
+    "used_for": "Long-prompt, concurrent cold-process test conditions and the reported timeout.",
+    "limitations": "S04 corrects the reported unit and scope. Power mode and output length were unrecorded. Driver, template and hardware details beyond the machine name are unspecified."
+  },
+  {
+    "id": "S04",
+    "file": "../sources/S04-correction.md",
+    "evidence_class": "Correction to an operational observation",
+    "used_for": "Corrected unit and single-request decode scope of the S03 measurement.",
+    "limitations": "Full request logs are unavailable. Average per-request rate and aggregate server throughput cannot be inferred."
+  },
+  {
+    "id": "S05",
+    "file": "../sources/S05-workload.md",
+    "evidence_class": "Department workload requirement",
+    "used_for": "Target workload, completion criterion and timing requirements for the proposed trial.",
+    "limitations": "The department has not run the workload on Aurora. A latency threshold awaits approval. Engine version and cache state are unspecified."
+  },
+  {
+    "id": "S06",
+    "file": "../sources/S06-update.md",
+    "evidence_class": "Vendor release note",
+    "used_for": "Template fix for malformed JSON tool calls on long prompts and the need to retest the updated release.",
+    "limitations": "No before/after error rates, measured speed change or department workload results."
+  }
+]

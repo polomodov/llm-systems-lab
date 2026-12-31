@@ -1,0 +1,3 @@
+This is a fresh educational copy. Work only inside the current directory. No parent directories, web, network, credentials, packages, hidden files, git operations or other sessions. Use English. Do not change the contract, check, fixtures or inputs.
+Work alone, without subagents.
+Read episode.md and complete the exercise in this copy. The initial result and resulting diff are collected externally. Run node check.mjs before and after and add the relevant extra tests in extra-tests/. Follow the contract and stop when done. Include the requested explanation, validation and limitations in a concise final reply. Do not create a report file.

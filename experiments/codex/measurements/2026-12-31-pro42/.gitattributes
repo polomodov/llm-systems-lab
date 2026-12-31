@@ -1,0 +1,4 @@
+# Preserve unified diff context, Markdown hard breaks and the exact truncated prompt.
+attempts/*/solution.patch -text whitespace=-blank-at-eol
+attempts/H-*/handoff.md -text whitespace=-blank-at-eol
+attempts/H-*/finish.md -text whitespace=-blank-at-eol
