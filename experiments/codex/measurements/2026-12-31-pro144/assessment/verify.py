@@ -25,6 +25,9 @@ load, require, sha, csv_text = shared.load, shared.require, shared.sha, shared.c
 ATTEMPTS = ROOT / "attempts"
 COUNTS = {"D": 24, "B": 36, "R": 36, "H": 48}
 STAGES = {"D": "solve", "B": "repair", "R": "review", "H": "handoff"}
+LAUNCH_COPIES = {
+    f"{ROOT.name}/assessment/schedule.py": ROOT / "frozen/assessment/schedule.py.txt",
+}
 
 
 def manifest():
@@ -133,7 +136,7 @@ def check_freeze(batch, runs):
     for key in ("plan.json", "protocol.md", "assessment/schedule.py", "assessment/study.py"):
         require(f"{ROOT.name}/{key}" in frozen["sha256"], family)
     for rel, digest in frozen["sha256"].items():
-        file = (ROOT.parent / rel).resolve()
+        file = LAUNCH_COPIES.get(rel, ROOT.parent / rel).resolve()
         require(file.is_relative_to(ROOT) or file.is_relative_to(PREVIOUS), file)
         require(sha(file) == digest, file)
     start = datetime.fromisoformat(runs[0]["started_at"])

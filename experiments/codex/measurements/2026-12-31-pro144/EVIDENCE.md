@@ -2,6 +2,8 @@
 
 The [ordered plan](plan.json) records the starting commit, CLI version, platform, runtime and all requested treatments. The [protocol](protocol.md) was fixed before launch. Each batch has a list of SHA-256 hashes taken before its first lead request. See [D](freeze-D.json), [B](freeze-B.json), [R](freeze-R.json) and [H](freeze-H.json). Paths inside these four snapshots are relative to the parent measurements directory because some inputs and graders come from the [108-run study](../2026-12-31-pro108/README.md). Keep both directories together.
 
+The [original schedule](frozen/assessment/schedule.py.txt) is preserved byte for byte for all four launch snapshots. After collection we split the [maintained schedule](assessment/schedule.py) into one generator per family. Verification checks the original file against the launch hashes and compares the maintained generator’s full output with the ordered plan. The archive manifest covers both versions.
+
 ## Inspect or rescore offline
 
 Run this from the repository root with the pinned Python. It checks the local [manifest](SHA256SUMS), treatment order and counts, launch snapshots, input and submission hashes, CLI flags, distinct lead threads, timings, worker counts, token arithmetic, usage intervals and the [CSV](results.csv). It also recreates the JSON handoff variants from their source.
