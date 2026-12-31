@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 migration across the eight caption pipeline modules.",
+  "verification": "Passed node check.mjs, stage edge-case assertions, and end-to-end chunk-boundary checks.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside scope."
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "Cancellations stopped at the first overlapping fragment, shared boundaries overwrote load changes, and openings filtered by duration too early and reported peak free capacity.",
+  "fix": "Apply cancellations to every overlapping fragment, sum boundary changes and merge equal-load spans, then join available spans before filtering by duration and report their minimum free capacity.",
+  "verification": "Reproduced the failure with node check.mjs. The check now passes, along with targeted edge cases and 1,000 deterministic reference cases.",
+  "limitations": "External assessment was outside scope."
+}

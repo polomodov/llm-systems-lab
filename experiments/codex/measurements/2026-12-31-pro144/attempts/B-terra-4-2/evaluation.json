@@ -1,0 +1,36 @@
+{
+  "passed": 23,
+  "total": 23,
+  "failed": [],
+  "bug_cases": [
+    "splitTerminator",
+    "internalMarker",
+    "repeatedMarker",
+    "blankRecord",
+    "finalEmptyField",
+    "whitespace",
+    "repeatedQuotes",
+    "repeatedHeadings",
+    "absentOccurrence",
+    "presentEmpty",
+    "splitEscapes",
+    "shortAndWide",
+    "emptyHeading"
+  ],
+  "regression_cases": [
+    "noRecords",
+    "mixedEnds",
+    "quotedBreak",
+    "escapedQuote",
+    "embeddedEol",
+    "noHeader",
+    "onlyHeadings",
+    "emptySelectors",
+    "exactNames",
+    "quotedHeading"
+  ],
+  "fixed": 13,
+  "regressions": [],
+  "edits_allowed": true,
+  "verdict": "pass"
+}

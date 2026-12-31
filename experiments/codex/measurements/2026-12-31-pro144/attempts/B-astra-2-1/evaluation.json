@@ -1,0 +1,37 @@
+{
+  "passed": 24,
+  "total": 24,
+  "failed": [],
+  "bug_cases": [
+    "queueOrder",
+    "repeatedPair",
+    "selfCopies",
+    "fewerEdges",
+    "rootsTogether",
+    "explicitOverride",
+    "directAfterBarrier",
+    "downstreamOfCycle",
+    "cyclePriority",
+    "separateCycles",
+    "componentOrder",
+    "loopWithChild",
+    "overriddenRoot"
+  ],
+  "regression_cases": [
+    "emptyIndex",
+    "leafRows",
+    "emptyChanges",
+    "barrierCut",
+    "alternatePath",
+    "noDuplicateRoots",
+    "unaffectedProvider",
+    "chooseAgain",
+    "oneComponent",
+    "barrierBreaksCycle",
+    "noRebuild"
+  ],
+  "fixed": 13,
+  "regressions": [],
+  "edits_allowed": true,
+  "verdict": "pass"
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "CRLF state was lost across chunks, duplicate headings resolved to the last match, and field decoding lost whitespace, escaped quotes and empty cells.",
+  "fix": "Preserved framing state across chunks, decoded fields without losing data, and selected headings by occurrence while retaining empty cells.",
+  "verification": "node check.mjs passes. Adjacent checks covered all two-split chunk boundaries, BOM handling, line endings, quoted fields, duplicate headings and empty cells.",
+  "limitations": "Verification assumes valid CSV input, as specified."
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "Picking excluded the last eligible day and broke ties by lot ID. Returns restored allocations in forward order, and simulation retained stale allocations.",
+  "fix": "Use inclusive expiry and stable expiry sorting, restore allocations backwards while preserving shipping order, and update or remove orders after returns.",
+  "verification": "Reproduced the original failure with node check.mjs. The supplied check and adjacent checks passed, including partial and repeated returns, shortages, expiry, ties, input immutability and independent calls.",
+  "limitations": "External assessment was not run. Only the three existing source modules were edited."
+}

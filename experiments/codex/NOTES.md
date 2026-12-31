@@ -27,3 +27,7 @@ The [84-assignment study](measurements/2026-12-31-pro84/README.md) recorded 82 f
 ## Delegation by task size and cross-file repairs, 2026-12-31
 
 The [108-assignment study](measurements/2026-12-31-pro108/README.md) recorded 104 full passes. Four workers beat solo in 10 of 18 matched pairs. All 24 repairs passed with zero regressions in the tested cases. Four JSON handoffs omitted the same known name across both question orders. [Account samples](measurements/2026-12-31-pro108/usage-deltas.json) showed a one-point rise in weekly usage and no visible decrease in credits. [Offline verification](measurements/2026-12-31-pro108/EVIDENCE.md) covers the seeds and all saved submissions.
+
+## Worker assignments, interacting defects and JSON field names, 2026-12-31
+
+The [144-assignment follow-up](measurements/2026-12-31-pro144/README.md) recorded 131 full passes. Four workers finished first in five of six rounds. All 36 repairs and 36 reviews passed. Sol omitted Robin in 12 of 12 handoffs using `lead` and recovered it in 12 of 12 using `lead_boat_name`. The [account samples](measurements/2026-12-31-pro144/usage-deltas.json) showed a three-point rise in weekly usage and no visible credit decrease. [Replay](measurements/2026-12-31-pro144/EVIDENCE.md) includes an exhaustive check of the review counterexamples.

@@ -1,0 +1,6 @@
+{
+  "cause": "Pagination skipped equal-price IDs and emitted cursors at the end; merging discarded deletion revisions; snapshot filtering and cursor handling used the wrong revision.",
+  "fix": "Retained deletion winners, filtered events before merging, honored cursor snapshots, and corrected key comparison and continuation detection.",
+  "verification": "node check.mjs passed after reproducing the failure. Adjacent checks passed for deletion ties, zero prices, absent keys, snapshot reuse, empty feeds, and input preservation.",
+  "limitations": "Verification used the supplied check and targeted adjacent cases; external assessment is separate."
+}

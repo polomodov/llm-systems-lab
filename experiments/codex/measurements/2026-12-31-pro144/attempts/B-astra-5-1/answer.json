@@ -1,0 +1,6 @@
+{
+  "cause": "Pagination ignored ID ties and emitted unnecessary cursors. Merge discarded deletion history. Browse filtered after merging and ignored cursor snapshots.",
+  "fix": "Preserved deletion precedence, filtered events before merging, honored cursor snapshots, and used exclusive price-and-ID pagination with lookahead.",
+  "verification": "Reproduced the failure with node check.mjs before repair. It passed afterward, along with adjacent checks for deletion ties, zero prices, absent keys, snapshot continuity, empty feeds and immutable inputs.",
+  "limitations": "External assessment was not run."
+}

@@ -1,0 +1,11 @@
+# Repair snapshot pagination
+
+A library combines multiple feeds of price changes for its catalog. Clients paging through a snapshot report missing titles and occasional deleted titles. Repair the public functions below. Each is used on its own and by the catalog endpoint.
+
+Each feed is an array of events `[id, revision, price]`, in arbitrary order. IDs are nonempty, case-sensitive strings. Revisions and prices are nonnegative safe integers except that a null price is a deletion. Zero is a valid price. Assume complete feeds for the requested snapshot. Multiple feeds, empty feeds and repeated events are valid.
+
+- `merge(feeds)` considers every supplied event. Keep the highest revision for each ID. At equal revisions, a deletion takes precedence over every live price. Otherwise choose the last event in traversal order, visiting feeds from first to last and events within each feed from first to last. Hide IDs whose winning event is a deletion. Return the winning live triples in ascending numeric price order, breaking ties by ID in ascending JavaScript string order.
+- `page(rows, after, limit)` receives already merged rows, an exclusive key `[price, id]` or null, and a positive safe integer. Return `{ items, next }`. Take the first eligible rows up to the limit. A null key starts at the beginning. Otherwise use the same ordering even when the exact key is absent. Set next to the key of the last returned row only if another eligible row exists. At the end set next to null.
+- `browse(feeds, at, limit, cursor)` starts a snapshot at revision `at` for a null cursor. Otherwise the cursor is `[snapshot, price, id]` and its snapshot overrides `at`. Include only events whose revision is at most that snapshot, then use merge and page. Return `{ items, cursor }` with the same items as page. The outgoing cursor is null at the end, otherwise it carries the active snapshot and the next key. Newer events may be present on any request.
+
+Keep synchronous named exports and leave all inputs unchanged. Use ordinary JavaScript arrays and objects. Do not retain state across requests. Edit only existing `src/*.mjs` modules and use Node.js built-ins without network or packages. Run `node check.mjs` before and after the repair. Summarize the diagnosis and verification.

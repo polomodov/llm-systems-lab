@@ -1,0 +1,6 @@
+{
+  "cause": "Framing reset CRLF tracking at chunk boundaries and stripped BOMs from every chunk. Field decoding trimmed whitespace, dropped final empty fields, and decoded only one escaped quote. Projection collapsed duplicate headings and treated empty cells as missing.",
+  "fix": "Preserved framing state across chunks, decoded fields without losing data, and resolved each selector by heading occurrence while preserving empty cells.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passed after the fix. Additional assertions covered chunk splits, BOMs, mixed line endings, escaped quotes, duplicate headings, and missing versus empty cells.",
+  "limitations": "External assessment is separate. Verification used valid CSV inputs."
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "Framing reset CRLF tracking and stripped BOMs per chunk. Field decoding trimmed whitespace, decoded only the first escaped quote, and dropped final empty fields. Projection collapsed duplicate headings and replaced empty cells with null.",
+  "fix": "Track CRLF and the initial BOM across chunks, decode every field exactly, and resolve each heading occurrence in selector order while preserving empty cells.",
+  "verification": "Reproduced the failure with node check.mjs, then confirmed it passed alongside 3,082 chunk layouts and adjacent edge cases.",
+  "limitations": "External assessment was outside this assignment."
+}

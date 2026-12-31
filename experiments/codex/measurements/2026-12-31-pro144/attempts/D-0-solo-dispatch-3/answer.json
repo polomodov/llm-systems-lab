@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all eight dispatch modules to v2. Only the existing src/*.mjs files were edited.",
+  "verification": "node check.mjs passed. Additional checks passed for edge cases, frozen inputs, repeated calls, named exports, and 200 door allocation comparisons.",
+  "integration_edits": [],
+  "limitations": "External assessment remains separate."
+}

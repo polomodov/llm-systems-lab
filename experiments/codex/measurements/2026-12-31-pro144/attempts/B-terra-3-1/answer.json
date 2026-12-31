@@ -1,0 +1,6 @@
+{
+  "cause": "Structural edit and window boundaries were incorrect; copying ignored blanks, zero values were cleared, and extrema started at zero.",
+  "fix": "Corrected the boundaries, preserved zero values, cleared copy destinations before writing from the original snapshot, and initialized extrema from stored values.",
+  "verification": "node check.mjs passed. Additional checks passed for overlap, blanks, zero and negative values, revision ordering, large sparse rectangles, and input preservation.",
+  "limitations": "External assessment was not run."
+}

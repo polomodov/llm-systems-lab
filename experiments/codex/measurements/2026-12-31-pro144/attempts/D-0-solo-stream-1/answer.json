@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all eight caption pipeline stages to v2. Only the existing src modules were edited.",
+  "verification": "node check.mjs passed, along with stage boundary checks, a full pipeline assertion, and 300 randomized overlap trials.",
+  "integration_edits": [],
+  "limitations": "Verified locally on Node.js 24. External assessment was outside scope."
+}

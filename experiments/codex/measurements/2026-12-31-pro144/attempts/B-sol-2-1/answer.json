@@ -1,0 +1,6 @@
+{
+  "cause": "The reverse index kept duplicate edges and edge order, depth-first propagation could miss shortest paths and skipped explicitly changed barriers, and the planner merged all stalled nodes into one group.",
+  "fix": "Deduplicated and ordered consumers, used multi-source breadth-first propagation, and emitted strongly connected components in dependency order with declaration-order tie-breaking.",
+  "verification": "Reproduced the failure with node check.mjs. After the fix, it passed along with 1,004 adjacent cases that checked all three exports against independent expected results.",
+  "limitations": "Verification was local. External assessment is separate."
+}

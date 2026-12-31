@@ -1,0 +1,38 @@
+{
+  "passed": 25,
+  "total": 25,
+  "failed": [],
+  "bug_cases": [
+    "rowAtInsertion",
+    "columnAtInsertion",
+    "rowAtGapEnd",
+    "columnAtGapEnd",
+    "replaceWithZero",
+    "blankOverlay",
+    "overlapWithHoles",
+    "sameRevisionMoves",
+    "zeroAfterCopy",
+    "rightBoundary",
+    "sameSign",
+    "emptyColumns",
+    "sparseRows",
+    "copiedSelection",
+    "reshapedTotals"
+  ],
+  "regression_cases": [
+    "emptyCells",
+    "gapOnly",
+    "truncate",
+    "beforeHistory",
+    "inclusiveCutoff",
+    "clearAndWrite",
+    "fullOverlap",
+    "emptyReport",
+    "outsideRows",
+    "mixedSigns"
+  ],
+  "fixed": 15,
+  "regressions": [],
+  "edits_allowed": true,
+  "verdict": "pass"
+}

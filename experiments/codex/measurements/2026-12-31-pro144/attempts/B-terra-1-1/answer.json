@@ -1,0 +1,6 @@
+{
+  "cause": "Cancellations missed later fragments, profile boundaries overwrote overlapping changes, and openings applied duration and free-capacity calculations incorrectly.",
+  "fix": "Release every intersecting fragment, accumulate and merge profile intervals, and filter openings after merging with their minimum free capacity.",
+  "verification": "node check.mjs passed. Independent checks covered replacement, cancellation across fragments, overlapping and coincident boundaries, input immutability, capacity limits, and large endpoints.",
+  "limitations": "External assessment was not run."
+}

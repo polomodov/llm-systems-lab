@@ -1,0 +1,6 @@
+{
+  "cause": "Picking excluded lots on their last day and broke ties by lot ID. Returns ran in shipping order, and the simulator kept stale allocations.",
+  "fix": "Made expiry inclusive, preserved receiving order for ties, restored lots in reverse shipping order, and saved the remaining allocations after each return.",
+  "verification": "Reproduced the original failure. node check.mjs and adjacent checks passed for shortages, repeated returns, expired lots, immediate reuse, and input immutability.",
+  "limitations": "Verification was local. External assessment is separate."
+}

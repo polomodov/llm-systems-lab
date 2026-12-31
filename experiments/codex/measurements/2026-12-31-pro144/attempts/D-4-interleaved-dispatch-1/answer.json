@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 migration across all eight modules.",
+  "verification": "node check.mjs and additional contract checks for all eight modules passed on Node.js 24.22.2.",
+  "integration_edits": [],
+  "limitations": "External assessment remains separate."
+}

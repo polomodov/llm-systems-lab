@@ -1,0 +1,6 @@
+{
+  "cause": "The reverse index kept duplicate consumers in edge order, propagation used depth-first traversal and blocked changed barriers, and cycle handling grouped unrelated nodes.",
+  "fix": "Ordered and deduplicated the reverse index, used breadth-first propagation, and ordered strongly connected components by their external dependencies.",
+  "verification": "node check.mjs passes. Independent checks passed for 2,000 randomized graphs, explicit barrier cases, and input immutability.",
+  "limitations": "External assessment was not run."
+}

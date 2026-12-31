@@ -1,0 +1,6 @@
+{
+  "cause": "Incorrect reshape boundaries, discarded zeros, uncleared copy destinations, inclusive right edges and zero-biased extrema produced incorrect snapshots and totals.",
+  "fix": "Corrected all five defects across the three source modules while preserving synchronous APIs and sparse processing.",
+  "verification": "Reproduced the original failure. node check.mjs now passes, along with 100 randomized differential trials and a billion-scale sparse copy check.",
+  "limitations": "External assessment was not run."
+}

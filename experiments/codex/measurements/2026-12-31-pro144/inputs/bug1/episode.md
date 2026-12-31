@@ -1,0 +1,11 @@
+# Repair the booking calendar
+
+A shared workshop accepts reservations for several benches at once. The calendar sometimes shows a block as unavailable after a cancellation and sometimes offers overlapping reservations too many benches.
+
+Times are integers in the same zone. Every interval includes its start and excludes its end. Endpoints can be negative and range from −10¹² to 10¹². Work by reservation boundaries, since an interval can span many ticks. All intervals have positive length. Counts, capacity, requested units and durations are positive integers. All intermediate sums are safe integers.
+
+- `remaining(events)` applies events in array order. `["book", id, start, end, units]` replaces the entire previous reservation under this ID. `["cancel", id, start, end]` releases that part of the reservation, possibly across several surviving fragments. Ignore releases outside the reservation or for a missing ID. Return all surviving fragments as `[id, start, end, units]`, sorted by ID in ascending JavaScript string order and then by increasing start. IDs are case-sensitive nonempty strings.
+- `profile(fragments, start, end)` accepts any permutation of such fragments. Return a complete chronological partition of the query window into maximal intervals with constant total reserved units, including idle intervals. Each row is `[from, to, load]`. Count all overlaps and clip to the window. The load can exceed capacity.
+- `openings(events, start, end, capacity, needed, duration)` uses both helpers. A time is available when capacity minus the load is at least `needed`. Return every maximal contiguous available interval lasting at least `duration`, ordered by start, as `[from, to, minimumFree]`. The last field is the lowest available bench count anywhere in that full interval before fulfilling the request.
+
+All three exports are also called independently. Inputs satisfy these contracts. Never mutate input data or retain state between calls. Keep all synchronous exports and edit only the existing `src/*.mjs` modules. Use Node.js 24 built-ins without network or packages. Run `node check.mjs` to reproduce the problem and again after repair. Summarize the cause, changes and checks.

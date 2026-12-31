@@ -1,0 +1,6 @@
+{
+  "cause": "Pagination skipped equal-price IDs and returned cursors at the end; merging discarded deletion revisions; browsing applied the snapshot after merging and ignored the cursor snapshot.",
+  "fix": "Preserved deletion winners, compared complete page keys with a lookahead, and filtered events at the active snapshot before merging.",
+  "verification": "node check.mjs passed after reproducing the failure. Adjacent checks passed for deletion precedence, revision ties, zero prices, absent keys, pagination boundaries, snapshot continuity, and input immutability.",
+  "limitations": "External assessment was not performed."
+}

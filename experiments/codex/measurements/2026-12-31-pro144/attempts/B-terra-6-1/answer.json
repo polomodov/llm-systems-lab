@@ -1,0 +1,6 @@
+{
+  "cause": "Returns restored lots in shipping order, and the simulator failed to update outstanding allocations. Picking also excluded lots on their last day and broke ties by lot ID.",
+  "fix": "Restore allocations in reverse order, retain the updated allocations, include the last day, and preserve receiving order for ties.",
+  "verification": "node check.mjs passes. Additional checks covered partial and excess returns, repeated returns, unknown orders, expiry, tie ordering, shortages, immediate reuse, and unchanged inputs.",
+  "limitations": "External assessment was not run."
+}

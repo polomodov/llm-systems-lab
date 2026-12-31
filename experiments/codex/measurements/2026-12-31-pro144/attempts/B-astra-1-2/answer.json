@@ -1,0 +1,6 @@
+{
+  "cause": "Cancellation affected only the first overlapping fragment. Shared boundary changes were overwritten, equal-load intervals stayed split, and openings filtered duration too early and used maximum free capacity.",
+  "fix": "Release every overlapping fragment, accumulate boundary changes, merge equal loads, and filter merged openings by duration while tracking minimum free capacity.",
+  "verification": "Reproduced the failure with node check.mjs. The repaired check passed, along with 1,500 deterministic randomized comparisons and targeted cancellation and large-endpoint tests.",
+  "limitations": "External assessment was not run. Only the three existing source modules were changed."
+}

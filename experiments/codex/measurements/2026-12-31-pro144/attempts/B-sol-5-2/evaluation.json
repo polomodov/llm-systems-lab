@@ -1,0 +1,36 @@
+{
+  "passed": 23,
+  "total": 23,
+  "failed": [],
+  "bug_cases": [
+    "deletionThenOlder",
+    "deletionTies",
+    "staleAfterDelete",
+    "samePrice",
+    "missingKey",
+    "lastFullPage",
+    "exactFit",
+    "futurePrice",
+    "futureDeletion",
+    "snapshotRetained",
+    "outgoingSnapshot",
+    "zeroSnapshot",
+    "tieOnLastPage"
+  ],
+  "regression_cases": [
+    "emptyFeeds",
+    "mixedOrder",
+    "newestLive",
+    "laterValue",
+    "orderById",
+    "endOfList",
+    "firstPage",
+    "noHistory",
+    "boundaryRevision",
+    "deleteThenRestore"
+  ],
+  "fixed": 13,
+  "regressions": [],
+  "edits_allowed": true,
+  "verdict": "pass"
+}
