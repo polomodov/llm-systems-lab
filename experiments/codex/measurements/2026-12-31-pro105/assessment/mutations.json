@@ -1,0 +1,62 @@
+{
+  "test1": {
+    "subject": "6a63137444e862065b8ce82d6f50a704b4f65be2115ef4087a9b4fe0ed81a648",
+    "suites": {
+      "T-astra-1": "fc47ff67656f01438ece08b6bc8e36e27a8e8c638f28480504538da8163246bd",
+      "T-sol-1": "6e0079ada7ca1a30a2e553098876dc703b58cf8a266137f36eaab48262e53081",
+      "T-terra-1": "e7ffeda37fb96277981f8f26fbbb9277e2da5edd2a2400c6602199d9d0ea5bd4"
+    },
+    "edits": [
+      ["unsafe-input", "Number.isSafeInteger(x)", "Number.isInteger(x)"],
+      ["zero-payment", "if (!valid(cents)", "if (!cents || !valid(cents)"],
+      ["no-recipients", "throw new RangeError('No recipient');", "return weights.slice();"],
+      ["rounded-product", "BigInt(cents) * BigInt(weight)", "BigInt(cents * weight)"],
+      ["rounded-sum", "sum + BigInt(weight)", "BigInt(Number(sum) + weight)"],
+      ["nearest-share", "Number(n / total)", "Math.round(Number(n) / Number(total))"],
+      ["rank-by-weight", "n % total", "BigInt(weights[i])"],
+      ["last-wins-ties", "a.i - b.i", "b.i - a.i"],
+      ["one-extra-cent", "j < left", "j < Math.min(1, left)"],
+      ["reuse-input", "return shares;", "return Object.assign(weights, shares);"]
+    ]
+  },
+  "test2": {
+    "subject": "f8f5fd0b1420c488aac12ca67799c15bf7160476f9a64905e1a70c74d7a8d0a2",
+    "suites": {
+      "T-astra-2": "1c807960f76935dfc8228d392a47d2e877009ced863356796f58f4f7df37d9d8",
+      "T-sol-2": "8318ea9428474096bcd735b70e0c037997d9290c0b1504f5528582bda57c1855",
+      "T-terra-2": "7205afbbb5b088956ab2fac5c10187bcdbc43c35e13ba35789810dc76a3f040a"
+    },
+    "edits": [
+      ["inclusive-expiry", "row.expires <= time", "row.expires < time"],
+      ["skip-drop-purge", "row.expires <= time", "action !== 'drop' && row.expires <= time"],
+      ["fifo-on-read", "cache.delete(key);", "if (action !== 'get') cache.delete(key);"],
+      ["stale-overwrite-position", "cache.delete(key);", "if (action !== 'put' || ttl === 0) cache.delete(key);"],
+      ["zero-is-miss", "previous?.value ?? null", "previous?.value || null"],
+      ["zero-ttl-insert", "ttl > 0", "ttl >= 0"],
+      ["retain-old-expiry", "expires: time + ttl", "expires: previous?.expires ?? time + ttl"],
+      ["minimum-one-slot", "cache.size > capacity", "cache.size > Math.max(1, capacity)"],
+      ["read-extends-life", "cache.set(key, previous)", "cache.set(key, { ...previous, expires: previous.expires + 1 })"],
+      ["sorted-keys", "[...cache.keys()]", "[...cache.keys()].sort()"]
+    ]
+  },
+  "test3": {
+    "subject": "4f74de174c694dec5dd67fe9896840bc85cd5d753e0981559e6cacc1b6d3466d",
+    "suites": {
+      "T-astra-3": "fe7e4c55e729df59754b35b0662db8c02323412790a57804dbb6904b60783b98",
+      "T-sol-3": "0eb98bbc5a095a07f8f1c0d42a5c41d13961ad41eaf3ddf38e06f4cd248c8e4c",
+      "T-terra-3": "c53d8091daffffffc0525bcfc10f33557969b1a41b22f67059a23ef2ed4d5fcb"
+    },
+    "edits": [
+      ["empty-record", "const fields = [];", "if (!text) return []; const fields = [];"],
+      ["omit-final-empty", "  fields.push(field);\n  return fields;", "  if (field || !fields.length) fields.push(field);\n  return fields;"],
+      ["escaped-delimiter", "simple.has(code)", "code !== '|' && simple.has(code)"],
+      ["literal-tab-letter", "['t', '\\t']", "['t', 't']"],
+      ["overread-hex", "i += 3;", "i += 4;"],
+      ["reject-uppercase-hex", "0-9a-fA-F", "0-9a-f"],
+      ["partial-hex", "/^[0-9a-fA-F]{2}$/", "/^[0-9a-fA-F]/"],
+      ["allow-raw-cr", " || c === '\\r'", ""],
+      ["scalar-offset", "invalid(i);", "invalid([...text.slice(0, i)].length);"],
+      ["allow-dangling-escape", "const code = text[i + 1];", "const code = text[i + 1] ?? '\\\\';"]
+    ]
+  }
+}

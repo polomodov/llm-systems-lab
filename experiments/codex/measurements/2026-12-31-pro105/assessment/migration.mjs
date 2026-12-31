@@ -102,7 +102,7 @@ function invalid(name, fields) {
 }
 invalid('normalize-id-revision', {
   payment_id: [7, '1 ', '１', '1\n', '', '3e5'],
-  rev: ['2', -1, 1.5, Number.MAX_SAFE_INTEGER + 1, NaN],
+  rev: ['2', -1, 1.5, Number.MAX_SAFE_INTEGER + 1, Number.NaN],
 });
 invalid('normalize-account-state-currency', {
   merchant: [0, ' \t ', null], iso: ['usd', 'USD ', 'CAD', null], state: ['voided', true, null],

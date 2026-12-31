@@ -13,16 +13,17 @@ function test(name, run) {
   }
 }
 
+function better(a, b) {
+  if (a.reward !== b.reward) return a.reward > b.reward;
+  if (a.slots.length !== b.slots.length) return a.slots.length > b.slots.length;
+  if (a.finish !== b.finish) return a.finish < b.finish;
+  const i = a.slots.findIndex((slot, k) => slot.id !== b.slots[k].id);
+  return i !== -1 && a.slots[i].id < b.slots[i].id;
+}
+
 // Small bounded examples allow exhaustive ordering and direct interval checks.
 function best(jobs, outages) {
   let result = { reward: 0, finish: 0, slots: [] };
-  function better(a, b) {
-    if (a.reward !== b.reward) return a.reward > b.reward;
-    if (a.slots.length !== b.slots.length) return a.slots.length > b.slots.length;
-    if (a.finish !== b.finish) return a.finish < b.finish;
-    const i = a.slots.findIndex((slot, k) => slot.id !== b.slots[k].id);
-    return i !== -1 && a.slots[i].id < b.slots[i].id;
-  }
   function visit(slots, reward, finish, remaining) {
     const candidate = { slots, reward, finish };
     if (better(candidate, result)) result = candidate;
@@ -76,7 +77,7 @@ scenario('ten-competing', Array.from({ length: 10 }, (_, i) => job(String(i), i 
 for (let n = 1; n <= 6; n++) {
   const jobs = Array.from({ length: 7 }, (_, i) => job(String(i), (i + n) % 5, 1 + (i * n) % 3,
     4 + (i * 2 + n) % 8, (i * 5 + n) % 9, i % 3 === 1 ? [String(i - 1)] : []));
-  scenario('shift-' + n, jobs.reverse(), [[8, 9], [n, n + 1]]);
+  scenario('shift-' + n, jobs.toReversed(), [[8, 9], [n, n + 1]]);
 }
 
 console.log(JSON.stringify({ passed: total - failed.length, total, failed }));

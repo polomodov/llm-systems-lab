@@ -5,14 +5,17 @@ import re
 import subprocess
 from pathlib import Path
 
+from mutation import evaluate_suite
+
 HERE = Path(__file__).resolve().parent
 POLICY = ('(version 1) (allow default) (deny file-write*) (deny network*) '
           '(allow file-write* (literal "/dev/null"))')
+SANDBOX = ["/usr/bin/sandbox-exec", "-p", POLICY]
 
 
-def node(workspace, script, *args):
-    command = ["/usr/bin/sandbox-exec", "-p", POLICY, "node", str(HERE / script), *args]
-    result = subprocess.run(command, cwd=workspace, text=True, capture_output=True,
+def node(workspace, script, *args, payload=None):
+    command = [*SANDBOX, "node", str(HERE / script), *args]
+    result = subprocess.run(command, input=payload, cwd=workspace, text=True, capture_output=True,
                             env={"PATH": os.environ["PATH"]}, timeout=35)
     if result.returncode not in (0, 1) or not result.stdout:
         raise RuntimeError(f"{script} failed to emit a score, exit {result.returncode}")
@@ -27,13 +30,13 @@ def evaluate(folder, workspace, record):
     if kind == "R":
         if files or not answer.exists():
             return {"verdict": "fail", "correct": False, "reason": "invalid submission"}
-        return node(workspace, "review.mjs", name[-2:], str(answer))
+        return node(workspace, "review.mjs", name[-2:], payload=answer.read_text(encoding="utf-8"))
     if kind in "HF":
         from observations import assess
         return assess(folder, workspace, record)
     if kind == "T":
         edits_ok = files == {"test.mjs"}
-        result = node(workspace, "mutants.mjs", task, str(workspace))
+        result = evaluate_suite(workspace, record, SANDBOX)
     else:
         edits_ok = all(re.fullmatch(r"src/[^/]+\.mjs", path) for path in files)
         if kind == "D":

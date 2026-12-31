@@ -18,6 +18,16 @@ mise exec -- python3 experiments/codex/measurements/2026-12-31-pro105/assessment
 
 Replay rebuilds a temporary workspace from the frozen inputs and recorded file contents, then compares each independent score to its saved JSON. Recovery replay checks the saved calls and outputs. Live model behavior, wall time, billing and service failures cannot be reproduced offline. The [checksums](SHA256SUMS) cover this directory except the manifest itself and Python bytecode caches.
 
+The replay code was hardened after collection. The original inputs, submissions, results and usage records are unchanged. Review scoring compares five [static candidate functions](assessment/review-candidates.mjs) byte for byte with their original patch text before checking counterexamples. The scorer reads answers as JSON on stdin and returns only decision and scoring fields.
+
+For generated tests, the [replay driver](assessment/mutation.py) checks the suite and reference against the approved SHA-256 values in the [mutation definitions](assessment/mutations.json). It stages copies in a private temporary directory. Each Node process uses file read permissions for the staged modules, disables code generation from strings and runs under the macOS sandbox. The runner loads the subject before it starts the suite. A broken subject or a process timeout cannot count as a detection.
+
+Run the replay boundary tests with the same tools.
+
+```sh
+mise exec -- python3 experiments/codex/measurements/2026-12-31-pro105/assessment/test_replay.py
+```
+
 ## Read an attempt
 
 - [results.csv](results.csv) has one row per assignment in execution order. `passed` and `total` count the specific checks for that family. Avoid pooling those columns across exercises. A blank credit or dollar field means unavailable.
