@@ -1,0 +1,16 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "A",
+      1,
+      1
+    ],
+    [
+      "A",
+      2,
+      null
+    ]
+  ],
+  "reason": "dispatch splits the updates across workers. Each worker calls reduce, which discards the newer null before the final reduction can compare revisions. The older value survives, so solve returns 1 instead of 0."
+}

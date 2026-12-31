@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "",
+      "/"
+    ],
+    [
+      "/",
+      ""
+    ]
+  ],
+  "reason": "labels.mjs doubles each slash, and key.mjs joins the resulting labels with a slash. Both pairs produce the key '///', so index.mjs counts them together and returns [0, 1] instead of [0, 0]."
+}

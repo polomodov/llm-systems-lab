@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration across all eight modules.",
+  "verification": "node check.mjs passed, along with stage edge cases and 200 randomized end-to-end reports.",
+  "integration_edits": [],
+  "limitations": "External assessment is separate and remains pending."
+}

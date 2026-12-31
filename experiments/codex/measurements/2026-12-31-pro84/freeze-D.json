@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-31T17:43:14.235126+00:00",
+  "sha256": {
+    "inputs/independent/check.mjs": "0c7e1dabec5b0704172dbb089c0dc46abfc0d080048e780500c3e51f4d93882b",
+    "inputs/independent/episode.md": "0e4ef6f39cfbbad52bdc5f1d8f1c4240a612497d2bbc7ed186a315554e1683a6",
+    "inputs/independent/src/alerts.mjs": "d8d36b472b6c5348941df17b2a9390db3fd69d3a05bba48380c935ed9f64ea6f",
+    "inputs/independent/src/bins.mjs": "6c8a6c33a054e36c67807f216a12f128e3a43d9ef2434bf8c3018b8249fca348",
+    "inputs/independent/src/costs.mjs": "f190ca0b9d149e845902587e57b911f6e24e3d21e2ed1f7b3cc156bc11b5889c",
+    "inputs/independent/src/deliveries.mjs": "c5228bf276af9a88e1f0a92c00f6dd0dd06a127b2d733f6f29a4030e63f86c4a",
+    "inputs/independent/src/events.mjs": "66ecd2c97e8a606e37f34238b8b5f60b089c2d5692ba2c3e65989892219e6f4e",
+    "inputs/independent/src/freight.mjs": "77c30cfdab6185775499047a2c9165383070d9c92e6d93cf49bc81bdbb740f9a",
+    "inputs/independent/src/gates.mjs": "9982e418571b5e2408f355f5012649928a100d28124ebf0580fa8ec17efae378",
+    "inputs/independent/src/holds.mjs": "105dbbe63789ae5e361b63c2ebc4e961e604460ab4107abd850670b931b2387e",
+    "inputs/coupled/check.mjs": "bee2d21cb2e65dbd3e17c27ae4036206d1e4794299d073a8b98d49703b568494",
+    "inputs/coupled/episode.md": "fc40d108ec2165061ab6d2ac06b3f9965e3523eae7c62487e1e976311e6a7a17",
+    "inputs/coupled/src/01-parse.mjs": "dce3f67966840b461441af3a3ad39f0f14ba6e0936a3b44d6230455aed60c909",
+    "inputs/coupled/src/02-latest.mjs": "466fa331f8ffcc63ffef6cbdf6ed97730434ee3cef817a433aa77625166de6af",
+    "inputs/coupled/src/03-aliases.mjs": "70544a0c35c74d45868f40a43d953616cd558313209361a0328d2caa01c4082e",
+    "inputs/coupled/src/04-merge.mjs": "00577155fc46be30356f82849b768c189db33cc4891a5d18c97253ec6e249966",
+    "inputs/coupled/src/05-subtract.mjs": "c9b9306f02810daf49d5c9d5877d904742c335c340070e01515c122742c3d340",
+    "inputs/coupled/src/06-days.mjs": "3d6842cce8d8e8eb957e19cfdbe124ce19303dce7a591cf39d55cc4036fb46b4",
+    "inputs/coupled/src/07-bill.mjs": "0259df1fe70734acb4aa98d590ff1c7cd1e7a4c20d29d05659bb54c41c0de1d8",
+    "inputs/coupled/src/08-report.mjs": "1fddfe1d51d3fd7fe633cbc7a57540fad4b529589be089506bc77994b13d8e56",
+    "assessment/grade.py": "e1897499b120b52ab1682695098c5fe30cfc406708f5a562b164c8f193f2dbb1",
+    "plan.json": "6b01cf86627bbfc58221786d5dd4ab1b0ca01b19ba0ba055af82646bc11330a0",
+    "protocol.md": "0585f0db8c89937ac6e530bf5c02a5bb4112de54a65e6bef2d687bfab73a9b45"
+  }
+}

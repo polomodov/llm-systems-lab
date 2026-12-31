@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "build converts each closed interval to half-open events and combines deltas at the same position. solve sorts those events, and count sums the distances between consecutive positions while coverage is positive, yielding the number of covered integer points."
+}

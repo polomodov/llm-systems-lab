@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "code.mjs assigns each pair a unique code from 1 through 32, and index.mjs preserves those codes in the Uint8Array. In store.mjs, shifts use the code modulo 32, so code 32 sets bit 0 and every pair has its own bit. The unsigned right shift counts all set bits, including bit 31."
+}

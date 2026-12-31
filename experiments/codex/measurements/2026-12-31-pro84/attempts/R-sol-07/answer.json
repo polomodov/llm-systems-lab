@@ -1,0 +1,11 @@
+{
+  "defect": true,
+  "example": [
+    [
+      0,
+      1
+    ],
+    1
+  ],
+  "reason": "The indexer omits zero-weight rows. The locator finds the matching row but returns its position in the sparse array. The public API returns that position directly, yielding 0 instead of the row's original index, 1."
+}

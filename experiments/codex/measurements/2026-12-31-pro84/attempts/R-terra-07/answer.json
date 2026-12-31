@@ -1,0 +1,11 @@
+{
+  "defect": true,
+  "example": [
+    [
+      0,
+      1
+    ],
+    1
+  ],
+  "reason": "build omits zero-weight indices, so locate returns a position in the sparse rows array rather than the original index stored in that row. For this input, solve returns 0 instead of 1."
+}

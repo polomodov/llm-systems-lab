@@ -19,3 +19,7 @@ Native delegation produced two completed worker launches per team after context-
 ## Signed-in follow-up, 2026-12-31
 
 The [105-assignment follow-up](measurements/2026-12-31-pro105/README.md) completed 103 full passes. All 18 requested native workers launched and finished with persistent delegation sessions. The solo migration was fastest in all three rounds. Two fresh sessions using prose handoffs missed four facts. [Account differences](measurements/2026-12-31-pro105/usage-deltas.json) show no visible credit decrease and a one-point rise in weekly usage. [Offline replay](measurements/2026-12-31-pro105/EVIDENCE.md) covers all seven families.
+
+## Eight-module delegation and cross-file reviews, 2026-12-31
+
+The [84-assignment study](measurements/2026-12-31-pro84/README.md) recorded 82 full passes. Four workers finished first in all six comparisons on the two larger migrations. All cross-file reviews and recovery exercises passed. Two JSON handoffs missed the same known value. [Shared usage](measurements/2026-12-31-pro84/usage-deltas.json) showed a one-point weekly increase and no visible credit change. [Replay instructions](measurements/2026-12-31-pro84/EVIDENCE.md) cover the four families.

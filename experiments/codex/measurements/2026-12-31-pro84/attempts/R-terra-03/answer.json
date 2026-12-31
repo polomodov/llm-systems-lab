@@ -1,0 +1,10 @@
+{
+  "defect": true,
+  "example": [
+    1,
+    [
+      5
+    ]
+  ],
+  "reason": "parts separates the whole units from the fractional tenths, so round checks the parity of the fractional portion instead of the combined lower integer. For 1.5, solve returns 1 instead of the even integer 2."
+}

@@ -1,0 +1,16 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "A",
+      2,
+      null
+    ],
+    [
+      "A",
+      1,
+      1
+    ]
+  ],
+  "reason": "workers.mjs sends the two revisions to different lanes. latest.mjs drops the newer null before index.mjs merges the results, so the older value survives and solve returns 1 instead of 0."
+}

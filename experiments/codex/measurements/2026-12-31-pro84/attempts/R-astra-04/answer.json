@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "build converts closed intervals to half-open intervals ending at b + 1 and combines deltas at each position. Sorting by position therefore suffices, and count adds each span exactly once when its coverage depth is positive."
+}
