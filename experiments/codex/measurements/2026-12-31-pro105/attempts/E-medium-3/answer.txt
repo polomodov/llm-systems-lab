@@ -1,0 +1,5 @@
+Implemented the exact scheduler in [src/plan.mjs](src/plan.mjs). It merges outages, places each job at its earliest feasible start, and prunes a sequence when a lexicographically earlier sequence completed the same jobs at or before its finish time.
+
+The scheduler ranks results by reward, then job count, then earliest finish. Visiting sequences in JavaScript ID order resolves the final tie.
+
+`node check.mjs` passed, along with 600 comparisons against a brute-force scheduler and a targeted tie case. External scoring was outside this verification.

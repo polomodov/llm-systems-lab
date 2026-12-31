@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "reason": "At time 1, the code counts the second reservation before releasing the first room, so it returns 2 when 1 room suffices."
+}

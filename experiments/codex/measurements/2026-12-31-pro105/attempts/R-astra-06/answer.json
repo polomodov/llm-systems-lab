@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The implementation correctly computes floor shares, distributes remaining pennies by descending remainder with ties resolved by original index, and returns shares in original order. All arithmetic is safe within the input bounds."
+}

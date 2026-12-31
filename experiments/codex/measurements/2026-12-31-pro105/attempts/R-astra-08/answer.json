@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "reason": "Starts are processed before ends at equal times, so the code returns 2 instead of 1 for adjacent half-open reservations."
+}

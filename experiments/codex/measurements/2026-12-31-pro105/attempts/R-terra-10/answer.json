@@ -1,0 +1,8 @@
+{
+  "defect": true,
+  "example": [
+    1,
+    2
+  ],
+  "reason": "The bitwise shift truncates the mean to an integer, returning 1 instead of 1.5."
+}

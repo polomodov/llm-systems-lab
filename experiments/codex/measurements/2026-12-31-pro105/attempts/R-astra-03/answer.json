@@ -1,0 +1,10 @@
+{
+  "defect": true,
+  "example": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "reason": "The <= comparison replaces the earliest maximum on ties, returning index 1 instead of 0."
+}

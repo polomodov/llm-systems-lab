@@ -1,0 +1,5 @@
+Implemented `plan` in [src/plan.mjs](src/plan.mjs).
+
+A forward subset search maximizes reward, then job count, then minimizes finish time. A backward pass identifies which prefixes can still reach that optimum, so reconstruction chooses the smallest feasible ID at each step and starts each job as early as possible.
+
+`node check.mjs` passed, along with targeted cases and 2,500 comparisons against exhaustive search. The algorithm uses up to \(2^n\) subset states and is designed for the specified ten-job limit.

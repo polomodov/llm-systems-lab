@@ -1,0 +1,5 @@
+Implemented `plan` in [src/plan.mjs](src/plan.mjs) for the specified limit of ten jobs.
+
+Subset dynamic programming maximizes reward, then job count, then minimizes finish time. A backward feasibility pass selects the lexicographically smallest sequence that achieves those results, placing each job at its earliest feasible start.
+
+`node check.mjs` passed, along with 2,000 randomized comparisons against exhaustive search and targeted edge cases.

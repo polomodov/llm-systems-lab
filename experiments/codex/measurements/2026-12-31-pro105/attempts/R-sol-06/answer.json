@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The code computes each floor share, then gives each leftover cent to a distinct entry in descending remainder order, breaking ties by original index. It returns the shares in original order."
+}

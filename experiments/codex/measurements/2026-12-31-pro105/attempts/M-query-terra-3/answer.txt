@@ -1,0 +1,5 @@
+Implemented `select` in [src/select.mjs](src/select.mjs). A tokenizer and recursive-descent parser validate the full expression before evaluating any rows, with syntax errors reporting their UTF-16 offset.
+
+Evaluation preserves unknown through `NOT`; false dominates `AND`, and true dominates `OR`. Membership combines equality results with `OR`, and only rows whose final result is true are selected.
+
+`node check.mjs` and additional parser and evaluation checks passed. External scoring was not run.

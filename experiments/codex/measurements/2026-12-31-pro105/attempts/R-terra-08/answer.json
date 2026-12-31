@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "reason": "At equal times, start events are processed before end events, so adjacent reservations are incorrectly counted as overlapping. The function returns 2 instead of 1."
+}

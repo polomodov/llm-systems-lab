@@ -1,0 +1,3 @@
+Created `test.mjs` and confirmed it passes with `node test.mjs`.
+
+The suite covers eviction and recency, expiry boundaries, overwrites, zero TTL and capacity, deletion, key and value edge cases, input preservation, and fresh cache state across calls. It uses selected deterministic cases; it does not exhaust every valid operation sequence.

@@ -1,0 +1,10 @@
+{
+  "defect": true,
+  "example": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reason": "Both windows have sum 0. The <= comparison replaces the earliest index 0 with index 1 when the sums tie."
+}

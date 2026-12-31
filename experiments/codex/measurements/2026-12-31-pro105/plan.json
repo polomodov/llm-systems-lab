@@ -1,0 +1,640 @@
+{
+  "registered_at": "2026-12-31T15:34:59.393220+00:00",
+  "base": "0ee7e65fd22e1e53abced188200c7f3bf8ee8f36",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "platform": "Darwin arm64",
+  "node": "v24.13.1",
+  "protocol_sha256": "999d946f2ea70ca2e424b894c4538cf86a02596c947882a22d51bd7e75284815",
+  "assignments": [
+    {
+      "id": "R-astra-01",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-01",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-01",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-02",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-02",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-02",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-03",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-03",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-03",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-04",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-04",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-04",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-05",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-05",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-05",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-06",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-06",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-06",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-07",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-07",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-07",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-08",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-08",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-08",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-09",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-09",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-09",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-astra-10",
+      "task": "reviews",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "R-sol-10",
+      "task": "reviews",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "R-terra-10",
+      "task": "reviews",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "D-0-1",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-2-1",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-4-1",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-2-2",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-4-2",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-0-2",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-4-3",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-0-3",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "D-2-3",
+      "task": "migration",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-astra-1",
+      "task": "scheduler",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-sol-1",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-terra-1",
+      "task": "scheduler",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-sol-1",
+      "task": "ledger",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-terra-1",
+      "task": "ledger",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-astra-1",
+      "task": "ledger",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-terra-1",
+      "task": "query",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-astra-1",
+      "task": "query",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-sol-1",
+      "task": "query",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-sol-2",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-terra-2",
+      "task": "scheduler",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-astra-2",
+      "task": "scheduler",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-terra-2",
+      "task": "ledger",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-astra-2",
+      "task": "ledger",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-sol-2",
+      "task": "ledger",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-astra-2",
+      "task": "query",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-sol-2",
+      "task": "query",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-terra-2",
+      "task": "query",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-terra-3",
+      "task": "scheduler",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-astra-3",
+      "task": "scheduler",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-scheduler-sol-3",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-astra-3",
+      "task": "ledger",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-sol-3",
+      "task": "ledger",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-ledger-terra-3",
+      "task": "ledger",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-sol-3",
+      "task": "query",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-terra-3",
+      "task": "query",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "M-query-astra-3",
+      "task": "query",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "E-medium-1",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-high-1",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    {
+      "id": "E-xhigh-1",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "E-max-1",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "max"
+    },
+    {
+      "id": "E-high-2",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    {
+      "id": "E-xhigh-2",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "E-max-2",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "max"
+    },
+    {
+      "id": "E-medium-2",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-xhigh-3",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "E-max-3",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "max"
+    },
+    {
+      "id": "E-medium-3",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "E-high-3",
+      "task": "scheduler",
+      "model": "gpt-6.2-sol",
+      "effort": "high"
+    },
+    {
+      "id": "H-resume-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-prose-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-structured-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-prose-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-structured-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-resume-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-structured-3",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-resume-3",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "H-prose-3",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-normal-1",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-timeout-1",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-temporary-1",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-timeout-2",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-temporary-2",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-normal-2",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-temporary-3",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-normal-3",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "F-timeout-3",
+      "task": "recovery",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "T-astra-1",
+      "task": "test1",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "T-sol-1",
+      "task": "test1",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "T-terra-1",
+      "task": "test1",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "T-sol-2",
+      "task": "test2",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "T-terra-2",
+      "task": "test2",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "T-astra-2",
+      "task": "test2",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "T-terra-3",
+      "task": "test3",
+      "model": "gpt-6.1-terra",
+      "effort": "medium"
+    },
+    {
+      "id": "T-astra-3",
+      "task": "test3",
+      "model": "gpt-6.3-astra",
+      "effort": "medium"
+    },
+    {
+      "id": "T-sol-3",
+      "task": "test3",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  ]
+}

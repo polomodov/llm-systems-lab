@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01",
+    "contract": "Given an array of closed integer intervals [s,e] in arbitrary order with 0 <= s <= e <= 99, return their sorted union. Merge overlaps and intervals that share an endpoint. Do not merge disjoint intervals even if adjacent. Only returned values matter.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const out = [];\n  for (const [s,e] of a.slice().sort((x,y)=>x[0]-y[0])) {\n    const prev = out.at(-1);\n    if (prev && s <= prev[1]) prev[1] = e;\n    else out.push([s,e]);\n  }\n  return out;\n}"
+  },
+  {
+    "id": "02",
+    "contract": "For an array of integers in [-50,50], return all values occurring exactly once, in the original order. Return values only, no mutation constraints.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const counts = new Map();\n  for (const n of a) counts.set(n,(counts.get(n) ?? 0) + 1);\n  return a.filter(n=>counts.get(n)===1);\n}"
+  },
+  {
+    "id": "03",
+    "contract": "Return the earliest zero-based index of a maximum-sum window of exactly three consecutive values in an integer array (length 3 to 20, entries -50 to 50).",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  let sum = a[0]+a[1]+a[2], top = sum, i = 0;\n  for (let j=3;j<a.length;j++) {\n    sum += a[j]-a[j-3];\n    if (top <= sum) { top=sum; i=j-2; }\n  }\n  return i;\n}"
+  },
+  {
+    "id": "04",
+    "contract": "For up to 50 integer event timestamps (0 to 1000), return the maximum number of events in any half-open 10-second interval [t,t+10). Duplicate timestamps represent separate events. Empty input gives zero.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const events = [...a].sort((x,y)=>x-y);\n  let best=0, lo=0;\n  for (const [hi,t] of events.entries()) {\n    while (events[lo] <= t-10) lo++;\n    best=Math.max(best,hi-lo+1);\n  }\n  return best;\n}"
+  },
+  {
+    "id": "05",
+    "contract": "Each pair [key,value] is a record, with a key of 1–6 ASCII digits and an integer value 0 to 100. Return the final value per distinct exact string key in first key appearance order, as an array of [key,value] pairs. At most 20 inputs.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const byId = {};\n  for (const [key,v] of a) byId[key]=v;\n  return Object.entries(byId);\n}"
+  },
+  {
+    "id": "06",
+    "contract": "Input is a nonempty array of up to 20 positive integers at most 100. Split 100 cents proportionally using integer floor shares, then allocate remaining pennies one each by largest remainder first, ties in original index order. Return the shares in original order.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const sum=a.reduce((x,y)=>x+y,0);\n  const cents=a.map(x=>Math.floor(x*100/sum));\n  const order=a.map((x,i)=>({i,r:x*100%sum})).sort((x,y)=>y.r-x.r || x.i-y.i);\n  const left=100-cents.reduce((x,y)=>x+y,0);\n  for (let j=0;j<left;j++) cents[order[j].i]++;\n  return cents;\n}"
+  },
+  {
+    "id": "07",
+    "contract": "Return the length of a longest strictly increasing subsequence in the given array of 0 to 30 integers in [-20,20]. Elements need not be adjacent.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const ends=[];\n  for (const x of a) {\n    let lo=0, hi=ends.length;\n    while(lo<hi) {\n      const m=(lo+hi)>>1;\n      if(ends[m]<x) lo=m+1; else hi=m;\n    }\n    ends[lo]=x;\n  }\n  return ends.length;\n}"
+  },
+  {
+    "id": "08",
+    "contract": "Each reservation [s,e] occupies one room on [s,e), where 0 <= s < e <= 100. For up to 20 reservations return the minimum number of rooms required. Empty input gives zero.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const events=a.flatMap(([s,e])=>[[s,1],[e,-1]]);\n  events.sort((x,y)=>x[0]-y[0] || y[1]-x[1]);\n  let current=0, peak=0;\n  for (const [,delta] of events) peak=Math.max(peak,current+=delta);\n  return peak;\n}"
+  },
+  {
+    "id": "09",
+    "contract": "Find a contiguous, nonempty subarray with sum zero, in an array of at most 30 integers in [-20,20]. Return [start,end] inclusive with the earliest end and then earliest start. Return null if absent.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const seen=new Map([[0,-1]]);\n  let sum=0;\n  for(const [i,v] of a.entries()){\n    sum+=v;\n    if(seen.has(sum)) return [seen.get(sum)+1,i];\n    seen.set(sum,i);\n  }\n  return null;\n}"
+  },
+  {
+    "id": "10",
+    "contract": "Compute the median of 1 to 99 integers each in [-10000000000,10000000000]. Use the exact arithmetic mean of the two center values for even length. Returned number only.",
+    "before": "function solve(a) {\n  return a;\n}",
+    "after": "function solve(a) {\n  const b=a.slice().sort((x,y)=>x-y);\n  const k=b.length>>1;\n  return b.length%2 ? b[k] : (b[k-1]+b[k]) >> 1;\n}"
+  }
+]

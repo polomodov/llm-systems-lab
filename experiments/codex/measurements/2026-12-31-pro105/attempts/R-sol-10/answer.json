@@ -1,0 +1,8 @@
+{
+  "defect": true,
+  "example": [
+    0,
+    1
+  ],
+  "reason": "The bitwise right shift returns 0 instead of the exact median 0.5."
+}

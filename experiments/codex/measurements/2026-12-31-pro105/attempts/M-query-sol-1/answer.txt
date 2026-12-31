@@ -1,0 +1,5 @@
+Implemented synchronous `select(source, rows)` in [src/select.mjs](src/select.mjs). The parser tokenizes the filter and builds a postfix program before reading any rows. It honors `NOT`, `AND`, and `OR` precedence and reports syntax errors with UTF-16 offsets.
+
+Evaluation reads only own keys and distinguishes missing values from explicit null. Comparisons can yield unknown. `NOT` preserves unknown, false dominates `AND`, and true dominates `OR`. `IN` combines equality results with `OR`, and `NOT IN` negates that combined result. Only true selects a row, and indices stay in input order.
+
+`node check.mjs` passed, along with local checks for offsets, own-key lookup, unknown propagation, and deep nesting. External scoring was outside this run.

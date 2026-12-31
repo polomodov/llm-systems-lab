@@ -1,0 +1,5 @@
+Implemented the exact scheduler in [src/plan.mjs](src/plan.mjs).
+
+The scheduler tracks the earliest finish for each job subset to optimize reward, job count, and finish time in that order. A backward feasibility pass lets it choose the smallest ID at each step that still reaches the optimal result.
+
+`node check.mjs` passed, along with 3,000 seeded comparisons against brute force and targeted boundary cases. The subset search grows exponentially and is sized for the stated ten-job limit.

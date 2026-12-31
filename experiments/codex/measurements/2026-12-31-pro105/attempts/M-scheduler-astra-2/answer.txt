@@ -1,0 +1,5 @@
+Implemented `plan` in `src/plan.mjs`. It uses exact subset dynamic programming to maximize reward, then job count, then minimize finish time. Backward feasibility checks ensure the lexicographically smallest optimal sequence.
+
+Passed `node check.mjs` and 1,000 randomized comparisons against exhaustive search, including input preservation checks.
+
+Only `src/plan.mjs` was changed. External scoring remains unverified.

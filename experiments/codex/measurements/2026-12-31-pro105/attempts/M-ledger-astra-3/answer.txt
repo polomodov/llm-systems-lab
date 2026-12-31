@@ -1,0 +1,6 @@
+Implemented `reconcile(events)` in `src/ledger.mjs`. The public example and additional edge-case checks passed.
+
+- **Idempotency:** Identical retries are ignored. Conflicting reuse is rejected. Only accepted events reserve IDs.
+- **Rounding:** Exact `BigInt` arithmetic rounds cumulative fees to the nearest integer, with ties to even. Each refund returns the cumulative increase.
+
+Only the requested source file was changed. External scoring was not run.

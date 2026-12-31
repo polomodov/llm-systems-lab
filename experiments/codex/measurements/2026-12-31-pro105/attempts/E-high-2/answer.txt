@@ -1,0 +1,5 @@
+Implemented `plan` in [src/plan.mjs](src/plan.mjs).
+
+Subset dynamic programming finds the highest reward, then the most jobs, then the earliest finish. A backward pass identifies which prefixes can still attain that result, so reconstruction can choose the smallest viable ID at each step and place each job at its earliest feasible start.
+
+`node check.mjs` passed, along with 3,000 randomized comparisons against exhaustive search and a ten-job stress case. The solver is scoped to the assignment’s ten-job limit.

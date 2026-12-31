@@ -1,0 +1,10 @@
+{
+  "defect": true,
+  "example": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "reason": "The <= comparison replaces the earlier index when window sums tie, returning 1 instead of 0."
+}

@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The first repeated prefix sum gives the earliest end. Its earliest stored occurrence gives the earliest start. If no prefix sum repeats, no nonempty zero-sum subarray exists."
+}

@@ -1,0 +1,3 @@
+Implemented `plan(jobs, outages)` for up to ten jobs. Subset dynamic programming maximizes reward, then job count, then minimizes finish time. A backward pass identifies which choices preserve that optimum, so the planner can choose the smallest ID at each step and start it as early as possible. [src/plan.mjs](src/plan.mjs)
+
+`node check.mjs` passed, as did 1,000 randomized comparisons against exhaustive search.

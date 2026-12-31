@@ -1,0 +1,5 @@
+{
+  "defect": false,
+  "example": null,
+  "reason": "The first repeated prefix sum gives the earliest ending zero-sum subarray. Storing the earliest index for each prefix sum ensures the earliest start, and initializing zero at index -1 handles subarrays starting at index 0."
+}

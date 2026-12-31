@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      1,
+      10
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "reason": "When an interval is contained within the previous interval, the code replaces the previous endpoint with the smaller endpoint. It returns [[1,3]] instead of [[1,10]]."
+}

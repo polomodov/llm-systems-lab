@@ -1,0 +1,3 @@
+Created `test.mjs` and verified it passes against the supplied reference with `node test.mjs`.
+
+The suite covers exact allocation beyond safe-integer arithmetic, remainder ordering, ties, zero amounts and weights, invalid inputs, input preservation, and fresh result arrays. Coverage is deterministic and finite. Faulty versions were not evaluated locally.

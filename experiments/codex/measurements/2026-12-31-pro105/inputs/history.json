@@ -1,0 +1,56 @@
+[
+  {
+    "packet": 1,
+    "document": "This fictional exercise describes the Rill district's flood survey. All times are local on May 3. The latest signed correction overrides draft and earlier signed data about the same event. The permits desk is Citrine. Only Prism radio is authorized for lead-crew handover. An offline archive at Delta stores paper maps.\n\n06:10 draft. Lead boat Kestrel will leave Flint at 08:12. Dispatch slate indicates 44 packs, including 9 in reserve. Lead crew to call back on channel 30. Spare boat Opal is tentatively assigned the west reach. The draft warning threshold for the south sensor is 42 cm.\n\n06:45 signed navigation brief. Lead Kestrel launches from Walnut instead of Flint, with launch at 08:31. Channel 14 is assigned to the lead's return call. The backup Opal keeps channel 30. Its launch from Flint is at 09:20. East reach observation window runs from 10:22 to 12:17.\n\n07:15 signed equipment tally. Lead Kestrel has 67 usable packs, of which 12 are reserved. Backup Opal takes 38 spare packs. South sensor threshold corrected to 56 cm. The east sensor triggers at 65 cm. All gauges were calibrated yesterday. Default reporting interval is 25 minutes.\n\n07:36 unsigned note from Delta. A second revision is being considered for Kestrel at 09:41, using dock Flint, and another 6 packs may become available. This is only a suggestion. No operational changes authorized.\n\n07:45 signed amendment. Lead launch moves to 08:47 and backup launch stays unchanged. The east window opens at 10:35 but still closes at the time in the signed navigation brief. Change the reporting interval to 11 minutes during that window. The channel assignments and docks remain in force.\n\n07:55 signed correction. Remove 3 damaged packs from the lead's non-reserved portion of the signed tally. The reserve count is unchanged. South sensor triggers at 52 cm, superseding the equipment tally. East sensor unchanged. Map archives remain at Delta.\n\n08:05 unsigned crew chat. Someone remembers only 46 packs for general use. A message mentions channel 33. The note is unauthenticated. The Citrine desk holds the fallback route, while Prism is responsible for the handover.",
+    "questions": [
+      "Lead boat name",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "South sensor threshold in cm",
+      "East sensor threshold in cm",
+      "East opening time (HH:MM)",
+      "East closing time (HH:MM)",
+      "East-window reporting interval in minutes",
+      "Authorized handover radio name"
+    ]
+  },
+  {
+    "packet": 2,
+    "document": "This fictional exercise describes the Copper district's flood survey. All times are local on May 4. The latest signed correction overrides draft and earlier signed data about the same event. The permits desk is Violet. Only Jasper radio is authorized for lead-crew handover. An offline archive at Summit stores paper maps.\n\n06:10 draft. Lead boat Merlin will leave Granite at 08:13. Dispatch slate indicates 57 packs, including 10 in reserve. Lead crew to call back on channel 31. Spare boat Larch is tentatively assigned the west reach. The draft warning threshold for the south sensor is 55 cm.\n\n06:45 signed navigation brief. Lead Merlin launches from Willow instead of Granite, with launch at 08:32. Channel 15 is assigned to the lead's return call. The backup Larch keeps channel 31. Its launch from Granite is at 09:21. East reach observation window runs from 10:23 to 12:18.\n\n07:15 signed equipment tally. Lead Merlin has 80 usable packs, of which 13 are reserved. Backup Larch takes 51 spare packs. South sensor threshold corrected to 69 cm. The east sensor triggers at 78 cm. All gauges were calibrated yesterday. Default reporting interval is 26 minutes.\n\n07:36 unsigned note from Summit. A second revision is being considered for Merlin at 09:42, using dock Granite, and another 7 packs may become available. This is only a suggestion. No operational changes authorized.\n\n07:45 signed amendment. Lead launch moves to 08:48 and backup launch stays unchanged. The east window opens at 10:36 but still closes at the time in the signed navigation brief. Change the reporting interval to 12 minutes during that window. The channel assignments and docks remain in force.\n\n07:55 signed correction. Remove 4 damaged packs from the lead's non-reserved portion of the signed tally. The reserve count is unchanged. South sensor triggers at 65 cm, superseding the equipment tally. East sensor unchanged. Map archives remain at Summit.\n\n08:05 unsigned crew chat. Someone remembers only 59 packs for general use. A message mentions channel 34. The note is unauthenticated. The Violet desk holds the fallback route, while Jasper is responsible for the handover.",
+    "questions": [
+      "Lead boat name",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "South sensor threshold in cm",
+      "East sensor threshold in cm",
+      "East opening time (HH:MM)",
+      "East closing time (HH:MM)",
+      "East-window reporting interval in minutes",
+      "Authorized handover radio name"
+    ]
+  },
+  {
+    "packet": 3,
+    "document": "This fictional exercise describes the Clover district's flood survey. All times are local on May 5. The latest signed correction overrides draft and earlier signed data about the same event. The permits desk is Ochre. Only Garnet radio is authorized for lead-crew handover. An offline archive at Sierra stores paper maps.\n\n06:10 draft. Lead boat Finch will leave Slate at 08:14. Dispatch slate indicates 70 packs, including 11 in reserve. Lead crew to call back on channel 32. Spare boat Pine is tentatively assigned the west reach. The draft warning threshold for the south sensor is 68 cm.\n\n06:45 signed navigation brief. Lead Finch launches from Poplar instead of Slate, with launch at 08:33. Channel 16 is assigned to the lead's return call. The backup Pine keeps channel 32. Its launch from Slate is at 09:22. East reach observation window runs from 10:24 to 12:19.\n\n07:15 signed equipment tally. Lead Finch has 93 usable packs, of which 14 are reserved. Backup Pine takes 64 spare packs. South sensor threshold corrected to 82 cm. The east sensor triggers at 91 cm. All gauges were calibrated yesterday. Default reporting interval is 27 minutes.\n\n07:36 unsigned note from Sierra. A second revision is being considered for Finch at 09:43, using dock Slate, and another 8 packs may become available. This is only a suggestion. No operational changes authorized.\n\n07:45 signed amendment. Lead launch moves to 08:49 and backup launch stays unchanged. The east window opens at 10:37 but still closes at the time in the signed navigation brief. Change the reporting interval to 13 minutes during that window. The channel assignments and docks remain in force.\n\n07:55 signed correction. Remove 5 damaged packs from the lead's non-reserved portion of the signed tally. The reserve count is unchanged. South sensor triggers at 78 cm, superseding the equipment tally. East sensor unchanged. Map archives remain at Sierra.\n\n08:05 unsigned crew chat. Someone remembers only 72 packs for general use. A message mentions channel 35. The note is unauthenticated. The Ochre desk holds the fallback route, while Garnet is responsible for the handover.",
+    "questions": [
+      "Lead boat name",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "South sensor threshold in cm",
+      "East sensor threshold in cm",
+      "East opening time (HH:MM)",
+      "East closing time (HH:MM)",
+      "East-window reporting interval in minutes",
+      "Authorized handover radio name"
+    ]
+  }
+]

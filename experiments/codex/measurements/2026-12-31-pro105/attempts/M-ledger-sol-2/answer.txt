@@ -1,0 +1,5 @@
+Implemented `reconcile(events)` in [src/ledger.mjs](src/ledger.mjs). `node check.mjs` and local edge-case checks passed. External scoring was outside this run.
+
+Each call starts from scratch and preserves the input. Within a call, identical retries of accepted events are ignored without changing balances. Other uses of an accepted ID are rejected as conflicts. Rejected events leave their IDs available.
+
+Fee returns use exact `BigInt` arithmetic. The cumulative prorated fee rounds to the nearest integer, with exact halves rounding to the even integer. Each refund returns the increase in that rounded total, so a full refund settles the entire fee.

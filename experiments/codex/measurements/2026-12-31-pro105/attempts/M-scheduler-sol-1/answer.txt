@@ -1,0 +1,3 @@
+Implemented `plan(jobs, outages)` in [src/plan.mjs](src/plan.mjs). It uses subset dynamic programming to maximize reward, then completed jobs, then minimize finish time. It reconstructs the schedule by choosing the smallest ID at each step that still permits an optimal finish.
+
+`node check.mjs` passed, along with 1,500 comparisons against exhaustive search and targeted edge cases. External scoring was outside this verification.

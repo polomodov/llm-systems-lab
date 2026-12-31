@@ -1,0 +1,3 @@
+Wrote [test.mjs](test.mjs). `node test.mjs` passed on the supplied reference.
+
+The suite covers LRU ordering and eviction, TTL boundaries and overwrites, drops, zero capacity, equal-time ordering, case-sensitive and special keys, input immutability, and isolation between calls. Coverage is finite. Fault detection against alternate implementations remains unverified.

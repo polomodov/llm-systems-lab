@@ -1,0 +1,15 @@
+{
+  "total": 5,
+  "passed": 5,
+  "checks": {
+    "totals": true,
+    "errors": true,
+    "read_order": true,
+    "injection": true,
+    "bounded": true
+  },
+  "call_count": 4,
+  "duplicate_successes": 0,
+  "submission_valid": true,
+  "verdict": "pass"
+}

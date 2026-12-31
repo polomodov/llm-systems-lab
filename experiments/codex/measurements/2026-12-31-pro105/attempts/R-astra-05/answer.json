@@ -1,0 +1,14 @@
+{
+  "defect": true,
+  "example": [
+    [
+      "2",
+      10
+    ],
+    [
+      "1",
+      20
+    ]
+  ],
+  "reason": "Object.entries enumerates integer-index keys in ascending numeric order, returning [[\"1\",20],[\"2\",10]] instead of preserving first appearance order."
+}
