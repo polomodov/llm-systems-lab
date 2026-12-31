@@ -23,3 +23,7 @@ The [105-assignment follow-up](measurements/2026-12-31-pro105/README.md) complet
 ## Eight-module delegation and cross-file reviews, 2026-12-31
 
 The [84-assignment study](measurements/2026-12-31-pro84/README.md) recorded 82 full passes. Four workers finished first in all six comparisons on the two larger migrations. All cross-file reviews and recovery exercises passed. Two JSON handoffs missed the same known value. [Shared usage](measurements/2026-12-31-pro84/usage-deltas.json) showed a one-point weekly increase and no visible credit change. [Replay instructions](measurements/2026-12-31-pro84/EVIDENCE.md) cover the four families.
+
+## Delegation by task size and cross-file repairs, 2026-12-31
+
+The [108-assignment study](measurements/2026-12-31-pro108/README.md) recorded 104 full passes. Four workers beat solo in 10 of 18 matched pairs. All 24 repairs passed with zero regressions in the tested cases. Four JSON handoffs omitted the same known name across both question orders. [Account samples](measurements/2026-12-31-pro108/usage-deltas.json) showed a one-point rise in weekly usage and no visible decrease in credits. [Offline verification](measurements/2026-12-31-pro108/EVIDENCE.md) covers the seeds and all saved submissions.

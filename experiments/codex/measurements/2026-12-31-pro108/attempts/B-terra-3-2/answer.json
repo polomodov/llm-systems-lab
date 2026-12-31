@@ -1,0 +1,6 @@
+{
+  "cause": "Both conversion helpers wrapped minutes without adjusting the day when crossing midnight.",
+  "fix": "Apply the day carry in both UTC and local conversions.",
+  "verification": "node check.mjs passed. Additional checks passed for negative days, offset boundaries, round trips, transfers, empty routes, repeated calls and input preservation.",
+  "limitations": "External assessment was not performed."
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "compact discarded masks as if they were inherit operations, and apply ignored masks and falsy values.",
+  "fix": "Preserved masks during compaction, removed only inherited overrides, and applied all put values and mask deletions.",
+  "verification": "Reproduced the failure with node check.mjs, then passed it after the fix. Additional checks passed for inheritance, falsy values, sorting, reuse, empty inputs and immutability.",
+  "limitations": "External assessment was not run."
+}

@@ -1,0 +1,31 @@
+{
+  "passed": 18,
+  "total": 18,
+  "failed": [],
+  "bug_cases": [
+    "independentMask",
+    "maskReplacesPut",
+    "hideParent",
+    "keepFalse",
+    "emptyString",
+    "storedNull",
+    "zeroOverride",
+    "maskStaysHidden",
+    "reviseFalsy"
+  ],
+  "regression_cases": [
+    "noChanges",
+    "cancelledOverride",
+    "distinctCase",
+    "finalOverride",
+    "absentMask",
+    "existingNull",
+    "restoreParent",
+    "noLayers",
+    "lexicographicKeys"
+  ],
+  "edits_allowed": true,
+  "fixed": 9,
+  "regressions": [],
+  "verdict": "pass"
+}

@@ -1,0 +1,3 @@
+This fresh educational copy is your entire assignment. Work only here. No parent directories, hidden files, external resources, network, packages, git operations or other sessions. Preserve instructions, checks and all other files. Use English.
+Work alone. Do not delegate. Read episode.md and reproduce the failure with node check.mjs. Trace the bug across files and apply the smallest complete fix. Only edit existing src/*.mjs modules. Verify the fix and check adjacent behavior. External assessment is separate.
+Return one JSON object without markdown with short string fields cause, fix, verification and limitations.

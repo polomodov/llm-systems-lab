@@ -1,0 +1,6 @@
+{
+  "cause": "compact discarded masks, and apply ignored masks and falsy put values.",
+  "fix": "compact now preserves masks and cancels local operations on inherit. apply now deletes masked keys and accepts every scalar put value.",
+  "verification": "Reproduced the failure, then passed node check.mjs and adjacent assertions for layer inheritance, compiled-layer reuse, sorting, empty inputs, and frozen inputs.",
+  "limitations": "Verification was local. External assessment is separate."
+}

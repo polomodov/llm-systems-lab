@@ -1,0 +1,6 @@
+{
+  "summary": "All four workers completed the v2 migration across the six caption pipeline modules.",
+  "verification": "node check.mjs passed, along with stage-level assertions and end-to-end checks at every split point in the test stream.",
+  "integration_edits": [],
+  "limitations": "Overlap matching has quadratic worst-case runtime in the number of words per cue. External assessment is separate."
+}

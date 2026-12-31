@@ -1,0 +1,6 @@
+{
+  "summary": "Four workers completed the v2 migration of doors, quote, route, and tariff.",
+  "verification": "node check.mjs passed on Node.js 24.22.2, along with 1,000 reference cases per module and targeted edge cases.",
+  "integration_edits": [],
+  "limitations": "Local verification only. External assessment was outside scope."
+}

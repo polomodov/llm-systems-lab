@@ -1,0 +1,6 @@
+{
+  "cause": "All three helpers used UTF-16 code units for selections specified in Unicode code points.",
+  "fix": "Count run widths and slice text by Unicode code point, preserving the original text and styles.",
+  "verification": "Reproduced the failure and confirmed node check.mjs passes after the fix. Also passed 65 cuts, 10 cursor lookups, and 38 excerpts covering empty runs, style boundaries, combining marks, and joiners.",
+  "limitations": "Verification was local to the supplied workspace."
+}

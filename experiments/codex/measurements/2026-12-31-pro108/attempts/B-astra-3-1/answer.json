@@ -1,0 +1,6 @@
+{
+  "cause": "Both conversion helpers wrapped clock minutes without adjusting the calendar day across midnight.",
+  "fix": "Updated toUtc and toLocal to apply the signed day adjustment using Math.floor. Preserved existing itinerary logic.",
+  "verification": "Reproduced the failure and confirmed node check.mjs passes after the fix. Exhaustively checked both conversions across all valid minutes and offsets. Verified negative days, zero-duration transfers, maximum-duration legs, empty routes, input immutability and repeated calls.",
+  "limitations": "External assessment was not run."
+}

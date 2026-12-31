@@ -1,0 +1,8 @@
+{
+  "summary": "Four workers completed the v2 migration across all eight stages. I updated overlap tracking to use ordinary arrays.",
+  "verification": "node check.mjs, end-to-end edge cases, and 3,844 overlap reference comparisons passed.",
+  "integration_edits": [
+    "src/05-overlap.mjs"
+  ],
+  "limitations": "External assessment remains separate."
+}

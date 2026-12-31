@@ -1,0 +1,6 @@
+{
+  "cause": "Inspection used peak lengths for boundary runs, and merging omitted runs spanning batch boundaries.",
+  "fix": "Compute actual boundary lengths and extend boundary runs and peaks when merging matching statuses.",
+  "verification": "node check.mjs passes. Checked 105,796 partitions against an independent oracle, including both merge groupings, empty batches, case sensitivity, and input immutability.",
+  "limitations": "External assessment was not run."
+}

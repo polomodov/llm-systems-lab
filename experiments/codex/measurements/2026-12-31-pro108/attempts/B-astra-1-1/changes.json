@@ -1,0 +1,5 @@
+{
+  "src/cut.mjs": "export function cut(text, from, to) {\n  return [...text].slice(from, to).join('');\n}\n",
+  "src/excerpt.mjs": "import { locate } from './locate.mjs';\nimport { cut } from './cut.mjs';\n\nexport function excerpt(runs, from, to) {\n  const [first, start] = locate(runs, from);\n  const [last, end] = locate(runs, to);\n  const result = [];\n  for (let i = first; i <= last && i < runs.length; i++) {\n    const [style, text] = runs[i];\n    const fragment = cut(text, i === first ? start : 0, i === last ? end : undefined);\n    if (!fragment) continue;\n    const previous = result.at(-1);\n    if (previous?.[0] === style) previous[1] += fragment;\n    else result.push([style, fragment]);\n  }\n  return result;\n}\n",
+  "src/locate.mjs": "export function locate(runs, cursor) {\n  let offset = cursor;\n  for (const [index, [, text]] of runs.entries()) {\n    const width = [...text].length;\n    if (offset < width) return [index, offset];\n    offset -= width;\n  }\n  return [runs.length, 0];\n}\n"
+}

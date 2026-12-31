@@ -1,0 +1,6 @@
+{
+  "cause": "Inspection used status-wide maxima for boundary runs, and merging omitted runs crossing batch boundaries.",
+  "fix": "Calculate actual boundary run lengths and join matching boundary runs when merging, updating peaks and boundaries.",
+  "verification": "node check.mjs passes. Exhaustively checked binary streams through length 6, including partitions, merge groupings, empty batches, and input preservation.",
+  "limitations": "Exhaustive verification covered two statuses and streams up to length 6."
+}

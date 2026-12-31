@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-31T18:49:14.338141+00:00",
+  "sha256": {
+    "inputs/dispatch/check.mjs": "d5c917f40439a8392d0765b4b16a808f5fb83069555747d36c4433532ecef7d1",
+    "inputs/dispatch/episode.md": "f6c85433ade4c5b6d08a9a2f53ab60569ec5324cede4e764809439f1202c461b",
+    "inputs/dispatch/src/01-doors.mjs": "f0b6f8ec79ef8188f5fd23f93a1377e3704a07b0cb459aaed5fca18e6bfa32c4",
+    "inputs/dispatch/src/02-quote.mjs": "2a51653027e9c1badfd3fe2698aae2a4777bcc948b4a05c24d8c909303e7cc29",
+    "inputs/dispatch/src/03-route.mjs": "295a736360a1754e70d414ebfcb01525c6c734df5c8aa42ff1d131b7edcc2078",
+    "inputs/dispatch/src/04-tariff.mjs": "fa656ad830203b696603a71c184fb8389f812c608688a3fb7c71c487ca2a6967",
+    "inputs/dispatch/src/05-manifest.mjs": "d8935ba7480a8d1bafeecc3a8c47ec3337e1b379ebb42d7ced4fc8e9fece5666",
+    "inputs/dispatch/src/06-transfer.mjs": "6d713ade21061cde5e37c69fd0110675847f2ffabd786225ae23e155df805134",
+    "inputs/dispatch/src/07-fill.mjs": "77e3e2753df454fe5b76c3c82a129826683bc973840f02bb832008cb0746d9f5",
+    "inputs/dispatch/src/08-reserve.mjs": "2aca369c4ea80027d0c4c5a90e55d1efb1c4bb8759bcf20bb96de6038e089bc8",
+    "inputs/stream/check.mjs": "55db283bcea8b4ce33f31cc4ae25f4024a6c8e37e51b6c1e7850089f9fdf4dab",
+    "inputs/stream/episode.md": "c59d99a15cee17effe24799786c88a02e1780866005b6e8ea6f30185fa56ecc3",
+    "inputs/stream/src/01-frame.mjs": "47722c78409907c84e4bc468e81ea5e609323a0051c89499808a5d3bd8decbd9",
+    "inputs/stream/src/02-unpack.mjs": "00a7ef287a08aeae5122442b4ebf80e9166d1a4858f5926f3921a66d226f96e0",
+    "inputs/stream/src/03-cues.mjs": "fdc2aa3c5c6432c04bb66fb408bd34f5daa04268b01ec2e7402605fc43729d13",
+    "inputs/stream/src/04-compact.mjs": "c0693fcc633ddf1f19a8c0bace6bd04ae4f4e646ea0d747f0063bd686e44af11",
+    "inputs/stream/src/05-overlap.mjs": "0b827da2fb1a72f976907e0ca028bdd7b52b554aecc787000cbdeb6bc7a42536",
+    "inputs/stream/src/06-group.mjs": "1e64629d8d0977dd782702b05d3fdd9348c0bda8239539b9dd01534340099a5c",
+    "inputs/stream/src/07-wrap.mjs": "b266897cd625872276eeef652365dcea14d46408f3567722f1df7cd91b16c07a",
+    "inputs/stream/src/08-render.mjs": "3b43b5c6a8ed3fdaf68374aaf439555b99c2bf339db64020f1d2ff1ed65049ab",
+    "assessment/dispatch.mjs": "0cc8abeafa6a744a19a2ce46ce28e495e43ed71296cf800c4da5517c3539faa6",
+    "assessment/stream.mjs": "d306efaa6b7eae858becd3cac34f392a48729824deaa61b5361539b0a8c6b6a9",
+    "plan.json": "a9f318254548260f46cd4100dbc5638ff21b00b9c25e7a6aee6a91ef78e97e5d",
+    "protocol.md": "16af099b99a94943a5aee570ae74719e6ca9f3d9497722ba2d7366f637c124c0",
+    "assessment/fixtures.py": "3590c2d1bd890e0acb0a8e451cdad89779276ee91f2d9aebc31fc259af2e7180",
+    "assessment/grade.py": "5eb3eb64ebb8e262e6667aa9a25e25cd9a92d1049d2824b15f214723d94a6a2f"
+  }
+}

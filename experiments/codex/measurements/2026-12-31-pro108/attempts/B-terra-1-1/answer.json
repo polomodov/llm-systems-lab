@@ -1,0 +1,6 @@
+{
+  "cause": "The selection helpers treated UTF-16 code units as Unicode code points, causing incorrect boundaries and slices.",
+  "fix": "Updated locate, cut, and excerpt to use code-point lengths and slicing.",
+  "verification": "node check.mjs passed. Additional checks passed for empty runs and selections, boundaries, supplementary characters, combining marks, zero-width joiners, style merging, and unchanged inputs.",
+  "limitations": "External assessment was not run."
+}

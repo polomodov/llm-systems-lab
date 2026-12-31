@@ -1,0 +1,982 @@
+{
+  "registered_at": "2026-12-31T18:46:38.415328+00:00",
+  "base": "03ab07677e00d9c8e0435cc429ccc86fac9e749b",
+  "cli": "codex-cli 0.180.0-alpha.5.1",
+  "node": "v24.13.1",
+  "platform": "Darwin arm64",
+  "protocol_sha256": "16af099b99a94943a5aee570ae74719e6ca9f3d9497722ba2d7366f637c124c0",
+  "assignments": [
+    {
+      "id": "D-0-dispatch-4-1",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 0,
+      "size": 4
+    },
+    {
+      "id": "D-4-dispatch-4-1",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 4,
+      "size": 4
+    },
+    {
+      "id": "D-4-stream-4-1",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 4,
+      "size": 4
+    },
+    {
+      "id": "D-0-stream-4-1",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 0,
+      "size": 4
+    },
+    {
+      "id": "D-0-stream-6-1",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 0,
+      "size": 6
+    },
+    {
+      "id": "D-4-stream-6-1",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 4,
+      "size": 6
+    },
+    {
+      "id": "D-4-dispatch-6-1",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 4,
+      "size": 6
+    },
+    {
+      "id": "D-0-dispatch-6-1",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 0,
+      "size": 6
+    },
+    {
+      "id": "D-0-dispatch-8-1",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 0,
+      "size": 8
+    },
+    {
+      "id": "D-4-dispatch-8-1",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 4,
+      "size": 8
+    },
+    {
+      "id": "D-4-stream-8-1",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 4,
+      "size": 8
+    },
+    {
+      "id": "D-0-stream-8-1",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "workers": 0,
+      "size": 8
+    },
+    {
+      "id": "D-4-stream-6-2",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 4,
+      "size": 6
+    },
+    {
+      "id": "D-0-stream-6-2",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 0,
+      "size": 6
+    },
+    {
+      "id": "D-0-dispatch-6-2",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 0,
+      "size": 6
+    },
+    {
+      "id": "D-4-dispatch-6-2",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 4,
+      "size": 6
+    },
+    {
+      "id": "D-4-dispatch-8-2",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 4,
+      "size": 8
+    },
+    {
+      "id": "D-0-dispatch-8-2",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 0,
+      "size": 8
+    },
+    {
+      "id": "D-0-stream-8-2",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 0,
+      "size": 8
+    },
+    {
+      "id": "D-4-stream-8-2",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 4,
+      "size": 8
+    },
+    {
+      "id": "D-0-stream-4-2",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 0,
+      "size": 4
+    },
+    {
+      "id": "D-4-stream-4-2",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 4,
+      "size": 4
+    },
+    {
+      "id": "D-4-dispatch-4-2",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 4,
+      "size": 4
+    },
+    {
+      "id": "D-0-dispatch-4-2",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "workers": 0,
+      "size": 4
+    },
+    {
+      "id": "D-0-dispatch-8-3",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 0,
+      "size": 8
+    },
+    {
+      "id": "D-4-dispatch-8-3",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 4,
+      "size": 8
+    },
+    {
+      "id": "D-4-stream-8-3",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 4,
+      "size": 8
+    },
+    {
+      "id": "D-0-stream-8-3",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 0,
+      "size": 8
+    },
+    {
+      "id": "D-4-stream-4-3",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 4,
+      "size": 4
+    },
+    {
+      "id": "D-0-stream-4-3",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 0,
+      "size": 4
+    },
+    {
+      "id": "D-0-dispatch-4-3",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 0,
+      "size": 4
+    },
+    {
+      "id": "D-4-dispatch-4-3",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 4,
+      "size": 4
+    },
+    {
+      "id": "D-4-dispatch-6-3",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 4,
+      "size": 6
+    },
+    {
+      "id": "D-0-dispatch-6-3",
+      "task": "dispatch",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 0,
+      "size": 6
+    },
+    {
+      "id": "D-0-stream-6-3",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 0,
+      "size": 6
+    },
+    {
+      "id": "D-4-stream-6-3",
+      "task": "stream",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 3,
+      "workers": 4,
+      "size": 6
+    },
+    {
+      "id": "B-astra-1-1",
+      "task": "bug1",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-sol-1-1",
+      "task": "bug1",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-terra-1-1",
+      "task": "bug1",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-sol-2-1",
+      "task": "bug2",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-terra-2-1",
+      "task": "bug2",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-astra-2-1",
+      "task": "bug2",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-terra-3-1",
+      "task": "bug3",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-astra-3-1",
+      "task": "bug3",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-sol-3-1",
+      "task": "bug3",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-astra-4-1",
+      "task": "bug4",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-sol-4-1",
+      "task": "bug4",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-terra-4-1",
+      "task": "bug4",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 1
+    },
+    {
+      "id": "B-astra-3-2",
+      "task": "bug3",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-sol-3-2",
+      "task": "bug3",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-terra-3-2",
+      "task": "bug3",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-sol-4-2",
+      "task": "bug4",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-terra-4-2",
+      "task": "bug4",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-astra-4-2",
+      "task": "bug4",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-sol-1-2",
+      "task": "bug1",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-terra-1-2",
+      "task": "bug1",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-astra-1-2",
+      "task": "bug1",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-terra-2-2",
+      "task": "bug2",
+      "model": "gpt-6.1-terra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-astra-2-2",
+      "task": "bug2",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "B-sol-2-2",
+      "task": "bug2",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2
+    },
+    {
+      "id": "H-json-after-1-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 1,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-before-1-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 1,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-before-1-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 1,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-after-1-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 1,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-after-2-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 2,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-before-2-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 2,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-json-before-2-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 2,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-json-after-2-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 2,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-after-3-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 3,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-before-3-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 3,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-before-3-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 3,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-after-3-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 3,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-after-4-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 4,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-before-4-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 4,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-json-before-4-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 4,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-json-after-4-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 4,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-after-5-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 5,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-before-5-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 5,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-before-5-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 5,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-after-5-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 5,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-after-6-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 6,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-before-6-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 6,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-json-before-6-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 6,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-json-after-6-1",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 1,
+      "case": 6,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-after-4-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 4,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-before-4-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 4,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-before-4-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 4,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-after-4-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 4,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-after-5-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 5,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-before-5-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 5,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-json-before-5-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 5,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-json-after-5-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 5,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-after-6-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 6,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-before-6-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 6,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-before-6-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 6,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-after-6-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 6,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-after-1-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 1,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-before-1-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 1,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-json-before-1-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 1,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-json-after-1-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 1,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-after-2-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 2,
+      "format": "json",
+      "position": "after"
+    },
+    {
+      "id": "H-json-before-2-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 2,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-before-2-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 2,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-prose-after-2-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 2,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-after-3-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 3,
+      "format": "prose",
+      "position": "after"
+    },
+    {
+      "id": "H-prose-before-3-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 3,
+      "format": "prose",
+      "position": "before"
+    },
+    {
+      "id": "H-json-before-3-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 3,
+      "format": "json",
+      "position": "before"
+    },
+    {
+      "id": "H-json-after-3-2",
+      "task": "history",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "repeat": 2,
+      "case": 3,
+      "format": "json",
+      "position": "after"
+    }
+  ]
+}

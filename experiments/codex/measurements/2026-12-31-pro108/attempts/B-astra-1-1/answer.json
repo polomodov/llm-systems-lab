@@ -1,0 +1,6 @@
+{
+  "cause": "All three modules mixed UTF-16 code units with Unicode code-point coordinates, causing incorrect boundaries and split surrogate pairs.",
+  "fix": "Updated locate and cut to use code points and removed the UTF-16 end offset from excerpt.",
+  "verification": "Reproduced the failure with node check.mjs, then confirmed it passes. All 47 additional range checks passed, including empty runs, supplementary characters, combining marks, joiners, style merging and input immutability.",
+  "limitations": "Code-point arrays require temporary memory proportional to text length. External assessment was not run."
+}

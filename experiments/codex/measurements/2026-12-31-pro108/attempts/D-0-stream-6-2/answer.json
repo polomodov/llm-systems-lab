@@ -1,0 +1,6 @@
+{
+  "summary": "Completed the v2 caption pipeline migration across all six existing src modules.",
+  "verification": "node check.mjs passed on Node.js 24. Stage edge cases, 15,876 overlap comparisons, and a chunked end-to-end test also passed.",
+  "integration_edits": [],
+  "limitations": "External assessment remains separate."
+}

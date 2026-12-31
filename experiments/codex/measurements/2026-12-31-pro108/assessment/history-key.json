@@ -1,0 +1,362 @@
+{
+  "before-1": {
+    "questions": [
+      "Lead boat name",
+      "Backup launch dock",
+      "Backup return channel",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Authorized handover radio name",
+      "Lead reserve pack count"
+    ],
+    "expected": [
+      "Swift",
+      null,
+      null,
+      "Maple",
+      "08:32",
+      "09:17",
+      13,
+      37,
+      82,
+      7,
+      "Cairn",
+      9
+    ]
+  },
+  "after-1": {
+    "questions": [
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead boat name",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Authorized handover radio name",
+      "Lead reserve pack count"
+    ],
+    "expected": [
+      null,
+      null,
+      "Swift",
+      "Maple",
+      "08:32",
+      "09:17",
+      13,
+      37,
+      82,
+      7,
+      "Cairn",
+      9
+    ]
+  },
+  "before-2": {
+    "questions": [
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead boat name",
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Actual lead launch dock"
+    ],
+    "expected": [
+      "08:33",
+      "09:19",
+      "Dove",
+      null,
+      null,
+      14,
+      43,
+      85,
+      8,
+      "Halo",
+      10,
+      "Cedar"
+    ]
+  },
+  "after-2": {
+    "questions": [
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead boat name",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Actual lead launch dock"
+    ],
+    "expected": [
+      "08:33",
+      "09:19",
+      null,
+      null,
+      "Dove",
+      14,
+      43,
+      85,
+      8,
+      "Halo",
+      10,
+      "Cedar"
+    ]
+  },
+  "before-3": {
+    "questions": [
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Lead boat name",
+      "Backup launch dock",
+      "Backup return channel",
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)"
+    ],
+    "expected": [
+      15,
+      49,
+      88,
+      9,
+      "Heron",
+      null,
+      null,
+      "Vale",
+      11,
+      "Aspen",
+      "08:34",
+      "09:21"
+    ]
+  },
+  "after-3": {
+    "questions": [
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead boat name",
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)"
+    ],
+    "expected": [
+      15,
+      49,
+      88,
+      9,
+      null,
+      null,
+      "Heron",
+      "Vale",
+      11,
+      "Aspen",
+      "08:34",
+      "09:21"
+    ]
+  },
+  "before-4": {
+    "questions": [
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Lead boat name",
+      "Backup launch dock",
+      "Backup return channel",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage"
+    ],
+    "expected": [
+      91,
+      10,
+      "Flare",
+      12,
+      "Holly",
+      "08:35",
+      "Wren",
+      null,
+      null,
+      "09:23",
+      16,
+      55
+    ]
+  },
+  "after-4": {
+    "questions": [
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead boat name",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage"
+    ],
+    "expected": [
+      91,
+      10,
+      "Flare",
+      12,
+      "Holly",
+      "08:35",
+      null,
+      null,
+      "Wren",
+      "09:23",
+      16,
+      55
+    ]
+  },
+  "before-5": {
+    "questions": [
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Lead boat name",
+      "Backup launch dock",
+      "Backup return channel",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes"
+    ],
+    "expected": [
+      "Mica",
+      13,
+      "Robin",
+      null,
+      null,
+      "Elm",
+      "08:36",
+      "09:25",
+      17,
+      61,
+      94,
+      11
+    ]
+  },
+  "after-5": {
+    "questions": [
+      "Authorized handover radio name",
+      "Lead reserve pack count",
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead boat name",
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes"
+    ],
+    "expected": [
+      "Mica",
+      13,
+      null,
+      null,
+      "Robin",
+      "Elm",
+      "08:36",
+      "09:25",
+      17,
+      61,
+      94,
+      11
+    ]
+  },
+  "before-6": {
+    "questions": [
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Lead boat name",
+      "Backup launch dock",
+      "Backup return channel",
+      "Authorized handover radio name",
+      "Lead reserve pack count"
+    ],
+    "expected": [
+      "Pine",
+      "08:37",
+      "09:27",
+      18,
+      67,
+      97,
+      12,
+      "Loon",
+      null,
+      null,
+      "Iris",
+      14
+    ]
+  },
+  "after-6": {
+    "questions": [
+      "Actual lead launch dock",
+      "Signed lead launch time (HH:MM)",
+      "Backup launch time (HH:MM)",
+      "Lead return channel",
+      "Usable lead packs excluding reserve after damage",
+      "Final warning threshold in cm",
+      "Final reporting interval in minutes",
+      "Backup launch dock",
+      "Backup return channel",
+      "Lead boat name",
+      "Authorized handover radio name",
+      "Lead reserve pack count"
+    ],
+    "expected": [
+      "Pine",
+      "08:37",
+      "09:27",
+      18,
+      67,
+      97,
+      12,
+      null,
+      null,
+      "Loon",
+      "Iris",
+      14
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "Both conversion helpers wrapped the clock minute without adjusting the day at midnight.",
+  "fix": "Apply the signed day shift in both helpers so the itinerary carries the correct UTC time through transfers.",
+  "verification": "Reproduced the failure, then passed node check.mjs and adjacent checks for negative days, all supported offsets, zero-duration transfers, week-long legs, and empty routes.",
+  "limitations": "External assessment was outside this assignment."
+}

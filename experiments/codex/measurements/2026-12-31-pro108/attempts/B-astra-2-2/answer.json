@@ -1,0 +1,6 @@
+{
+  "cause": "compact discarded masks as if they were inherit operations. apply ignored masks and falsy values.",
+  "fix": "Preserved masks during compaction, removed masked keys during application, and accepted all put values. Left publish unchanged.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passes after the fix. Additional checks passed for falsy values, inheritance, masks, sorting, empty inputs, layer reuse and input immutability.",
+  "limitations": "External assessment was not run."
+}

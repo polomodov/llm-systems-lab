@@ -1,0 +1,6 @@
+{
+  "summary": "Migrated all eight dispatch modules to v2. Only existing src/*.mjs files were edited.",
+  "verification": "node check.mjs passed. Targeted edge cases and 300 randomized door schedules also passed.",
+  "integration_edits": [],
+  "limitations": "Verified locally on Node.js 24. External assessment is separate."
+}

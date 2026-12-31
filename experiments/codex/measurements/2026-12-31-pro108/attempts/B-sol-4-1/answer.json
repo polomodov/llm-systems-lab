@@ -1,0 +1,6 @@
+{
+  "cause": "inspect used per-status peaks as boundary lengths, and combine missed runs that crossed batch boundaries.",
+  "fix": "Track actual head and tail lengths, join matching boundary runs, and update peaks and any affected boundaries.",
+  "verification": "Reproduced the failure and confirmed node check.mjs passes after the fix. Also checked 27,064 partitions under both merge groupings, empty batches, frozen inputs, and the safe-integer limit.",
+  "limitations": "External assessment was outside this run."
+}

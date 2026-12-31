@@ -1,0 +1,6 @@
+{
+  "cause": "inspect used peak lengths for edge runs, and combine ignored runs crossing batch boundaries.",
+  "fix": "Recorded actual head and tail lengths and merged matching boundary runs, extending outer runs only when appropriate.",
+  "verification": "Reproduced the failure, then passed node check.mjs and 18,988 additional split cases covering regrouping, empty batches, sorting and input immutability.",
+  "limitations": "External assessment was not run."
+}

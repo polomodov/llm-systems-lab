@@ -1,0 +1,32 @@
+{
+  "passed": 19,
+  "total": 19,
+  "failed": [],
+  "bug_cases": [
+    "priorUtcDay",
+    "utcAdvance",
+    "easternMidnight",
+    "westAtEpoch",
+    "easternLateNight",
+    "localAdvance",
+    "westbound",
+    "eastbound",
+    "twiceWest",
+    "lateDestination"
+  ],
+  "regression_cases": [
+    "stillToday",
+    "noOffset",
+    "stillLocal",
+    "endOfDay",
+    "noStations",
+    "negativeDate",
+    "sameZone",
+    "longRide",
+    "roundTrip"
+  ],
+  "edits_allowed": true,
+  "fixed": 10,
+  "regressions": [],
+  "verdict": "pass"
+}

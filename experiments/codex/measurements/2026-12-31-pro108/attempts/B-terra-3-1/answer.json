@@ -1,0 +1,6 @@
+{
+  "cause": "Both conversion helpers wrapped minutes without adjusting the day, causing itinerary day labels to drift.",
+  "fix": "Normalize shifted minutes using floor division and apply the resulting day shift in both helpers.",
+  "verification": "node check.mjs passes. Adjacent checks covered negative days, offset boundaries, round trips, transfers, input immutability, empty routes and repeated calls.",
+  "limitations": "External assessment was not run."
+}

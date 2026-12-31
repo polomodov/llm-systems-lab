@@ -1,0 +1,6 @@
+{
+  "cause": "locate, cut, and excerpt used UTF-16 code units where selection coordinates count Unicode code points.",
+  "fix": "Use code-point iteration for run widths and substring slicing across all three modules.",
+  "verification": "Reproduced the failure, then passed node check.mjs and adjacent assertions covering Unicode, run boundaries, empty runs, style merging, and input immutability.",
+  "limitations": "External assessment was outside the scope of this verification."
+}
