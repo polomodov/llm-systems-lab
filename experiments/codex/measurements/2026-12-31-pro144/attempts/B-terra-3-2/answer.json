@@ -1,0 +1,6 @@
+{
+  "cause": "Copying failed to clear destination cells for source blanks; zero values were deleted; structural edit boundaries and rollup window bounds and extrema were incorrect.",
+  "fix": "Corrected sparse copy, zero handling, structural edit boundaries, and rollup filtering and extrema.",
+  "verification": "node check.mjs passed. Adjacent checks passed for overlap, blanks, zero, signed values, revisions, boundaries, large rectangles, and input preservation.",
+  "limitations": "External assessment was not run."
+}

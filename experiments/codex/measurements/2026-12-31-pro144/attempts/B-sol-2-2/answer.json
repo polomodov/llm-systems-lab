@@ -1,0 +1,6 @@
+{
+  "cause": "The reverse index kept duplicate edges in input order, depth-first traversal could record longer paths and skipped changed barriers, and rebuild merged all remaining nodes when a cycle stalled scheduling.",
+  "fix": "Deduplicated and ordered the reverse index, computed minimum distances with multi-source breadth-first traversal, and scheduled strongly connected components in provider-first order with declaration-order tie breaks.",
+  "verification": "Reproduced the failure with node check.mjs, then confirmed it passed after the fix. Targeted edge cases, 1,000 reference comparisons, and a 200-node, 2,000-edge graph also passed.",
+  "limitations": "External assessment was outside this run."
+}

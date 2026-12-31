@@ -1,0 +1,36 @@
+{
+  "passed": 23,
+  "total": 23,
+  "failed": [],
+  "bug_cases": [
+    "finalDay",
+    "dayZero",
+    "arrivalOrder",
+    "expiryBeforeArrival",
+    "lastOutFirst",
+    "reverseAcrossLots",
+    "wholeLastLot",
+    "partialReturn",
+    "noSecondRefund",
+    "independentOrders",
+    "sameDayRestock",
+    "expiredReturn",
+    "repeatedAcrossLots"
+  ],
+  "regression_cases": [
+    "zeroRequested",
+    "onlyExpired",
+    "productFilter",
+    "priorityAndOrder",
+    "noUnits",
+    "excessReturn",
+    "noReturn",
+    "noEvents",
+    "unknownOrder",
+    "opaqueOrders"
+  ],
+  "fixed": 13,
+  "regressions": [],
+  "edits_allowed": true,
+  "verdict": "pass"
+}

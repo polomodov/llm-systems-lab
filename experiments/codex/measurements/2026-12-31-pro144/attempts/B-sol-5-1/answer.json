@@ -1,0 +1,6 @@
+{
+  "cause": "Pagination skipped equal-price IDs and emitted cursors on full final pages. Browse merged before filtering by snapshot and ignored the cursor’s snapshot. Merge discarded deletions too early, allowing older or equal-revision prices to reappear.",
+  "fix": "Compare full pagination keys and require an extra eligible row before emitting a cursor. Filter events at the active snapshot before merging, and retain winning deletions until merge output.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passes after the fix. Additional checks covered revision ties, deletions, zero prices, absent keys, snapshot continuation, and frozen inputs.",
+  "limitations": "Only the three existing source modules were edited. External assessment was outside this run."
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Four workers completed the v2 migration for all eight dispatch modules.",
+  "verification": "node check.mjs, combined edge cases, and 300 seeded reference comparisons passed on Node v24.22.2.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this run."
+}

@@ -1,0 +1,6 @@
+{
+  "cause": "Pagination ignored ID ties and emitted unnecessary cursors. Merge discarded deletion history. Browse filtered too late and ignored the cursor snapshot.",
+  "fix": "Preserved winning deletions until merge completion, filtered feeds before merging, honored snapshot cursors, and corrected exclusive pagination and lookahead.",
+  "verification": "Reproduced the failure with node check.mjs, then passed it after repair. Additional checks passed for deletion precedence, revision ties, zero values, absent keys, exact page boundaries, snapshot continuity, and frozen inputs.",
+  "limitations": "External assessment was not run."
+}

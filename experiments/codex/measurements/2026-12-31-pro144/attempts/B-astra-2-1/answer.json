@@ -1,0 +1,6 @@
+{
+  "cause": "The index retained duplicates and edge order. Depth-first traversal produced incorrect distances and blocked explicit changes. The planner merged unresolved nodes instead of identifying strongly connected components.",
+  "fix": "Updated all three source modules to deduplicate consumers in declaration order, compute minimum distances with breadth-first traversal, honor changed barriers, and schedule strongly connected components by dependency readiness and declaration order.",
+  "verification": "Reproduced the original failure and confirmed node check.mjs passes after repair. Passed 1,000 independent graph comparisons with frozen inputs and a 200-node, 2,000-edge cycle test.",
+  "limitations": "External assessment was not run. Component detection uses reachability sets suited to the stated graph limits."
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration across all eight caption stages.",
+  "verification": "node check.mjs passed on Node.js 24.22.2. Stage edge cases and end-to-end checks at every split of the test stream also passed.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this verification."
+}

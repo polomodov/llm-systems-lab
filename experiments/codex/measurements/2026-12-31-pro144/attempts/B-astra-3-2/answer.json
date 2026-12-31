@@ -1,0 +1,6 @@
+{
+  "cause": "Copy ignored source blanks, writes discarded zeros, reshape mishandled edit boundaries, and rollup included the right edge and initialized extrema to zero.",
+  "fix": "Corrected all four behaviors across the three existing source modules, preserving sparse processing and synchronous APIs.",
+  "verification": "Reproduced the original failure. node check.mjs now passes, along with adjacent checks for structural edits, overlapping copies, zeros, revision ordering, window boundaries, signed extrema, immutable inputs and billion-sized rectangles.",
+  "limitations": "External assessment was not run."
+}

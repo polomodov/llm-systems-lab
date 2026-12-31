@@ -1,0 +1,6 @@
+{
+  "cause": "The reverse index retained duplicates and edge order; propagation used depth-first traversal and blocked changed barriers; cycle handling grouped unrelated remaining nodes.",
+  "fix": "Deduplicated and ordered the reverse index, used breadth-first propagation, and ordered strongly connected components by their dependencies and declaration order.",
+  "verification": "Reproduced the failure and confirmed node check.mjs passes after repair. Adjacent checks passed for duplicates, shortest paths, barriers, cycles, ordering, empty inputs, repeated calls, and input preservation.",
+  "limitations": "External assessment was not run."
+}

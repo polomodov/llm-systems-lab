@@ -1,0 +1,6 @@
+{
+  "cause": "The index retained duplicates and edge order. Depth-first traversal recorded incorrect distances and skipped changed barriers. The planner merged all remaining nodes when cycles blocked progress.",
+  "fix": "Deduplicated consumers in declaration order, implemented multi-source breadth-first traversal, and scheduled strongly connected components by provider readiness and declaration priority.",
+  "verification": "Reproduced the original failure. After repair, node check.mjs passed, along with 32,768 exhaustive three-node cases and empty and maximum-size boundary checks.",
+  "limitations": "External assessment was not run."
+}

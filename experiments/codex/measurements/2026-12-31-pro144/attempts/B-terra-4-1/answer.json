@@ -1,0 +1,6 @@
+{
+  "cause": "Chunk-local CRLF and BOM handling, incomplete field decoding, and duplicate-heading lookup combined to lose or misplace cells.",
+  "fix": "Updated the three source modules to preserve record boundaries and field values, and select headings by occurrence.",
+  "verification": "node check.mjs passes. Adjacent cases and every two-boundary split of a representative CSV also pass.",
+  "limitations": "Verification covers representative cases rather than every valid CSV document."
+}

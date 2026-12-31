@@ -1,0 +1,6 @@
+{
+  "cause": "Picking excluded the last eligible day and broke ties by lot ID. Returns restored lots in forward order, and simulation retained stale allocations.",
+  "fix": "Made eligibility inclusive, preserved receiving order for ties, restored allocations backwards, and updated outstanding orders after returns.",
+  "verification": "Reproduced the original failure. node check.mjs and additional checks passed for shortages, repeated and excess returns, expiry, immediate reuse, ordering, input immutability and independent calls.",
+  "limitations": "External assessment was not run."
+}

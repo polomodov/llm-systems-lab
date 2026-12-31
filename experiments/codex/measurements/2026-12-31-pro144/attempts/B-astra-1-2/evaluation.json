@@ -1,0 +1,36 @@
+{
+  "passed": 23,
+  "total": 23,
+  "failed": [],
+  "bug_cases": [
+    "crossGap",
+    "removeWhole",
+    "throughThree",
+    "simultaneousStart",
+    "simultaneousEnd",
+    "clippedTails",
+    "touchingLoads",
+    "abuttingChange",
+    "minimum",
+    "contiguous",
+    "splitByCapacity",
+    "afterRelease",
+    "clippedCapacity"
+  ],
+  "regression_cases": [
+    "threePieces",
+    "opaqueNames",
+    "replaceAll",
+    "noOverlap",
+    "sparseWindow",
+    "isolated",
+    "nested",
+    "fullWindow",
+    "overloaded",
+    "shortIdle"
+  ],
+  "fixed": 13,
+  "regressions": [],
+  "edits_allowed": true,
+  "verdict": "pass"
+}

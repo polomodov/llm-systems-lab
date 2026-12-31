@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration across all eight caption pipeline stages.",
+  "verification": "node check.mjs passed. Additional end-to-end assertions passed at every split point in a sample stream.",
+  "integration_edits": [],
+  "limitations": "No known limitations. External assessment is separate."
+}

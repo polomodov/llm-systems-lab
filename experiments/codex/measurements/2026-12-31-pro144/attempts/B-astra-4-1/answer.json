@@ -1,0 +1,6 @@
+{
+  "cause": "Framing reset CRLF and BOM handling per chunk. Field decoding trimmed whitespace, missed repeated escapes and dropped empty fields. Projection overwrote duplicate headings and treated empty cells as missing.",
+  "fix": "Preserved document-level framing state, decoded all escaped quotes, retained whitespace and empty fields, and indexed heading occurrences while distinguishing missing cells from empty strings.",
+  "verification": "Reproduced the failure with node check.mjs, then passed it after repair. Also passed 1,890 split cases and adjacent checks covering quoting, empty records, duplicate selectors, short rows and input immutability.",
+  "limitations": "Verified locally against valid CSV inputs. External assessment was not run."
+}

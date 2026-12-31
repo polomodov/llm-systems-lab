@@ -1,0 +1,6 @@
+{
+  "cause": "Picking excluded lots on their last eligible day and broke expiry ties by lot ID. Returns restored the oldest allocation first, and the simulator kept stale order balances.",
+  "fix": "Made expiry inclusive, preserved receiving order for ties, restored allocations last-first, and updated order balances after every return.",
+  "verification": "Reproduced the failure, then passed node check.mjs and inline checks for expiry, ties, shortages, repeated returns, immediate reuse, and input immutability.",
+  "limitations": "Verification was local. External assessment is separate."
+}

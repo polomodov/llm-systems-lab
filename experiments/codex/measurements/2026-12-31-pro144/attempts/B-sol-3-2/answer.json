@@ -1,0 +1,6 @@
+{
+  "cause": "Copy left stale values under source blanks, writes discarded zeros, reshape mishandled edit boundaries, and rollup included the right edge and seeded extrema with zero.",
+  "fix": "Copy now clears stored destination cells before replaying captured source entries. Writes preserve zero, reshape uses the correct boundaries, and rollup excludes the right edge and initializes extrema from stored values.",
+  "verification": "Reproduced the failure, then passed node check.mjs and adjacent assertions covering overlap, sparse billion-cell dimensions, revision order, reshape boundaries, and rollup statistics.",
+  "limitations": "External assessment was outside this assignment."
+}

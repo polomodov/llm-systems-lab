@@ -1,0 +1,6 @@
+{
+  "cause": "Reshape mishandled insertion and deletion boundaries. Copy left stale values under source blanks, writes dropped zeros, and rollup included the right edge and biased extrema toward zero.",
+  "fix": "Corrected reshape boundaries, preserved zeros, cleared copy destinations before replaying captured source values, and fixed rollup bounds and extrema.",
+  "verification": "Reproduced the failure and verified that node check.mjs passed after repair. Adjacent checks passed for both axes, revision ordering, overlapping copies, billion-cell dimensions, and window boundaries.",
+  "limitations": "External assessment was outside scope."
+}

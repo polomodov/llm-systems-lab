@@ -1,0 +1,6 @@
+{
+  "cause": "Pagination compared only prices and emitted a next key for full final pages. Merge discarded deletion records, and browse filtered too late and ignored the cursor’s snapshot.",
+  "fix": "Retained deletion records until winners were selected, filtered events before merging at the active snapshot, and used the full price-and-ID key with one-row lookahead.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passes after the fix. Adjacent checks passed for deletion precedence, zero prices, absent keys, exact page boundaries, frozen inputs, and snapshot continuity.",
+  "limitations": "External assessment was outside this verification."
+}

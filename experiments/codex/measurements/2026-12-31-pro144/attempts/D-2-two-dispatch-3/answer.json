@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration across all eight src modules.",
+  "verification": "node check.mjs passed. Contract edge cases and deterministic differential tests also passed.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this verification."
+}

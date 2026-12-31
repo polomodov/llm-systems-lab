@@ -1,0 +1,6 @@
+{
+  "cause": "Cancellation stopped at the first overlapping fragment, shared boundary changes overwrote each other, equal-load spans stayed split, and openings filtered by duration before merging and kept the highest free count.",
+  "fix": "Cancel across all fragments, sum boundary changes, merge equal-load spans, and apply duration after merging available spans while tracking minimum free capacity.",
+  "verification": "Reproduced the failure with node check.mjs and confirmed it passed after the fix. All three exports passed 1,000 seeded cases and targeted large-boundary checks.",
+  "limitations": "External assessment was outside scope."
+}

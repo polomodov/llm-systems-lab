@@ -1,0 +1,6 @@
+{
+  "summary": "Both workers completed the v2 migration of all eight dispatch modules.",
+  "verification": "node check.mjs and combined contract edge checks passed on Node.js 24.22.2.",
+  "integration_edits": [],
+  "limitations": "External assessment remains separate."
+}

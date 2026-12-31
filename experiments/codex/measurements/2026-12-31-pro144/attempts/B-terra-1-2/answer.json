@@ -1,0 +1,6 @@
+{
+  "cause": "Cancellation only affected one fragment, profile boundaries overwrote coincident changes, and openings filtered segments before merging while reporting maximum free capacity.",
+  "fix": "Release every overlapping fragment, sum boundary changes and merge equal loads, then merge available intervals before filtering by duration and report their minimum free capacity.",
+  "verification": "node check.mjs passes. Adjacent checks passed for replacement, multi-fragment cancellation, overlapping and coincident boundaries, large endpoints, availability, input preservation and repeated calls.",
+  "limitations": "External assessment was not run."
+}

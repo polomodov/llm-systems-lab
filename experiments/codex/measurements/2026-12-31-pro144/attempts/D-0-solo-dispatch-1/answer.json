@@ -1,0 +1,6 @@
+{
+  "summary": "Completed the v2 migration across all eight dispatch modules. Only existing src/*.mjs files were edited.",
+  "verification": "node check.mjs passed. Edge-case checks covered all eight modules, and 300 randomized door allocations matched a reference implementation.",
+  "integration_edits": [],
+  "limitations": "External assessment was outside this verification."
+}
