@@ -5,5 +5,6 @@ export function compact(ops) {
     if (kind === 'put') changes.set(key, op.slice());
     else changes.delete(key);
   }
-  return Array.from(changes.keys()).sort().map(key => changes.get(key));
+  const keys = Array.from(changes.keys()).sort((a, b) => Number(a > b) - Number(a < b));
+  return keys.map(key => changes.get(key));
 }

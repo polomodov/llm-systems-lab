@@ -13,11 +13,11 @@ const cases = new Map([
     ['no-text', ['', ''], []],
   ]],
   ['unpack', [
-    ['delimiters', ['a\\|b|x|z', 'k|\\||\\|'], [['a|b', 'x', 'z'], ['k', '|', '|']]],
+    ['delimiters', [String.raw`a\|b|x|z`, String.raw`k|\||\|`], [['a|b', 'x', 'z'], ['k', '|', '|']]],
     ['empty', ['||', '| |', 'x||y'], [['', '', ''], ['', ' ', ''], ['x', '', 'y']]],
-    ['single-pass', ['a|b|\\\\n\\t\\n', 'c|d\\\\|x'], [['a', 'b', '\\n\t\n'], ['c', 'd\\', 'x']]],
-    ['bad-escape', ['a|b|z\\', 'a|b\\u|c', 'x|y|ok'], [['x', 'y', 'ok']]],
-    ['arity', ['a', 'a|b', 'a|b|c|', '|||', '\\||a|b'], [['|', 'a', 'b']]],
+    ['single-pass', [String.raw`a|b|\\n\t\n`, String.raw`c|d\\|x`], [['a', 'b', '\\n\t\n'], ['c', 'd\\', 'x']]],
+    ['bad-escape', ['a|b|z\\', String.raw`a|b\u|c`, 'x|y|ok'], [['x', 'y', 'ok']]],
+    ['arity', ['a', 'a|b', 'a|b|c|', '|||', String.raw`\||a|b`], [['|', 'a', 'b']]],
   ]],
   ['cues', [
     ['limits', [['000000:00.000', '', ''], ['999999:59.999', 'X', '.']], [[0, '?', ''], [59999999999, 'X', '.']]],

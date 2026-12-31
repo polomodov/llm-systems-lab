@@ -19,6 +19,15 @@ STAGES = {"D": "solve", "B": "repair", "H": "handoff"}
 LEAD = "gpt-6.2-sol"
 MODELS = {"astra": "gpt-6.3-astra", "sol": LEAD, "terra": "gpt-6.1-terra"}
 ATTEMPTS = ROOT / "attempts"
+# Files refactored after collection. Preserve the launch digest of every original.
+FROZEN = {
+    "D": {"assessment/dispatch.mjs", "assessment/stream.mjs"},
+    "B": {
+        "inputs/bug2/src/apply.mjs", "inputs/bug2/src/compact.mjs",
+        "inputs/bug4/src/combine.mjs", "inputs/bug4/src/inspect.mjs",
+    },
+    "H": {"assessment/handoffs.py"},
+}
 
 
 def require(ok, label):
@@ -48,14 +57,34 @@ def manifest():
 
 def matrix():
     for task, n, w, rep in product(MIGRATIONS, [4, 6, 8], [0, 4], [1, 2, 3]):
-        yield dict(id=f"D-{w}-{task}-{n}-{rep}", task=task, model=LEAD, size=n, workers=w,
-                   repeat=rep, effort="medium")
+        yield {
+            "id": f"D-{w}-{task}-{n}-{rep}", "task": task, "model": LEAD,
+            "size": n, "workers": w, "repeat": rep, "effort": "medium",
+        }
     for task, model, rep in product(REPAIRS, MODELS, [1, 2]):
-        yield dict(id=f"B-{model}-{task[-1]}-{rep}", task=task, model=MODELS[model], repeat=rep,
-                   effort="medium")
+        yield {
+            "id": f"B-{model}-{task[-1]}-{rep}", "task": task, "model": MODELS[model],
+            "repeat": rep, "effort": "medium",
+        }
     for case, fmt, pos, rep in product(range(1, 7), ["prose", "json"], ["before", "after"], [1, 2]):
-        yield dict(id=f"H-{fmt}-{pos}-{case}-{rep}", task="history", model=LEAD, repeat=rep,
-                   format=fmt, position=pos, case=case, effort="medium")
+        yield {
+            "id": f"H-{fmt}-{pos}-{case}-{rep}", "task": "history", "model": LEAD,
+            "repeat": rep, "format": fmt, "position": pos, "case": case, "effort": "medium",
+        }
+
+
+def launch_file(family, rel):
+    if rel in FROZEN[family]:
+        return ROOT / "frozen" / f"{rel}.txt"
+    return ROOT / rel
+
+
+def restore_seed(work, task):
+    prefix = f"inputs/{task}/"
+    originals = [rel for rel in FROZEN["B"] if rel.startswith(prefix)]
+    for rel in originals:
+        (work / rel.removeprefix(prefix)).write_bytes(launch_file("B", rel).read_bytes())
+    return bool(originals)
 
 
 def reconstruct(work, folder, record):
@@ -69,6 +98,7 @@ def reconstruct(work, folder, record):
         require(prompt.endswith("\n\n" + load(source)[folder.name.rsplit("-", 1)[0]] + "\n"), folder)
         return
     populate(work, record)
+    restore_seed(work, record["task"])
     originals = {p.relative_to(work).as_posix(): sha(p) for p in work.rglob("*") if p.is_file()}
     require(originals == record["inputs"], folder)
     allowed = {f"src/{p.name}" for p in (work / "src").glob("*.mjs")}
@@ -185,9 +215,9 @@ def check_batch(batch, subset):
     family = batch["family"]
     freeze = load(ROOT / f"freeze-{family}.json")
     required = {"protocol.md", "plan.json", "assessment/fixtures.py", "assessment/grade.py"}
-    require(required <= freeze["sha256"].keys(), family)
+    require(required | FROZEN[family] <= freeze["sha256"].keys(), family)
     for rel, expected in freeze["sha256"].items():
-        path = (ROOT / rel).resolve()
+        path = launch_file(family, rel).resolve()
         require(path.is_relative_to(ROOT) and sha(path) == expected, path)
     first = datetime.fromisoformat(subset[0]["started_at"])
     last = datetime.fromisoformat(subset[-1]["ended_at"]).replace(microsecond=0)
@@ -223,6 +253,8 @@ def check_seeds():
             work = Path(tmp).resolve()
             populate(work, {"task": task})
             score = check_code(task, work)
+            if restore_seed(work, task):
+                require(check_code(task, work) == score, f"{task} launch and current seeds")
             require((score["passed"], score["total"]) == expected, task)
             require(set(score["failed"]) == set(score["bug_cases"]), f"{task} seed")
 

@@ -2,6 +2,12 @@
 
 The [plan](plan.json) records the order, model selectors, settings and starting commit. Its [protocol](protocol.md) predates the first invocation. The launch snapshots for [delegation](freeze-D.json), [repair](freeze-B.json) and [handoffs](freeze-H.json) bind the materials and graders to their versions at batch start. They are local checksums with timestamps. They do not independently attest to the provider's billing or model routing.
 
+## Launch sources and replay
+
+After collection we made the string ordering explicit in four repair modules, clarified escaped strings and failure labels in the migration checks, and simplified handoff scoring. The [original modules](frozen/inputs/) and [original scorers](frozen/assessment/) are preserved byte for byte. The verifier checks them against the unchanged launch snapshots. The archive manifest covers both versions.
+
+Replay checks that the maintained repair examples and the original seeds give identical case results. It restores the original source files before checking each recorded workspace and applying the submitted edits. The maintained graders must reproduce the entire saved evaluation for every assignment.
+
 ## Verify locally
 
 Run the following command from the repository root with Python 3.12.12. It checks the [file manifest](SHA256SUMS), full assignment matrix, timing, separate lead threads, command flags, worker counts, hashes of the prompts and edits, CSV rows and arithmetic of the usage samples.

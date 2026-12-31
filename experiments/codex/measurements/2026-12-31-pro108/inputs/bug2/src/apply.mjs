@@ -3,5 +3,6 @@ export function apply(parent, compiled) {
   for (const [kind, key, value] of compiled) {
     if (kind === 'put' && value) effective.set(key, value);
   }
-  return Array.from(effective.keys()).sort().map(key => [key, effective.get(key)]);
+  const keys = Array.from(effective.keys()).sort((a, b) => Number(a > b) - Number(a < b));
+  return keys.map(key => [key, effective.get(key)]);
 }

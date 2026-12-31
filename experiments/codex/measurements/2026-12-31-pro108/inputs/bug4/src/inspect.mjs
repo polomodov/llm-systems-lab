@@ -14,6 +14,7 @@ export function inspect(batch) {
   const entry = status => [status, maxima.get(status)];
   const head = entry(batch[0]);
   const tail = entry(batch.at(-1));
-  const peaks = Array.from(maxima.keys()).sort().map(entry);
+  const keys = Array.from(maxima.keys()).sort((a, b) => Number(a > b) - Number(a < b));
+  const peaks = keys.map(entry);
   return { size, head, tail, peaks };
 }
