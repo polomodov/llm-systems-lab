@@ -1,6 +1,8 @@
 # Evidence and offline replay
 
-This study extends the [144-run archive](../2026-12-31-pro144/README.md). The [ordered plan](plan.json) and [protocol](protocol.md) were recorded before launch. The [H](freeze-H.json) and [R](freeze-R.json) snapshots hash the plan, protocol, [design](assessment/design.py), inputs and scoring dependencies at each batch start. Their file paths are relative to the parent measurements directory. Keep the 72-, 144- and 108-run studies together.
+This study extends the [144-run archive](../2026-12-31-pro144/README.md). The [ordered plan](plan.json) and [protocol](protocol.md) were recorded before launch. The [H](freeze-H.json) and [R](freeze-R.json) snapshots hash the plan, protocol, [original design](frozen/assessment/design.py.txt), inputs and scoring dependencies at each batch start. Their file paths are relative to the parent measurements directory. Keep the 72-, 144- and 108-run studies together.
+
+After collection we named the delimiters used to reverse file order in the [maintained design](assessment/design.py). The verifier checks the original file against both launch snapshots and compares the maintained code's assignments and prompts with the plan and all 72 saved requests. The [manifest](SHA256SUMS) covers both versions.
 
 ## Reproduce the scores
 

@@ -17,6 +17,10 @@ def load_previous():
 base = load_previous()
 load, sha, require = base.load, base.sha, base.require
 ATTEMPTS = ROOT / "attempts"
+PLAN = ROOT / "plan.json"
+LAUNCH_COPIES = {
+    f"{ROOT.name}/assessment/design.py": ROOT / "frozen/assessment/design.py.txt",
+}
 PREFIX = ("Use only this prompt, no files, tools, external resources or delegation. "
           "Return a single JSON value without markdown. Use English.\n\n")
 
@@ -83,10 +87,10 @@ def check_family(span, rows, previous):
     family = span["family"]
     snapshot = load(ROOT / f"freeze-{family}.json")
     sources = snapshot["sha256"]
-    for key in ("plan.json", "protocol.md", "assessment/design.py"):
+    for key in (PLAN.name, "protocol.md", "assessment/design.py"):
         require(f"{ROOT.name}/{key}" in sources, key)
     for name, digest in sources.items():
-        path = (ROOT.parent / name).resolve()
+        path = LAUNCH_COPIES.get(name, ROOT.parent / name).resolve()
         require(path.is_relative_to(ROOT.parent) and sha(path) == digest, path)
     boundary = datetime.fromisoformat(span["from"])
     frozen = datetime.fromisoformat(snapshot["recorded_at"])
@@ -109,14 +113,14 @@ def check_batches(rows):
     require(first["to"] == second["from"], "sampling boundary")
     for key in ("credits_decrease", "weekly_used_pp"):
         require(Decimal(first[key]) + Decimal(second[key]) == Decimal(usage[key]), key)
-    registered = datetime.fromisoformat(load(ROOT / "plan.json")["registered_at"])
+    registered = datetime.fromisoformat(load(PLAN)["registered_at"])
     end = check_family(first, rows[:48], registered)
     check_family(second, rows[48:], end)
 
 
 def verify(replay):
     require(manifest() == (ROOT / "SHA256SUMS").read_text(encoding="utf-8"), "manifest")
-    plan = load(ROOT / "plan.json")
+    plan = load(PLAN)
     require(plan["protocol_sha256"] == sha(ROOT / "protocol.md"), "protocol")
     entries = plan["assignments"]
     require(entries == list(assignments()) and len(entries) == 72, "registered plan")

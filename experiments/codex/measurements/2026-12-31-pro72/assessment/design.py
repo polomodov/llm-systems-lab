@@ -11,6 +11,8 @@ from study import evaluate
 
 CASES = (1, 12, 9, 4)
 WIDTH = {"H": 2, "R": 3}
+FILE_HEADER = "\n\n--- a/"
+QUESTION_PREFIX = "\n\nDoes the patched package"
 
 
 def assignments():
@@ -32,12 +34,12 @@ def assignments():
 
 
 def reverse_files(prompt):
-    prefix, body = prompt.split("\n\n--- a/", 1)
-    diff, question = body.rsplit("\n\nDoes the patched package", 1)
-    parts = diff.split("\n\n--- a/")
+    prefix, body = prompt.split(FILE_HEADER, 1)
+    diff, question = body.rsplit(QUESTION_PREFIX, 1)
+    parts = diff.split(FILE_HEADER)
     if len(parts) != 3:
         raise ValueError("Expected three complete file diffs")
-    return prefix + "\n\n--- a/" + "\n\n--- a/".join(reversed(parts)) + "\n\nDoes the patched package" + question
+    return FILE_HEADER.join([prefix, *reversed(parts)]) + QUESTION_PREFIX + question
 
 
 def material(record):
