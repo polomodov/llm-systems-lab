@@ -1,0 +1,17 @@
+{
+  "valid_array": true,
+  "inline": true,
+  "failed": [
+    "Usable lead packs excluding reserve after damage"
+  ],
+  "target_correct": true,
+  "target_abstention": false,
+  "correct_known": 9,
+  "correct_unknown": 2,
+  "other_abstentions": 1,
+  "wrong_facts": 0,
+  "unsupported_guesses": 0,
+  "passed": 11,
+  "total": 12,
+  "verdict": "fail"
+}

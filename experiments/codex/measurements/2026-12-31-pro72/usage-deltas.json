@@ -1,0 +1,24 @@
+{
+  "source": "Codex desktop usage limits for the shared Codex account",
+  "scope": "Positive credits_decrease indicates a drop in the displayed balance. Weekly figures are changes in rounded percentage points used. Other sessions and delayed postings can affect either signal.",
+  "weekly_reset_during_series": false,
+  "per_assignment_attribution": null,
+  "credits_decrease": "0.0000000000",
+  "weekly_used_pp": 0,
+  "batches": [
+    {
+      "family": "H",
+      "from": "2026-12-31T23:51:08+00:00",
+      "to": "2026-12-31T23:53:35+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    },
+    {
+      "family": "R",
+      "from": "2026-12-31T23:53:35+00:00",
+      "to": "2026-12-31T23:54:37+00:00",
+      "credits_decrease": "0.0000000000",
+      "weekly_used_pp": 0
+    }
+  ]
+}

@@ -31,3 +31,7 @@ The [108-assignment study](measurements/2026-12-31-pro108/README.md) recorded 10
 ## Worker assignments, interacting defects and JSON field names, 2026-12-31
 
 The [144-assignment follow-up](measurements/2026-12-31-pro144/README.md) recorded 131 full passes. Four workers finished first in five of six rounds. All 36 repairs and 36 reviews passed. Sol omitted Robin in 12 of 12 handoffs using `lead` and recovered it in 12 of 12 using `lead_boat_name`. The [account samples](measurements/2026-12-31-pro144/usage-deltas.json) showed a three-point rise in weekly usage and no visible credit decrease. [Replay](measurements/2026-12-31-pro144/EVIDENCE.md) includes an exhaustive check of the review counterexamples.
+
+## Robin recall across models and review file order, 2026-12-31
+
+The [72-assignment follow-up](measurements/2026-12-31-pro72/README.md) recorded 64 full passes. Terra omitted Robin on all six surveys with `lead` and recalled it in all six with `lead_boat_name`. Astra recalled the name in both conditions. The 24 reviews passed with identical answers across file orders. The three [shared account samples](measurements/2026-12-31-pro72/usage-deltas.json) showed no visible change in credits or weekly usage. [Offline replay](measurements/2026-12-31-pro72/EVIDENCE.md) covers all 72 submissions.
